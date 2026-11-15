@@ -39,7 +39,7 @@ SHOW_PLOTS = IN_JUPYTER  # Tự động hiển thị nếu chạy trong Notebook
 # Có thể đặt biến môi trường UIT_VSFC_DATA_DIR để trỏ tới thư mục dữ liệu.
 # Mặc định giữ hành vi cũ: tìm dữ liệu từ working directory hiện tại.
 import os
-DATA_DIR = Path(os.environ.get("UIT_VSFC_DATA_DIR", Path.cwd())).expanduser().resolve()
+DATA_DIR = Path(os.environ.get("UIT_VSFC_DATA_DIR", Path.cwd()/"data")).expanduser().resolve()
 OUT_DIR = Path.cwd() / "output_eda"
 FIG_DIR = OUT_DIR / "figures"
 TAB_DIR = OUT_DIR / "tables"
@@ -760,3 +760,7 @@ summary_implications = pd.DataFrame([
 ])
 show_df(summary_implications, "Tổng hợp quyết định kỹ thuật từ bằng chứng EDA", "06_eda_to_modeling_decisions.csv")
 print(f"\nHoàn tất! Toàn bộ bảng CSV và biểu đồ 300 DPI đã được lưu tại: {OUT_DIR}")
+
+q1, q3 = lec_train["n_tok"].quantile([.25, .75]); fence = q3 + 1.5*(q3-q1)
+print((lec_train["n_tok"] > fence).sum(), (lec_train["n_tok"] > fence).mean()*100)
+print(lec_train.nlargest(5, "n_tok")[["idx", "n_tok", "sent_name"]])
