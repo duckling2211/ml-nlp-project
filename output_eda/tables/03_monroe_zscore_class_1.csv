@@ -1,0 +1,14 @@
+﻿,Bigram (trung tính),Bigram (trung tính),Bigram (trung tính),Bigram (trung tính),Trigram (trung tính),Trigram (trung tính),Trigram (trung tính),Trigram (trung tính)
+,ngram,freq_lớp,freq_còn_lại,z_score,ngram,freq_lớp,freq_còn_lại,z_score
+0,không hài,7,21,4.36,không hài lòng,7,19,4.51
+1,về giảng,4,2,4.12,thực hành cũng,3,2,3.6
+2,hành cũng,3,2,3.59,về giảng viên,3,1,3.49
+3,về thầy,3,5,3.29,em không có,3,6,3.19
+4,có vẻ,3,6,3.18,của giáo viên,4,14,3.15
+5,của giáo,4,14,3.13,bảng làm bài,2,2,2.89
+6,có chỗ,2,3,2.74,thầy có vẻ,2,2,2.89
+7,lớp này,2,3,2.74,lòng về thầy,2,2,2.89
+8,được làm,2,3,2.74,lên bảng làm,2,2,2.89
+9,đã được,2,3,2.74,và các bạn,2,3,2.75
+10,cô cho,4,21,2.68,cho bài tập,8,93,2.5
+11,bao giờ,3,11,2.67,hài lòng về,4,27,2.41

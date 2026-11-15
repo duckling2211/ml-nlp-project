@@ -1,0 +1,4 @@
+﻿,cặp_so_sánh,median_A,median_B,U_stat,p_bonferroni,rank_biserial_r
+0,tiêu cực vs tích cực,13.0,11.0,8816249.0,1.39e-47,0.195
+1,tiêu cực vs trung tính,13.0,8.0,382975.5,4.91e-21,0.416
+2,tích cực vs trung tính,11.0,8.0,603537.0,2.35e-10,0.28
