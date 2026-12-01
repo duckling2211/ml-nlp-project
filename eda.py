@@ -34,6 +34,11 @@ plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Segoe UI"]
 plt.rcParams["axes.unicode_minus"] = False
 
 IN_JUPYTER = "ipykernel" in sys.modules
+
+# Console Windows mặc định (cp1252/cp1258) không in được tiếng Việt -> ép UTF-8
+if not IN_JUPYTER and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
 SHOW_PLOTS = IN_JUPYTER  # Tự động hiển thị nếu chạy trong Notebook, không chặn terminal nếu chạy .py
 
 # Có thể đặt biến môi trường UIT_VSFC_DATA_DIR để trỏ tới thư mục dữ liệu.
@@ -376,7 +381,9 @@ show_df(pd.DataFrame(pair_rows), "Hậu kiểm Mann-Whitney U độ dài câu (h
 # Biểu đồ Boxplot + Phân phối tích lũy (ECDF) độ dài câu trên train
 fig, axs = plt.subplots(1, 2, figsize=(11.5, 4))
 box_data = [lec_train.loc[lec_train["sent_name"] == s, "n_tok"].clip(upper=60) for s in SENT_ORDER]
-bp = axs[0].boxplot(box_data, labels=SENT_ORDER, patch_artist=True, showfliers=False)
+bp = axs[0].boxplot(box_data, patch_artist=True, showfliers=False)
+# Đặt nhãn trục riêng: tham số labels= đã bị đổi tên thành tick_labels= ở matplotlib >= 3.9
+axs[0].set_xticks(range(1, len(SENT_ORDER) + 1), SENT_ORDER)
 for patch, color in zip(bp["boxes"], ["#d95f02", "#7570b3", "#1b9e77"]):
     patch.set_facecolor(color)
     patch.set_alpha(0.75)
