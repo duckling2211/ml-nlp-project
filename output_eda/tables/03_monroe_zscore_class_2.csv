@@ -1,0 +1,14 @@
+﻿,Bigram (tích cực),Bigram (tích cực),Bigram (tích cực),Bigram (tích cực),Trigram (tích cực),Trigram (tích cực),Trigram (tích cực),Trigram (tích cực)
+,ngram,freq_lớp,freq_còn_lại,z_score,ngram,freq_lớp,freq_còn_lại,z_score
+0,nhiệt tình,1735,82,28.24,rất nhiệt tình,340,12,12.48
+1,dễ hiểu,924,36,20.44,dạy nhiệt tình,243,6,10.46
+2,tận tâm,534,24,15.51,dạy dễ hiểu,232,3,10.06
+3,dạy rất,374,25,12.93,viên nhiệt tình,210,0,9.3
+4,tận tình,350,17,12.54,với sinh viên,290,75,9.21
+5,rất nhiệt,349,12,12.48,nhiệt tình và,179,8,9.08
+6,giảng dạy,655,205,12.2,thầy dạy rất,150,14,8.19
+7,thầy dạy,510,128,12.07,giảng viên nhiệt,161,0,8.14
+8,vui tính,279,2,10.8,tâm nhiệt tình,143,4,8.04
+9,vui vẻ,248,7,10.47,tận tâm nhiệt,144,3,8.01
+10,dạy nhiệt,248,6,10.44,nhiệt tình giảng,124,6,7.55
+11,dạy dễ,240,3,10.11,dạy rất nhiệt,103,3,6.83

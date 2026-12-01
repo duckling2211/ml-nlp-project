@@ -1,0 +1,4 @@
+﻿tập,tổng_câu,duy_nhất_chuẩn,trùng_chuẩn,duy_nhất_bỏ_dấu_câu,trùng_bỏ_dấu_câu
+train,11426,11425,1,11341,85
+dev,1583,1583,0,1580,3
+test,3166,3166,0,3161,5
