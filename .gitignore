@@ -1,0 +1,33 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter & IDEs
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS & Secrets
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Heavy Model Weights & Caches (keep configs, JSON/CSV metrics, and registry metadata)
+artifacts/checkpoints/*
+!artifacts/checkpoints/.gitkeep
+models/registry/**/*.bin
+models/registry/**/*.pt
+models/registry/**/*.safetensors
+models/registry/**/*.onnx
+*.ckpt
+*.h5
+wandb/

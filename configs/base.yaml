@@ -1,0 +1,10 @@
+seed: 42
+data:
+  raw_dir: "data"
+  processed_dir: "data/processed"
+  splits: ["train", "dev", "test"]
+  target_topic: 0  # Lecturer evaluations only
+  labels:
+    0: "tiêu cực"
+    1: "trung tính"
+    2: "tích cực"

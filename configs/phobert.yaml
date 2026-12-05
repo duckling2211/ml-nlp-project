@@ -1,0 +1,15 @@
+model_name: "vinai/phobert-base-v2"
+max_length: 64  # Confirm against P95/P99 subword length profile in T1.2
+training:
+  epochs: 5
+  batch_size: 32
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  dropout: 0.1
+  early_stopping_patience: 2
+losses_to_compare:
+  - name: "ce"
+  - name: "weighted_ce"
+  - name: "focal"
+    gamma_grid: [1.5, 2.0]
