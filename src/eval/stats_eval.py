@@ -1,4 +1,4 @@
-"""T2.5 - Hiệu chỉnh ngưỡng lớp Trung tính, ROC và kiểm định thống kê trên dev.
+"""T2.3 - Hiệu chỉnh ngưỡng lớp Trung tính, ROC và kiểm định thống kê trên dev.
 
 Đầu vào: một hoặc nhiều file ``.npz`` chứa xác suất dự đoán trên dev.
 Định dạng thống nhất (T2.2, T2.3 xuất theo định dạng này):
@@ -262,7 +262,7 @@ def run(prob_paths: list[str | Path], out_dir: str | Path, n_boot: int = 1000,
         })
 
     meta = {
-        "task": "T2.5",
+        "task": "T2.3",
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "inputs": [str(p) for p in prob_paths],
         "n_dev": int(len(y)),
@@ -284,7 +284,7 @@ def run(prob_paths: list[str | Path], out_dir: str | Path, n_boot: int = 1000,
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="T2.5 - ngưỡng tau_neutral, ROC, bootstrap")
+    ap = argparse.ArgumentParser(description="T2.3 - ngưỡng tau_neutral, ROC, bootstrap")
     ap.add_argument("probs", nargs="+", help="file .npz xác suất dev")
     ap.add_argument("--out-dir", default="artifacts/eval")
     ap.add_argument("--n-boot", type=int, default=1000)

@@ -1,4 +1,4 @@
-"""Kiểm thử T2.5: ngưỡng tau_neutral, ROC, bootstrap và kiểm định bắt cặp."""
+"""Kiểm thử T2.3: ngưỡng tau_neutral, ROC, bootstrap và kiểm định bắt cặp."""
 
 from __future__ import annotations
 
