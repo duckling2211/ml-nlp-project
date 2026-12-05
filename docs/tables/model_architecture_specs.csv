@@ -1,0 +1,17 @@
+﻿block,component,shape,params_per_layer,repeat,params_total,trainable,activation,note,pct_of_model
+Embeddings,Word embeddings,64001 × 768,49152768,1,49152768,True,,từ điển BPE 64.001 token,36.409
+Embeddings,Position embeddings,258 × 768,198144,1,198144,True,,tối đa 256 token + 2 vị trí đệm,0.147
+Embeddings,Token type embeddings,1 × 768,768,1,768,True,,,0.001
+Embeddings,LayerNorm,2 × 768,1536,1,1536,True,,,0.001
+Encoder,"Self-attention Q, K, V",3 × (768 × 768 + 768),1771776,12,21261312,True,Softmax,"12 đầu chú ý, mỗi đầu 64 chiều",15.749
+Encoder,Attention output dense,768 × 768 + 768,590592,12,7087104,True,,,5.25
+Encoder,Attention LayerNorm,2 × 768,1536,12,18432,True,,Add & Norm,0.014
+Encoder,FFN intermediate,768 × 3072 + 3072,2362368,12,28348416,True,GELU,,20.999
+Encoder,FFN output,3072 × 768 + 768,2360064,12,28320768,True,,,20.978
+Encoder,FFN LayerNorm,2 × 768,1536,12,18432,True,,Add & Norm,0.014
+Classification head,Dense,768 × 768 + 768,590592,1,590592,True,Tanh,trên vector token <s>,0.437
+Classification head,Output projection,768 × 3 + 3,2307,1,2307,True,Softmax,3 lớp cảm xúc,0.002
+Embeddings,Tổng khối,,,,49353216,True,,,36.558
+Encoder,Tổng khối,,,,85054464,True,,,63.003
+Classification head,Tổng khối,,,,592899,True,,,0.439
+Toàn mô hình,Tổng,,,,135000579,True,,"≈ 135.0M tham số, tất cả đều huấn luyện được khi fine-tune",100.0
