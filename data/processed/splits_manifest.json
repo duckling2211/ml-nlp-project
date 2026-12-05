@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-12-05T15:53:44.287745+00:00",
+  "seed": 42,
+  "target_topic": 0,
+  "raw_file_sha256": {
+    "train": {
+      "sents.txt": "5481dc1fa51f2fe72f22afd89b8aeb7f8945a126af7e66ac622e2ab0291130cb",
+      "sentiments.txt": "480480c3b9a6bc8bdf53339c721e93f8cc30472ac8f0bd21d4440ce1171aefac",
+      "topics.txt": "09cbb8147f419f225b171cadf82410c442d6c24997ab97f48dfa779f4e68a1b9"
+    },
+    "dev": {
+      "sents.txt": "fb7c3cc3173e1383edc03779883d91bb4d6110c8dd881612572a256878aa23b4",
+      "sentiments.txt": "a9584a22c926a54c6042236380c9a65ab8c41467477f7a5d794fb2505c96a9c3",
+      "topics.txt": "7483805b24f5362aa5a2f708509876e0b69bf35753e90199059c2409caad7d96"
+    },
+    "test": {
+      "sents.txt": "75100e0559ecc0d7052870e2e7991391bfa7442bbaee91a6e271157c6fea343b",
+      "sentiments.txt": "0f04ebe3ada9655aff0a4c6eec27e5e7b8f552e26d3a6f06a35831e07e102f18",
+      "topics.txt": "ba04f1bd4014be3c1f1940236a8ceae71a455aa0837295bdbe2cdbcc44bd0745"
+    }
+  },
+  "raw_lecturer_counts": {
+    "train": 8166,
+    "dev": 1151,
+    "test": 2290
+  },
+  "final_lecturer_counts": {
+    "train": 8166,
+    "dev": 1151,
+    "test": 2290
+  },
+  "adjudication_summary": {
+    "applied": 0,
+    "dropped": 0,
+    "relabeled": 0
+  },
+  "cross_split_leakage_audit": {
+    "train_vs_dev": {
+      "overlap_unique_sentences": 0,
+      "sample_overlaps": []
+    },
+    "train_vs_test": {
+      "overlap_unique_sentences": 0,
+      "sample_overlaps": []
+    },
+    "dev_vs_test": {
+      "overlap_unique_sentences": 0,
+      "sample_overlaps": []
+    }
+  }
+}

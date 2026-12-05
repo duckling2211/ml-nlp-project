@@ -1,0 +1,14 @@
+{
+  "dataset": "UIT-VSFC (topic == 0)",
+  "policy": "Manual adjudication applied strictly to train split; dev and test splits remain unmodified.",
+  "decisions": [
+    {
+      "split": "train",
+      "idx": 11292,
+      "action": "relabel",
+      "old_sentiment": 0,
+      "new_sentiment": 2,
+      "reason": "Inspect exact sentence from 01_conflicting_labels.csv and set ground-truth sentiment or action='drop'."
+    }
+  ]
+}
