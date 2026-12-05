@@ -24,3 +24,25 @@ ml-nlp-project/
 ├── tests/            # Automated unit and API contract tests
 ├── api/              # FastAPI inference service
 └── web/              # Interactive review analyzer frontend
+```
+
+## Quickstart
+
+```bash
+# 1. Create virtual environment and install dependencies
+python -m venv .venv
+source .venv/bin/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 2. Reproduce Exploratory Data Analysis
+python scripts/eda.py
+
+# 3. Run test suite
+pytest
+```
+
+## Git Workflow
+
+- `main`: Protected release branch containing verified milestones and reports.
+- `develop`: Integration branch for completed features.
+- `feat/<task-id>-<slug>`: Short-lived feature branches merged via Pull Request.
