@@ -1,0 +1,9 @@
+normalization:
+  unicode_form: "NFC"
+  lowercase: true
+  keep_special_tokens: ["emoticon", "placeholder", "score", "time"]
+discourse_markers:
+  contrast: ["nhưng", "tuy nhiên", "tuy", "mặc dù", "dù", "song"]
+  negation: ["không", "chưa", "chẳng", "chả", "ko", "k", "hok", "hông", "đâu có"]
+  negation_exceptions: ["không những", "không chỉ", "không gian", "không khí", "không ngừng"]
+  diminishers: ["hơi", "khá", "tương đối", "có vẻ", "hình như", "chút"]

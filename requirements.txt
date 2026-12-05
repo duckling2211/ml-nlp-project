@@ -1,0 +1,26 @@
+# Core Data & Numerical Computing
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+pyyaml>=6.0.1
+
+# Classical ML & Vietnamese NLP
+scikit-learn>=1.4.0
+pyvi>=0.1.1
+
+# Deep Learning & Transformer Backbone
+torch>=2.2.0
+transformers>=4.40.0
+accelerate>=0.29.0
+
+# Visualization & Reporting
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Inference API & Testing
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.0
+python-multipart>=0.0.9
+pytest>=8.1.0
+httpx>=0.27.0

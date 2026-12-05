@@ -1,0 +1,5 @@
+# Enforce LF line endings across Windows, WSL, macOS, and Linux
+* text=auto eol=lf
+
+# Preserve exact byte integrity of dataset files for SHA-256 leakage hashing (T1.1)
+data/**/*.txt -text
