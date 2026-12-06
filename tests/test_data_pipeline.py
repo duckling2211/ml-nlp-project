@@ -1,11 +1,23 @@
 import json
 import unicodedata
+import pytest
+import yaml
 from src.data.dataset import load_lecturer_splits
-from src.utils.config import resolve_path
+from src.utils.config import load_config
 
 
-def test_load_lecturer_splits_integrity():
-    dfs = load_lecturer_splits(write_manifest=True)
+@pytest.fixture
+def isolated_pipeline(tmp_path):
+    config = load_config("configs/base.yaml")
+    config["data"]["processed_dir"] = str(tmp_path / "processed")
+    path = tmp_path / "base.yaml"
+    path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    frames = load_lecturer_splits(path, write_manifest=True)
+    return frames, tmp_path / "processed/splits_manifest.json"
+
+
+def test_load_lecturer_splits_integrity(isolated_pipeline):
+    dfs, _ = isolated_pipeline
 
     assert set(dfs.keys()) == {"train", "dev", "test"}
     assert len(dfs["dev"]) == 1151
@@ -18,8 +30,8 @@ def test_load_lecturer_splits_integrity():
         assert df["sent"].map(lambda s: s == unicodedata.normalize("NFC", s)).all()
 
 
-def test_splits_manifest_written():
-    manifest_path = resolve_path("data/processed/splits_manifest.json")
+def test_splits_manifest_written(isolated_pipeline):
+    _, manifest_path = isolated_pipeline
     assert manifest_path.is_file()
 
     with manifest_path.open("r", encoding="utf-8") as f:
