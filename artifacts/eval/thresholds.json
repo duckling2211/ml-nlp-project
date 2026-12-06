@@ -1,0 +1,8 @@
+{
+  "logreg": {
+    "tau_neutral": 0.64
+  },
+  "linear_svm": {
+    "tau_neutral": 0.17
+  }
+}

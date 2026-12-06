@@ -183,3 +183,32 @@ def test_run_end_to_end(tmp_path, data):
     assert set(roc["models"]) == {"good", "noisy"}
     thr = json.loads((tmp_path / "out" / "thresholds.json").read_text(encoding="utf-8"))
     assert thr["good"]["tau_neutral"] == rep["models"]["good"]["threshold"]["tau_neutral"]
+
+
+def test_settings_follow_team_eval_config():
+    cfg = se.load_eval_settings()
+    assert cfg["grid"][0] == 0.05 and cfg["grid"][-1] == 0.95 and len(cfg["grid"]) == 91
+    assert np.allclose(np.diff(cfg["grid"]), 0.01)
+    assert (cfg["n_boot"], cfg["ci_alpha"], cfg["alpha"], cfg["seed"]) == (1000, 0.05, 0.05, 42)
+
+
+def test_settings_reject_unsupported(tmp_path):
+    bad = tmp_path / "eval.yaml"
+    bad.write_text("threshold_tuning: {target_class: 0, search_min: 0.1, search_max: 0.9, search_step: 0.1}\n"
+                   "bootstrap: {n_resamples: 10, confidence_level: 0.9, significance_alpha: 0.1}\n",
+                   encoding="utf-8")
+    with pytest.raises(ValueError, match="Trung tính"):
+        se.load_eval_settings(bad)
+
+
+def test_cli_uses_config_grid(tmp_path, data):
+    y, p = data
+    _save(tmp_path / "a.npz", y, good=p)
+    cfg = tmp_path / "eval.yaml"
+    cfg.write_text("threshold_tuning: {target_class: 1, search_min: 0.2, search_max: 0.4, search_step: 0.1}\n"
+                   "bootstrap: {n_resamples: 20, confidence_level: 0.9, significance_alpha: 0.1, stratified: true}\n",
+                   encoding="utf-8")
+    assert se.main([str(tmp_path / "a.npz"), "--out-dir", str(tmp_path / "out"), "--config", str(cfg)]) == 0
+    rep = json.loads((tmp_path / "out" / "dev_stats_report.json").read_text(encoding="utf-8"))
+    assert rep["models"]["good"]["threshold"]["grid"] == [0.2, 0.3, 0.4]
+    assert (rep["n_boot"], rep["confidence_level"], rep["alpha"]) == (20, 0.9, 0.1)

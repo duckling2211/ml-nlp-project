@@ -23,6 +23,10 @@ Các bước:
 Lưu ý: Macro-F1 sau hiệu chỉnh ngưỡng được đo trên chính dev dùng để chọn
 ngưỡng nên lạc quan; con số khách quan là kết quả trên test ở T3.1.
 
+Tham số (lưới tìm tau, số lần bootstrap, mức tin cậy, mức ý nghĩa) đọc từ
+``configs/eval.yaml``; seed đọc từ ``configs/base.yaml``. Tham số dòng lệnh, nếu
+có, ghi đè cấu hình.
+
 Chạy::
 
     python -m src.eval.stats_eval artifacts/predictions/linear_dev_probs.npz \
@@ -42,10 +46,36 @@ import numpy as np
 from scipy.stats import binomtest
 from sklearn.metrics import roc_auc_score, roc_curve
 
+from src.utils.config import load_config
+
 LABELS = (0, 1, 2)
 NEUTRAL = 1
 LABEL_NAMES = ("tiêu cực", "trung tính", "tích cực")
 DEFAULT_GRID = np.round(np.arange(0.01, 1.0, 0.01), 2)
+EVAL_CONFIG = "configs/eval.yaml"
+BASE_CONFIG = "configs/base.yaml"
+
+
+def load_eval_settings(eval_config: str | Path = EVAL_CONFIG,
+                       base_config: str | Path = BASE_CONFIG) -> dict:
+    """Đọc tham số T2.3 từ cấu hình chung của nhóm và kiểm tra phần code hỗ trợ."""
+    cfg = load_config(eval_config)
+    tt, bs = cfg["threshold_tuning"], cfg["bootstrap"]
+    if tt.get("target_class", NEUTRAL) != NEUTRAL:
+        raise ValueError("Chỉ hỗ trợ hiệu chỉnh ngưỡng cho lớp Trung tính (target_class: 1)")
+    if tt.get("optimize_metric", "macro_f1") != "macro_f1":
+        raise ValueError("Chỉ hỗ trợ optimize_metric: macro_f1")
+    if not bs.get("stratified", True):
+        raise ValueError("Chỉ hỗ trợ bootstrap phân tầng (stratified: true)")
+    lo, hi, step = tt["search_min"], tt["search_max"], tt["search_step"]
+    n_steps = int(round((hi - lo) / step))
+    return {
+        "grid": np.round(lo + step * np.arange(n_steps + 1), 6),
+        "n_boot": int(bs["n_resamples"]),
+        "ci_alpha": round(1 - float(bs["confidence_level"]), 10),
+        "alpha": float(bs["significance_alpha"]),
+        "seed": int(load_config(base_config)["seed"]),
+    }
 
 
 # ------------------------------------------------------------------ đọc dữ liệu
@@ -235,7 +265,10 @@ def mcnemar_test(y_true, pred_a, pred_b, alpha: float = 0.05) -> dict:
 # ------------------------------------------------------------------ chạy
 
 def run(prob_paths: list[str | Path], out_dir: str | Path, n_boot: int = 1000,
-        seed: int = 42, alpha: float = 0.05) -> dict:
+        seed: int = 42, alpha: float = 0.05, grid=DEFAULT_GRID,
+        ci_alpha: float | None = None) -> dict:
+    """``alpha``: mức ý nghĩa của kiểm định; ``ci_alpha``: 1 - mức tin cậy (mặc định = alpha)."""
+    ci_alpha = alpha if ci_alpha is None else ci_alpha
     y, models = load_probs(prob_paths)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -243,14 +276,14 @@ def run(prob_paths: list[str | Path], out_dir: str | Path, n_boot: int = 1000,
     roc = {name: roc_ovr(y, p) for name, p in models.items()}
     per_model, preds = {}, {}
     for name, p in models.items():
-        tuned = tune_neutral_threshold(y, p)
+        tuned = tune_neutral_threshold(y, p, grid)
         preds[name] = predict_tuned(p, tuned["tau_neutral"])
         per_model[name] = {
             "macro_auc": roc[name]["macro_auc"],
             "threshold": tuned,
             "argmax": summarize(y, predict_argmax(p)),
             "tuned": summarize(y, preds[name]),
-            "bootstrap_ci_tuned": bootstrap_ci(y, preds[name], n_boot, seed, alpha),
+            "bootstrap_ci_tuned": bootstrap_ci(y, preds[name], n_boot, seed, ci_alpha),
         }
 
     pairwise = []
@@ -267,7 +300,8 @@ def run(prob_paths: list[str | Path], out_dir: str | Path, n_boot: int = 1000,
         "inputs": [str(p) for p in prob_paths],
         "n_dev": int(len(y)),
         "class_counts": np.bincount(y, minlength=3).tolist(),
-        "n_boot": n_boot, "seed": seed, "alpha": alpha,
+        "n_boot": n_boot, "seed": seed, "alpha": alpha, "confidence_level": round(1 - ci_alpha, 10),
+        "tau_grid": {"min": float(np.min(grid)), "max": float(np.max(grid)), "n": int(len(grid))},
         "note": "Macro-F1 sau hiệu chỉnh đo trên chính dev dùng để chọn tau nên lạc quan; "
                 "kết quả khách quan lấy từ test ở T3.1.",
     }
@@ -287,14 +321,20 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="T2.3 - ngưỡng tau_neutral, ROC, bootstrap")
     ap.add_argument("probs", nargs="+", help="file .npz xác suất dev")
     ap.add_argument("--out-dir", default="artifacts/eval")
-    ap.add_argument("--n-boot", type=int, default=1000)
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--alpha", type=float, default=0.05)
+    ap.add_argument("--config", default=EVAL_CONFIG, help="cấu hình đánh giá (mặc định configs/eval.yaml)")
+    ap.add_argument("--n-boot", type=int, help="ghi đè bootstrap.n_resamples")
+    ap.add_argument("--seed", type=int, help="ghi đè seed trong configs/base.yaml")
+    ap.add_argument("--alpha", type=float, help="ghi đè bootstrap.significance_alpha")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
-    rep = run(args.probs, args.out_dir, args.n_boot, args.seed, args.alpha)
+    cfg = load_eval_settings(args.config)
+    for key in ("n_boot", "seed", "alpha"):
+        if getattr(args, key) is not None:
+            cfg[key] = getattr(args, key)
+    rep = run(args.probs, args.out_dir, cfg["n_boot"], cfg["seed"], cfg["alpha"],
+              grid=cfg["grid"], ci_alpha=cfg["ci_alpha"])
     for name, m in rep["models"].items():
         ci = m["bootstrap_ci_tuned"]["macro_f1"]
         tau = m["threshold"]["tau_neutral"]
