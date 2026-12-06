@@ -1,7 +1,20 @@
+schema_version: 1
+rule_version: "vietnamese-features-v1"
 normalization:
   unicode_form: "NFC"
   lowercase: true
-  keep_special_tokens: ["emoticon", "placeholder", "score", "time"]
+  special_token_policy: "keep"  # keep | drop | normalize
+  # Matching precedence: score, time, placeholder, emoticon, number.
+  # Markers are alphabetic so segmentation/vectorization will not remove them.
+  special_markers:
+    score: "specialscore"
+    time: "specialtime"
+    placeholder: "specialplaceholder"
+    emoticon: "specialemoticon"
+    number: "specialnumber"
+# Binary lexical heuristics extracted BEFORE segmentation or special-token dropping.
+# Column order is a persisted training/inference contract, not a causal explanation.
+feature_order: ["has_negation", "has_contrast", "has_diminisher"]
 discourse_markers:
   contrast: ["nhưng", "tuy nhiên", "tuy", "mặc dù", "dù", "song"]
   negation: ["không", "chưa", "chẳng", "chả", "ko", "k", "hok", "hông", "đâu có"]

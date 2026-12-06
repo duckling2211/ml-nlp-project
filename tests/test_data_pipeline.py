@@ -28,3 +28,9 @@ def test_splits_manifest_written():
     assert manifest["seed"] == 42
     assert set(manifest["raw_file_sha256"].keys()) == {"train", "dev", "test"}
     assert "train_vs_test" in manifest["cross_split_leakage_audit"]
+
+def test_confirmed_duplicate_adjudication():
+    dfs = load_lecturer_splits(write_manifest=False)
+    train = dfs["train"].set_index("idx")
+    assert train.loc[11293, "sent"] == train.loc[11417, "sent"]
+    assert train.loc[11293, "sentiment"] == train.loc[11417, "sentiment"] == 2
