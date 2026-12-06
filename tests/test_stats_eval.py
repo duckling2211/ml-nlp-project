@@ -182,7 +182,15 @@ def test_run_end_to_end(tmp_path, data):
     roc = json.loads((tmp_path / "out" / "dev_roc_curves.json").read_text(encoding="utf-8"))
     assert set(roc["models"]) == {"good", "noisy"}
     thr = json.loads((tmp_path / "out" / "thresholds.json").read_text(encoding="utf-8"))
-    assert thr["good"]["tau_neutral"] == rep["models"]["good"]["threshold"]["tau_neutral"]
+    for name in ("good", "noisy"):
+        tau = rep["models"][name]["threshold"]["tau_neutral"]
+        assert thr[name] == {"tau_neutral": tau, "decision_rule": se.decision_rule(tau)}
+
+
+def test_decision_rule_matches_t32_schema():
+    assert se.decision_rule(None) == {"type": "argmax"}
+    rule = se.decision_rule(np.float64(0.17))
+    assert rule == {"type": "neutral_threshold", "tau": 0.17} and type(rule["tau"]) is float
 
 
 def test_settings_follow_team_eval_config():
@@ -212,3 +220,14 @@ def test_cli_uses_config_grid(tmp_path, data):
     rep = json.loads((tmp_path / "out" / "dev_stats_report.json").read_text(encoding="utf-8"))
     assert rep["models"]["good"]["threshold"]["grid"] == [0.2, 0.3, 0.4]
     assert (rep["n_boot"], rep["confidence_level"], rep["alpha"]) == (20, 0.9, 0.1)
+
+
+def test_plots_render_from_run_outputs(tmp_path, data):
+    from src.eval import plot_t23
+
+    y, p = data
+    _save(tmp_path / "a.npz", y, good=p)
+    se.run([tmp_path / "a.npz"], tmp_path / "eval", n_boot=20)
+    assert plot_t23.main(["--eval-dir", str(tmp_path / "eval"), "--fig-dir", str(tmp_path / "fig")]) == 0
+    for name in ("roc_ovr_dev.png", "neutral_threshold_dev.png"):
+        assert (tmp_path / "fig" / name).read_bytes().startswith(b"\x89PNG")

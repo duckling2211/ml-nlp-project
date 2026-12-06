@@ -1,8 +1,16 @@
 {
   "logreg": {
-    "tau_neutral": 0.64
+    "tau_neutral": 0.64,
+    "decision_rule": {
+      "type": "neutral_threshold",
+      "tau": 0.64
+    }
   },
   "linear_svm": {
-    "tau_neutral": 0.17
+    "tau_neutral": 0.17,
+    "decision_rule": {
+      "type": "neutral_threshold",
+      "tau": 0.17
+    }
   }
 }

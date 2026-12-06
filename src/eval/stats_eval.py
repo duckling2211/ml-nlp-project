@@ -264,6 +264,13 @@ def mcnemar_test(y_true, pred_a, pred_b, alpha: float = 0.05) -> dict:
 
 # ------------------------------------------------------------------ chạy
 
+def decision_rule(tau: float | None) -> dict:
+    """Quy tắc quyết định theo schema T3.2 (``decision_rule`` trong metadata dự đoán test)."""
+    if tau is None:
+        return {"type": "argmax"}
+    return {"type": "neutral_threshold", "tau": float(tau)}
+
+
 def run(prob_paths: list[str | Path], out_dir: str | Path, n_boot: int = 1000,
         seed: int = 42, alpha: float = 0.05, grid=DEFAULT_GRID,
         ci_alpha: float | None = None) -> dict:
@@ -312,8 +319,9 @@ def run(prob_paths: list[str | Path], out_dir: str | Path, n_boot: int = 1000,
     with open(out_dir / "dev_stats_report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     with open(out_dir / "thresholds.json", "w", encoding="utf-8") as f:
-        json.dump({n: {"tau_neutral": m["threshold"]["tau_neutral"]} for n, m in per_model.items()},
-                  f, ensure_ascii=False, indent=2)
+        json.dump({n: {"tau_neutral": m["threshold"]["tau_neutral"],
+                       "decision_rule": decision_rule(m["threshold"]["tau_neutral"])}
+                   for n, m in per_model.items()}, f, ensure_ascii=False, indent=2)
     return report
 
 
