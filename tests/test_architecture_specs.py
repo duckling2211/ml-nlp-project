@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from src.analysis import architecture_specs as a
@@ -50,8 +52,29 @@ def test_split_stats_match_wbs():
     s = a.split_stats().set_index("split")
     assert s.loc[["Train", "Validation", "Test"], "n"].tolist() == [8166, 1151, 2290]
     assert s.loc[["Train", "Validation", "Test"], "pct_of_total"].tolist() == [70.35, 9.92, 19.73]
-    assert s.loc["Train", "imbalance_ratio"] == 27.26
     assert s.loc["Tổng", "n"] == 11607
+    assert s.loc["Validation", ["n_tiêu cực", "n_trung tính", "n_tích cực"]].tolist() == [405, 32, 714]
+
+
+@pytest.mark.skipif(not HAS_DATA, reason="thiếu dữ liệu UIT-VSFC")
+def test_split_stats_apply_t11_adjudication(tmp_path):
+    # Câu trùng ở idx 11293 (tích cực) và 11417 (tiêu cực): T1.1 thống nhất thành tích cực
+    log = tmp_path / "adjudication_log.json"
+    log.write_text(json.dumps({"decisions": [{"split": "train", "idx": 11417, "action": "relabel",
+                                              "old_sentiment": 0, "new_sentiment": 2}]}), encoding="utf-8")
+    s = a.split_stats(adjudication_log=log).set_index("split")
+    assert s.loc["Train", ["n", "n_tiêu cực", "n_trung tính", "n_tích cực"]].tolist() == [8166, 2908, 186, 5072]
+    assert s.loc["Train", "imbalance_ratio"] == 27.27
+
+
+def test_split_stats_from_frames():
+    import pandas as pd
+
+    frames = {sp: pd.DataFrame({"sentiment": ys}) for sp, ys in
+              {"train": [0, 0, 1, 2, 2, 2, 2, 2], "dev": [0, 1, 2], "test": [0, 1, 2, 2]}.items()}
+    s = a.split_stats(frames).set_index("split")
+    assert s.loc["Train", "imbalance_ratio"] == 5.0
+    assert s.loc["Tổng", ["n", "n_tích cực"]].tolist() == [15, 8]
 
 
 def test_draw_architecture(tmp_path):

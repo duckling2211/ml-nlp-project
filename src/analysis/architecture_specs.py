@@ -32,7 +32,6 @@ TABLE_DIR = ROOT / "docs" / "tables"
 FIG_DIR = ROOT / "docs" / "figures"
 
 NUM_LABELS = 3
-LECTURER_TOPIC = 0
 SPLITS = ("train", "dev", "test")
 SPLIT_NAMES = {"train": "Train", "dev": "Validation", "test": "Test"}
 CLASS_NAMES = ("tiêu cực", "trung tính", "tích cực")
@@ -40,20 +39,19 @@ CLASS_NAMES = ("tiêu cực", "trung tính", "tích cực")
 
 # ======================================================== phân phối dữ liệu
 
-def _read_ints(path: Path) -> list[int]:
-    with path.open(encoding="utf-8-sig") as f:
-        return [int(line) for line in f if line.strip()]
+def split_stats(splits: dict[str, pd.DataFrame] | None = None,
+                adjudication_log: str | Path = "data/adjudication_log.json") -> pd.DataFrame:
+    """Số mẫu, tỷ lệ mỗi tập và phân bố lớp (chỉ chủ đề Giảng viên).
 
-
-def split_stats(data_dir: Path = DATA_DIR, topic: int = LECTURER_TOPIC) -> pd.DataFrame:
-    """Số mẫu, tỷ lệ mỗi tập và phân bố lớp (chỉ chủ đề Giảng viên)."""
+    Dữ liệu lấy qua loader của T1.1 (``src.data.dataset.load_lecturer_splits``), nên đã
+    áp dụng ``data/adjudication_log.json`` (sửa nhãn mẫu trùng trong Train).
+    """
+    if splits is None:
+        from src.data.dataset import load_lecturer_splits
+        splits = load_lecturer_splits(adjudication_log=adjudication_log, write_manifest=False)
     rows = []
     for split in SPLITS:
-        y = _read_ints(data_dir / split / "sentiments.txt")
-        t = _read_ints(data_dir / split / "topics.txt")
-        if len(y) != len(t):
-            raise ValueError(f"{split}: số dòng nhãn và chủ đề không khớp")
-        ys = [a for a, b in zip(y, t) if b == topic]
+        ys = splits[split]["sentiment"].tolist()
         counts = [ys.count(c) for c in range(NUM_LABELS)]
         rows.append({"split": SPLIT_NAMES[split], "n": len(ys),
                      **{f"n_{name}": c for name, c in zip(CLASS_NAMES, counts)}})
@@ -296,6 +294,8 @@ def draw_architecture(cfg: dict, out_path: Path, num_labels: int = NUM_LABELS) -
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="T1.3 - phân phối dữ liệu và kiến trúc PhoBERT")
     ap.add_argument("--verify", action="store_true", help="đối chiếu số tham số bằng transformers")
+    ap.add_argument("--adjudication-log", default="data/adjudication_log.json",
+                    help="log sửa nhãn của T1.1 áp dụng cho Train")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -303,7 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_config()
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
 
-    stats = split_stats()
+    stats = split_stats(adjudication_log=args.adjudication_log)
     stats.to_csv(TABLE_DIR / "data_split_stats.csv", index=False, encoding="utf-8-sig")
     print(stats.to_string(index=False))
 
