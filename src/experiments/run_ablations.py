@@ -108,7 +108,7 @@ def run_experiment(train, dev, provenance, config, *, output_root=".", feature_c
                 "calibration": "3 stratified text-group-aware train folds; full pipeline fit inside each fold"}
     exp = root / "artifacts/experiments"
     exp.mkdir(parents=True, exist_ok=True)
-    report = {**metadata, "status": "failed" if missing else "complete", "candidates": records, "winners": winners}
+    report = {**metadata, "status": "failed" if missing else "running", "candidates": records, "winners": winners}
     (exp / "linear_dev_metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     flattened = []
     for r in records:
@@ -132,6 +132,8 @@ def run_experiment(train, dev, provenance, config, *, output_root=".", feature_c
         "feature_config_sha256": metadata["feature_config_sha256"], "provenance": provenance,
     }, allow_unicode=True, sort_keys=False), encoding="utf-8")
     export_models(models, dev, metadata, root / "artifacts/checkpoints/linear", root / "artifacts/predictions/linear_dev_probs.npz")
+    report["status"] = "complete"
+    (exp / "linear_dev_metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return report
 
 

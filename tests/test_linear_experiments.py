@@ -77,3 +77,18 @@ def test_invalid_provenance_prevents_experiment_publication(tmp_path, linear_fra
     train["split"] = "dev"
     with pytest.raises(ValueError, match="train"):
         run_experiment(train, dev, provenance, small_config(), output_root=tmp_path)
+
+
+def test_failed_export_never_marks_experiment_complete(tmp_path, linear_frames, monkeypatch):
+    import src.experiments.run_ablations as runner
+
+    def fail(*args, **kwargs):
+        raise OSError("simulated export failure")
+    monkeypatch.setattr(runner, "export_models", fail)
+    train, dev = linear_frames
+    grid = [p for p in candidate_grid(small_config()) if p["policy"] == "keep" and p["discourse"] is False]
+    with pytest.raises(OSError, match="export failure"):
+        runner.run_experiment(train, dev, experiment_provenance(train, dev), small_config(),
+                              output_root=tmp_path, segmenter=identity_segmenter, grid=grid, fractions=(1.,))
+    report = json.loads((tmp_path / "artifacts/experiments/linear_dev_metrics.json").read_text())
+    assert report["status"] == "running"

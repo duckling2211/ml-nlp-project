@@ -1,0 +1,56 @@
+schema_version: 1
+run_id: linear-20261206T045701591525Z
+selection_metric: dev_macro_f1
+fit_split: train
+models:
+  logreg:
+    family: logreg
+    policy: normalize
+    discourse: false
+    C: 10.0
+    class_weight: balanced
+    max_iter: 1000
+  linear_svm:
+    family: linear_svm
+    policy: normalize
+    discourse: false
+    C: 1.0
+    class_weight: balanced
+    max_iter: 5000
+feature_config_sha256: 4695123f443be0bf45ea8649c233cfd9c8e59a620e18596e21135b74e9e4ccf9
+provenance:
+  schema_version: 1
+  approved: true
+  approval_reference: 'T1.1 PR #1 merged; user-confirmed positive duplicate adjudication'
+  adjudication_sha256: a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c
+  manifest_sha256: 4d30ab78418173637a710abd6ab265aeefe7c666c4b81c428f048e24a071c981
+  class_order:
+  - 0
+  - 1
+  - 2
+  seed: 42
+  splits:
+    train:
+      schema_version: 1
+      approved: true
+      approval_reference: 'T1.1 PR #1 merged; user-confirmed positive duplicate adjudication'
+      split: train
+      row_count: 8166
+      snapshot_sha256: 7c5700a93f6965e1caaf85e234c8a26ea4e032651563f85a24fd402569d8fe8e
+      source_sha256:
+        sents.txt: 5481dc1fa51f2fe72f22afd89b8aeb7f8945a126af7e66ac622e2ab0291130cb
+        sentiments.txt: 480480c3b9a6bc8bdf53339c721e93f8cc30472ac8f0bd21d4440ce1171aefac
+        topics.txt: 09cbb8147f419f225b171cadf82410c442d6c24997ab97f48dfa779f4e68a1b9
+      adjudication_sha256: a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c
+    dev:
+      schema_version: 1
+      approved: true
+      approval_reference: 'T1.1 PR #1 merged; user-confirmed positive duplicate adjudication'
+      split: dev
+      row_count: 1151
+      snapshot_sha256: 7f65e3b3166a4a06d8702964f2f8107c1478cb0ecadf6651b6e3d9a5289fa317
+      source_sha256:
+        sents.txt: fb7c3cc3173e1383edc03779883d91bb4d6110c8dd881612572a256878aa23b4
+        sentiments.txt: a9584a22c926a54c6042236380c9a65ab8c41467477f7a5d794fb2505c96a9c3
+        topics.txt: 7483805b24f5362aa5a2f708509876e0b69bf35753e90199059c2409caad7d96
+      adjudication_sha256: a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c

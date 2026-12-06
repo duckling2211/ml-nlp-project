@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "run_id": "linear-20261206T045701591525Z",
+  "seed": 42,
+  "class_order": [
+    0,
+    1,
+    2
+  ],
+  "decision_rule": "argmax",
+  "provenance": {
+    "schema_version": 1,
+    "approved": true,
+    "approval_reference": "T1.1 PR #1 merged; user-confirmed positive duplicate adjudication",
+    "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c",
+    "manifest_sha256": "4d30ab78418173637a710abd6ab265aeefe7c666c4b81c428f048e24a071c981",
+    "class_order": [
+      0,
+      1,
+      2
+    ],
+    "seed": 42,
+    "splits": {
+      "train": {
+        "schema_version": 1,
+        "approved": true,
+        "approval_reference": "T1.1 PR #1 merged; user-confirmed positive duplicate adjudication",
+        "split": "train",
+        "row_count": 8166,
+        "snapshot_sha256": "7c5700a93f6965e1caaf85e234c8a26ea4e032651563f85a24fd402569d8fe8e",
+        "source_sha256": {
+          "sents.txt": "5481dc1fa51f2fe72f22afd89b8aeb7f8945a126af7e66ac622e2ab0291130cb",
+          "sentiments.txt": "480480c3b9a6bc8bdf53339c721e93f8cc30472ac8f0bd21d4440ce1171aefac",
+          "topics.txt": "09cbb8147f419f225b171cadf82410c442d6c24997ab97f48dfa779f4e68a1b9"
+        },
+        "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c"
+      },
+      "dev": {
+        "schema_version": 1,
+        "approved": true,
+        "approval_reference": "T1.1 PR #1 merged; user-confirmed positive duplicate adjudication",
+        "split": "dev",
+        "row_count": 1151,
+        "snapshot_sha256": "7f65e3b3166a4a06d8702964f2f8107c1478cb0ecadf6651b6e3d9a5289fa317",
+        "source_sha256": {
+          "sents.txt": "fb7c3cc3173e1383edc03779883d91bb4d6110c8dd881612572a256878aa23b4",
+          "sentiments.txt": "a9584a22c926a54c6042236380c9a65ab8c41467477f7a5d794fb2505c96a9c3",
+          "topics.txt": "7483805b24f5362aa5a2f708509876e0b69bf35753e90199059c2409caad7d96"
+        },
+        "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c"
+      }
+    }
+  },
+  "config": {
+    "tfidf": {
+      "ngram_range": [
+        1,
+        3
+      ],
+      "min_df": 2,
+      "sublinear_tf": true
+    },
+    "logistic_regression": {
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "C_grid": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "class_weight_grid": [
+        null,
+        "balanced"
+      ]
+    },
+    "linear_svm": {
+      "max_iter": 5000,
+      "C_grid": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "class_weight": "balanced"
+    }
+  },
+  "config_sha256": "b7c304406f6016891194f697f7906f965b713bf5ce7376dc0f9ca088e105d4ad",
+  "feature_config": {
+    "schema_version": 1,
+    "rule_version": "vietnamese-features-v1",
+    "normalization": {
+      "unicode_form": "NFC",
+      "lowercase": true,
+      "special_token_policy": "keep",
+      "special_markers": {
+        "score": "specialscore",
+        "time": "specialtime",
+        "placeholder": "specialplaceholder",
+        "emoticon": "specialemoticon",
+        "number": "specialnumber"
+      }
+    },
+    "feature_order": [
+      "has_negation",
+      "has_contrast",
+      "has_diminisher"
+    ],
+    "discourse_markers": {
+      "contrast": [
+        "nhưng",
+        "tuy nhiên",
+        "tuy",
+        "mặc dù",
+        "dù",
+        "song"
+      ],
+      "negation": [
+        "không",
+        "chưa",
+        "chẳng",
+        "chả",
+        "ko",
+        "k",
+        "hok",
+        "hông",
+        "đâu có"
+      ],
+      "negation_exceptions": [
+        "không những",
+        "không chỉ",
+        "không gian",
+        "không khí",
+        "không ngừng"
+      ],
+      "diminishers": [
+        "hơi",
+        "khá",
+        "tương đối",
+        "có vẻ",
+        "hình như",
+        "chút"
+      ]
+    }
+  },
+  "feature_config_sha256": "4695123f443be0bf45ea8649c233cfd9c8e59a620e18596e21135b74e9e4ccf9",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "pyvi": "0.1.1",
+    "joblib": "1.6.0"
+  },
+  "git_revision": "e5b7274e270c1f8278666dc25a5d55180593dc5f",
+  "working_tree_dirty": true,
+  "source_files_sha256": {
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data/apply_adjudication.py": "43e1d0a4bbcb005f0752eae328aac23815eb355e6dc10002de55f1680a92ff70",
+    "src/data/dataset.py": "6b7cad257d7b3d0ef7e9b5f20faa8852cba88beee9db54a1696d25d20f62761f",
+    "src/data/feature_splits.py": "4a4c799f43f11844cd25d206a0683fc27ab340c87008f80a971c37de5ca77c95",
+    "src/data/leakage_guard.py": "b115b75daed842b49e57114150199fa26e6b937e72905ade8c919fed3be38ad2",
+    "src/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/eval/plot_diagnostics.py": "a11b1e55662d519cd637681c0aa99b172b03133a311e31b5263b5e02fea5bc62",
+    "src/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/experiments/run_ablations.py": "1e4adfef5459a61cca39a3fe0b2d0456b710c46451a36aa1717162a607519558",
+    "src/explain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/explain/attributor.py": "b86878b11e8030a35cdfaff69fb756b38cb2764ab733e2a2581e2ba722394020",
+    "src/features/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/features/discourse.py": "ba4cfb5fbcd06111f5a5098ff4457fd236bf36cf8160570186b7dcfb7fb3a59e",
+    "src/features/normalizer.py": "701b774c7de86c7ea8924b43f09e9bf6b2fb0925b82771ac1ff20c5a1b834381",
+    "src/features/phobert_tokenizer.py": "ee2775e4bffdf1fb3fd5144a30a5715a55865eeb45403f422597a75a09751d5b",
+    "src/features/tfidf_vectorizer.py": "5536faeaa789dbc8a27cf94cfb0982ca093733749432724ffcc7fac756ac8fb9",
+    "src/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/models/linear_baselines.py": "1c5c9e6a4de3fa5d0eb609308baebbe2cb73935b220af1c290d67c9a9b376238",
+    "src/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/utils/config.py": "c80c9ff713ad0b361fdc192a9605a45f6f9da866c7682d1e2b0df4ea53798669"
+  },
+  "model_ids": {
+    "logreg": "linear-20261206T045701591525Z:logreg",
+    "linear_svm": "linear-20261206T045701591525Z:linear_svm"
+  },
+  "selection": "dev Macro-F1 descending, C ascending, unweighted LR, keep/normalize/drop, discourse off/on",
+  "calibration": "3 stratified text-group-aware train folds; full pipeline fit inside each fold"
+}
