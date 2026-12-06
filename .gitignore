@@ -31,3 +31,5 @@ models/registry/**/*.onnx
 *.ckpt
 *.h5
 wandb/
+.codex/
+openspec/
