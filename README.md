@@ -16,11 +16,38 @@ ml-nlp-project/
 ├── configs/          # Experiment and hyperparameter YAML configs
 ├── data/             # UIT-VSFC splits (train/, dev/, test/) and processed manifests
 ├── output_eda/       # Exploratory Data Analysis figures, N-gram tables, and stats
-├── scripts/          # Standalone utility scripts (eda.py)
 ├── src/              # Modular ML pipeline (data, features, models, experiments, eval, explain)
 ├── artifacts/        # Saved metrics, ROC curves, epoch logs, and error cases
 ├── models/registry/  # Versioned champion & fast-inference model artifacts
 ├── docs/             # Architecture diagrams, learning curves, and comparison tables
 ├── tests/            # Automated unit and API contract tests
 ├── api/              # FastAPI inference service
-└── web/              # Interactive review analyzer frontend
+├── web/              # Interactive review analyzer frontend
+└── eda.py            # Standalone Exploratory Data Analysis script
+```
+
+## Quickstart
+
+```bash
+# 1. Create virtual environment and install dependencies
+python -m venv .venv
+source .venv/Scripts/activate   # Git Bash (Windows)
+# .\.venv\Scripts\Activate.ps1  # Windows PowerShell
+# source .venv/bin/activate     # Linux / macOS
+pip install -r requirements.txt
+
+# 2. Reproduce Exploratory Data Analysis
+python eda.py
+
+# 3. Generate verified dataset splits manifest
+python -m src.data.dataset
+
+# 4. Run test suite
+pytest
+```
+
+## Git Workflow
+
+- `main`: Protected release branch containing verified milestones and reports.
+- `develop`: Integration branch for completed features.
+- `feat/<task-id>-<slug>`: Short-lived feature branches merged via Pull Request.
