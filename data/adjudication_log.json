@@ -4,11 +4,12 @@
   "decisions": [
     {
       "split": "train",
-      "idx": 11292,
+      "idx": 11417,
       "action": "relabel",
       "old_sentiment": 0,
       "new_sentiment": 2,
-      "reason": "Inspect exact sentence from 01_conflicting_labels.csv and set ground-truth sentiment or action='drop'."
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "User adjudication in this session: unify duplicate lecturer feedback at original zero-based idx 11293 and 11417 as positive (2). idx 11293 already has label 2; only idx 11417 is relabeled."
     }
   ]
 }

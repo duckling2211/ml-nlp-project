@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "split": "train",
+  "sample_count": 8166,
+  "length_definition": "untruncated segmented PhoBERT BPE IDs including BOS/EOS",
+  "percentiles": {
+    "P50": 11.0,
+    "P90": 22.0,
+    "P95": 27.0,
+    "P99": 43.0
+  },
+  "maximum": 131,
+  "histogram": {
+    "4": 34,
+    "5": 187,
+    "6": 510,
+    "7": 756,
+    "8": 837,
+    "9": 850,
+    "10": 718,
+    "11": 632,
+    "12": 539,
+    "13": 457,
+    "14": 377,
+    "15": 286,
+    "16": 254,
+    "17": 246,
+    "18": 180,
+    "19": 179,
+    "20": 127,
+    "21": 140,
+    "22": 85,
+    "23": 97,
+    "24": 86,
+    "25": 75,
+    "26": 53,
+    "27": 55,
+    "28": 40,
+    "29": 34,
+    "30": 28,
+    "31": 31,
+    "32": 23,
+    "33": 24,
+    "34": 29,
+    "35": 25,
+    "36": 17,
+    "37": 17,
+    "38": 9,
+    "39": 14,
+    "40": 8,
+    "41": 15,
+    "42": 6,
+    "43": 6,
+    "44": 5,
+    "45": 6,
+    "46": 6,
+    "47": 6,
+    "48": 9,
+    "49": 5,
+    "50": 3,
+    "51": 3,
+    "52": 2,
+    "53": 2,
+    "54": 2,
+    "55": 1,
+    "56": 3,
+    "57": 2,
+    "58": 4,
+    "60": 3,
+    "61": 1,
+    "62": 3,
+    "63": 1,
+    "66": 1,
+    "67": 2,
+    "68": 2,
+    "70": 2,
+    "72": 1,
+    "74": 1,
+    "79": 1,
+    "82": 1,
+    "113": 1,
+    "131": 1
+  },
+  "candidates": [
+    {
+      "max_length": 32,
+      "truncated_count": 250,
+      "truncation_rate": 0.030614744060739652,
+      "coverage": 0.9693852559392604
+    },
+    {
+      "max_length": 48,
+      "truncated_count": 48,
+      "truncation_rate": 0.005878030859662013,
+      "coverage": 0.994121969140338
+    },
+    {
+      "max_length": 64,
+      "truncated_count": 13,
+      "truncation_rate": 0.0015919666911584618,
+      "coverage": 0.9984080333088415
+    },
+    {
+      "max_length": 96,
+      "truncated_count": 2,
+      "truncation_rate": 0.0002449179524859172,
+      "coverage": 0.9997550820475141
+    },
+    {
+      "max_length": 128,
+      "truncated_count": 1,
+      "truncation_rate": 0.0001224589762429586,
+      "coverage": 0.999877541023757
+    },
+    {
+      "max_length": 256,
+      "truncated_count": 0,
+      "truncation_rate": 0.0,
+      "coverage": 1.0
+    }
+  ],
+  "selected_max_length": 48,
+  "selection_rule": "smallest supported candidate covering target fraction; otherwise supported maximum",
+  "target_coverage": 0.99,
+  "coverage_target_met": true,
+  "selected_truncation_rate": 0.005878030859662013,
+  "provenance": {
+    "schema_version": 1,
+    "split": "train",
+    "approved": true,
+    "approval_reference": "T1.1 merged in origin/develop 9b736ae; user authorized positive label for duplicate pair in this session",
+    "row_count": 8166,
+    "snapshot_sha256": "7c5700a93f6965e1caaf85e234c8a26ea4e032651563f85a24fd402569d8fe8e",
+    "source_sha256": {
+      "sents.txt": "5481dc1fa51f2fe72f22afd89b8aeb7f8945a126af7e66ac622e2ab0291130cb",
+      "sentiments.txt": "480480c3b9a6bc8bdf53339c721e93f8cc30472ac8f0bd21d4440ce1171aefac",
+      "topics.txt": "09cbb8147f419f225b171cadf82410c442d6c24997ab97f48dfa779f4e68a1b9"
+    },
+    "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c"
+  },
+  "tokenizer": {
+    "resource_kind": "pretrained",
+    "model_name": "vinai/phobert-base-v2",
+    "revision": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
+    "segmenter": "pyvi.ViTokenizer",
+    "pyvi_version": "0.1.1",
+    "transformers_version": "4.57.6",
+    "tokenizer_class": "PhobertTokenizer",
+    "special_token_ids": {
+      "bos": 0,
+      "eos": 2,
+      "pad": 1
+    },
+    "model_max_position_embeddings": 258,
+    "model_max_length": 256,
+    "max_length": 64,
+    "normalization": {
+      "rule_version": "vietnamese-features-v1",
+      "config_sha256": "4695123f443be0bf45ea8649c233cfd9c8e59a620e18596e21135b74e9e4ccf9",
+      "policy": "keep",
+      "config": {
+        "schema_version": 1,
+        "rule_version": "vietnamese-features-v1",
+        "normalization": {
+          "unicode_form": "NFC",
+          "lowercase": true,
+          "special_token_policy": "keep",
+          "special_markers": {
+            "score": "specialscore",
+            "time": "specialtime",
+            "placeholder": "specialplaceholder",
+            "emoticon": "specialemoticon",
+            "number": "specialnumber"
+          }
+        },
+        "feature_order": [
+          "has_negation",
+          "has_contrast",
+          "has_diminisher"
+        ],
+        "discourse_markers": {
+          "contrast": [
+            "nhưng",
+            "tuy nhiên",
+            "tuy",
+            "mặc dù",
+            "dù",
+            "song"
+          ],
+          "negation": [
+            "không",
+            "chưa",
+            "chẳng",
+            "chả",
+            "ko",
+            "k",
+            "hok",
+            "hông",
+            "đâu có"
+          ],
+          "negation_exceptions": [
+            "không những",
+            "không chỉ",
+            "không gian",
+            "không khí",
+            "không ngừng"
+          ],
+          "diminishers": [
+            "hơi",
+            "khá",
+            "tương đối",
+            "có vẻ",
+            "hình như",
+            "chút"
+          ]
+        }
+      }
+    }
+  },
+  "profile_settings": {
+    "candidates": [
+      32,
+      48,
+      64,
+      96,
+      128,
+      256
+    ],
+    "target_coverage": 0.99,
+    "include_special_tokens": true,
+    "padding": false,
+    "truncation": false
+  },
+  "profile_settings_sha256": "1f8447a6b6373bf179e4767112604891983b4383e9a0e6a5b3e0d618568419bb",
+  "packages": {
+    "numpy": "2.5.5"
+  }
+}

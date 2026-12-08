@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "scope": "training_only",
+  "inputs": [
+    {
+      "path": "artifacts/experiments/linear_learning_curves.csv",
+      "sha256": "4e6a0f2e63ac8a067cb1d2d9db0d1e787f1e9e75ff9dd63322cebf6eadf4fb23"
+    }
+  ],
+  "training": [
+    {
+      "model": "linear_svm",
+      "run_id": "linear-20261206T045701591525Z",
+      "axis": "train_size",
+      "point_count": 5,
+      "latest": {
+        "accuracy": {
+          "x": 8166,
+          "train": 0.9778349253000245,
+          "dev": 0.9322328410078193,
+          "train_minus_dev": 0.045602084292205136
+        },
+        "macro_f1": {
+          "x": 8166,
+          "train": 0.860902715390579,
+          "dev": 0.6280044132425386,
+          "train_minus_dev": 0.23289830214804041
+        }
+      },
+      "changes": {
+        "accuracy": {
+          "train_last_minus_first": 0.007174778600757992,
+          "dev_last_minus_first": 0.03040834057341446
+        },
+        "macro_f1": {
+          "train_last_minus_first": 0.20653339880285448,
+          "dev_last_minus_first": 0.022454628407993504
+        }
+      },
+      "interpretation": "Train/dev gaps and trends are descriptive evidence for fit diagnosis. A growing train advantage with falling dev performance is consistent with overfitting; low performance on both needs comparison to the majority baseline and model capacity. Dropout/L2/early-stopping effects require controlled comparisons.",
+      "statuses": {
+        "ok": 5
+      }
+    },
+    {
+      "model": "logreg",
+      "run_id": "linear-20261206T045701591525Z",
+      "axis": "train_size",
+      "point_count": 5,
+      "latest": {
+        "accuracy": {
+          "x": 8166,
+          "train": 0.993999510164095,
+          "dev": 0.9270199826238054,
+          "train_minus_dev": 0.06697952754028969
+        },
+        "macro_f1": {
+          "x": 8166,
+          "train": 0.9795373911666116,
+          "dev": 0.7419369562116674,
+          "train_minus_dev": 0.2376004349549442
+        }
+      },
+      "changes": {
+        "accuracy": {
+          "train_last_minus_first": -0.0035555020608438737,
+          "dev_last_minus_first": 0.03040834057341435
+        },
+        "macro_f1": {
+          "train_last_minus_first": -0.010686382801719518,
+          "dev_last_minus_first": 0.07280852366860069
+        }
+      },
+      "interpretation": "Train/dev gaps and trends are descriptive evidence for fit diagnosis. A growing train advantage with falling dev performance is consistent with overfitting; low performance on both needs comparison to the majority baseline and model capacity. Dropout/L2/early-stopping effects require controlled comparisons.",
+      "statuses": {
+        "ok": 5
+      }
+    }
+  ],
+  "missing_inputs": [
+    "phobert_epoch_logs"
+  ],
+  "test_status": "not_requested"
+}

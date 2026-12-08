@@ -6,6 +6,7 @@ pyyaml>=6.0.1
 
 # Classical ML & Vietnamese NLP
 scikit-learn>=1.4.0
+joblib>=1.3.0  # Persist complete fitted linear/calibration pipelines
 pyvi>=0.1.1
 
 # Deep Learning & Transformer Backbone

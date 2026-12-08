@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T15:53:44.287745+00:00",
+  "generated_at_utc": "2026-12-06T04:47:45.867341+00:00",
   "seed": 42,
   "target_topic": 0,
   "raw_file_sha256": {
@@ -30,9 +30,10 @@
     "test": 2290
   },
   "adjudication_summary": {
-    "applied": 0,
+    "applied": 1,
+    "relabeled": 1,
     "dropped": 0,
-    "relabeled": 0
+    "post_adjudication_train_rows": 8166
   },
   "cross_split_leakage_audit": {
     "train_vs_dev": {
