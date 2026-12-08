@@ -1,7 +1,7 @@
 {
   "task": "T2.2",
-  "generated_at_utc": "2026-12-08T08:45:15.432919+00:00",
-  "git_commit": "7a63bd0c4f48393e8cc38b37623d54dd10fadc2b",
+  "generated_at_utc": "2026-12-08T17:23:52.483033+00:00",
+  "git_commit": "6edd453682691e566a58deafdd2576d87a69506d",
   "working_tree_dirty": false,
   "device": "cuda",
   "config": {
@@ -9,7 +9,7 @@
     "max_length": 48,
     "batch_size": 32,
     "eval_batch_size": 64,
-    "epochs": 6,
+    "epochs": 5,
     "learning_rate": 2e-05,
     "weight_decay": 0.01,
     "warmup_ratio": 0.1,
@@ -19,28 +19,6 @@
     "tokenizer_revision": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
     "word_segmenter": "pyvi",
     "normalization_policy": "keep",
-    "length_profile": {
-      "candidates": [
-        32,
-        48,
-        64,
-        96,
-        128,
-        256
-      ],
-      "target_coverage": 0.99,
-      "include_special_tokens": true,
-      "path": "artifacts/eda/subword_length_profile.json"
-    },
-    "training": {
-      "epochs": 5,
-      "batch_size": 32,
-      "learning_rate": 2e-05,
-      "weight_decay": 0.01,
-      "warmup_ratio": 0.1,
-      "dropout": 0.1,
-      "early_stopping_patience": 2
-    },
     "losses_to_compare": [
       {
         "name": "ce"
@@ -55,7 +33,8 @@
           2.0
         ]
       }
-    ]
+    ],
+    "dropout": 0.1
   },
   "tokenizer_metadata": {
     "resource_kind": "pretrained",
@@ -181,8 +160,8 @@
   },
   "n_train": 8166,
   "n_dev": 1151,
-  "winner_variant": "focal_g1.5",
-  "winner_dev_macro_f1": 0.861057,
+  "winner_variant": "weighted",
+  "winner_dev_macro_f1": 0.846206,
   "results": [
     {
       "variant_id": "ce",
@@ -190,18 +169,18 @@
       "gamma": 0.0,
       "use_alpha_in_focal": false,
       "class_weights": null,
-      "best_epoch": 5,
-      "train_accuracy": 0.988244,
-      "train_macro_f1": 0.952246,
-      "dev_loss": 0.207369,
-      "dev_accuracy": 0.953953,
-      "dev_macro_f1": 0.80137,
-      "dev_neg_f1": 0.953317,
-      "dev_neu_precision": 0.666667,
-      "dev_neu_recall": 0.375,
-      "dev_neu_f1": 0.48,
-      "dev_pos_f1": 0.970793,
-      "macro_f1_gap": 0.150876,
+      "best_epoch": 3,
+      "train_accuracy": 0.981141,
+      "train_macro_f1": 0.911919,
+      "dev_loss": 0.158995,
+      "dev_accuracy": 0.960035,
+      "dev_macro_f1": 0.827677,
+      "dev_neg_f1": 0.958435,
+      "dev_neu_precision": 0.736842,
+      "dev_neu_recall": 0.4375,
+      "dev_neu_f1": 0.54902,
+      "dev_pos_f1": 0.975576,
+      "macro_f1_gap": 0.084242,
       "checkpoint_dir": "/content/drive/MyDrive/uit_vsfc_checkpoints/phobert_ce"
     },
     {
@@ -214,18 +193,18 @@
         14.634409,
         0.536672
       ],
-      "best_epoch": 3,
-      "train_accuracy": 0.978202,
-      "train_macro_f1": 0.91933,
-      "dev_loss": 0.671478,
+      "best_epoch": 4,
+      "train_accuracy": 0.986285,
+      "train_macro_f1": 0.956935,
+      "dev_loss": 0.911215,
       "dev_accuracy": 0.960904,
-      "dev_macro_f1": 0.839714,
-      "dev_neg_f1": 0.963145,
-      "dev_neu_precision": 0.695652,
+      "dev_macro_f1": 0.846206,
+      "dev_neg_f1": 0.960591,
+      "dev_neu_precision": 0.761905,
       "dev_neu_recall": 0.5,
-      "dev_neu_f1": 0.581818,
-      "dev_pos_f1": 0.97418,
-      "macro_f1_gap": 0.079616,
+      "dev_neu_f1": 0.603774,
+      "dev_pos_f1": 0.974252,
+      "macro_f1_gap": 0.110729,
       "checkpoint_dir": "/content/drive/MyDrive/uit_vsfc_checkpoints/phobert_weighted"
     },
     {
@@ -234,18 +213,18 @@
       "gamma": 1.5,
       "use_alpha_in_focal": false,
       "class_weights": null,
-      "best_epoch": 3,
-      "train_accuracy": 0.981141,
-      "train_macro_f1": 0.917646,
-      "dev_loss": 0.073675,
-      "dev_accuracy": 0.965248,
-      "dev_macro_f1": 0.861057,
-      "dev_neg_f1": 0.963325,
-      "dev_neu_precision": 0.809524,
-      "dev_neu_recall": 0.53125,
-      "dev_neu_f1": 0.641509,
-      "dev_pos_f1": 0.978337,
-      "macro_f1_gap": 0.056589,
+      "best_epoch": 5,
+      "train_accuracy": 0.989958,
+      "train_macro_f1": 0.965821,
+      "dev_loss": 0.088403,
+      "dev_accuracy": 0.959166,
+      "dev_macro_f1": 0.824189,
+      "dev_neg_f1": 0.960494,
+      "dev_neu_precision": 0.7,
+      "dev_neu_recall": 0.4375,
+      "dev_neu_f1": 0.538462,
+      "dev_pos_f1": 0.973611,
+      "macro_f1_gap": 0.141632,
       "checkpoint_dir": "/content/drive/MyDrive/uit_vsfc_checkpoints/phobert_focal_g1.5"
     },
     {
@@ -254,18 +233,18 @@
       "gamma": 2.0,
       "use_alpha_in_focal": false,
       "class_weights": null,
-      "best_epoch": 3,
-      "train_accuracy": 0.983835,
-      "train_macro_f1": 0.942679,
-      "dev_loss": 0.061856,
-      "dev_accuracy": 0.958297,
-      "dev_macro_f1": 0.819825,
-      "dev_neg_f1": 0.956416,
-      "dev_neu_precision": 0.6,
-      "dev_neu_recall": 0.46875,
-      "dev_neu_f1": 0.526316,
-      "dev_pos_f1": 0.976744,
-      "macro_f1_gap": 0.122854,
+      "best_epoch": 4,
+      "train_accuracy": 0.988979,
+      "train_macro_f1": 0.957037,
+      "dev_loss": 0.078655,
+      "dev_accuracy": 0.957428,
+      "dev_macro_f1": 0.810339,
+      "dev_neg_f1": 0.959509,
+      "dev_neu_precision": 0.75,
+      "dev_neu_recall": 0.375,
+      "dev_neu_f1": 0.5,
+      "dev_pos_f1": 0.971508,
+      "macro_f1_gap": 0.146698,
       "checkpoint_dir": "/content/drive/MyDrive/uit_vsfc_checkpoints/phobert_focal_g2.0"
     }
   ]
