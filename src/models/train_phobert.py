@@ -85,7 +85,7 @@ def load_training_config(path: Path = DEFAULT_PHOBERT_CONFIG) -> dict[str, Any]:
         "max_length": 48,
         "batch_size": 32,
         "eval_batch_size": 64,
-        "epochs": 6,
+        "epochs": 5,
         "learning_rate": 2e-5,
         "weight_decay": 0.01,
         "warmup_ratio": 0.10,
@@ -93,10 +93,21 @@ def load_training_config(path: Path = DEFAULT_PHOBERT_CONFIG) -> dict[str, Any]:
         "patience": 2,
         "seed": 42,
     }
+    aliases = {
+        "lr": "learning_rate",
+        "num_epochs": "epochs",
+        "train_batch_size": "batch_size",
+        "early_stopping_patience": "patience",
+    }
     if path.is_file():
         with path.open(encoding="utf-8") as f:
             loaded = yaml.safe_load(f) or {}
-        defaults.update(loaded)
+        top_level = {k: v for k, v in loaded.items() if not isinstance(v, dict)}
+        training_cfg = loaded.get("training") if isinstance(loaded.get("training"), dict) else {}
+        for section in (top_level, training_cfg):
+            for k, v in section.items():
+                target_key = aliases.get(k, k)
+                defaults[target_key] = v
     return defaults
 
 
@@ -466,9 +477,10 @@ def main(argv: list[str] | None = None) -> int:
     args.summary_json.write_text(json.dumps(summary_payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     args.probs_npz.parent.mkdir(parents=True, exist_ok=True)
+    idx_dev = dev_df["idx"].to_numpy(dtype=np.int64)
     npz_arrays: dict[str, np.ndarray] = {
-        "y_dev": y_dev,
-        "probs_phobert": dev_probs_by_variant[winner["variant_id"]],
+        "idx": idx_dev,
+        "y_true": y_dev,
     }
     for vid, arr in dev_probs_by_variant.items():
         npz_arrays[f"probs_phobert_{vid.replace('.', '_')}"] = arr
