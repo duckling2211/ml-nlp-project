@@ -3,6 +3,7 @@
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
 import tempfile
 
@@ -34,10 +35,17 @@ def load_feature_splits(config_path="configs/base.yaml", *, splits=("train", "de
         if hashes[split] != manifest.get("raw_file_sha256", {}).get(split):
             raise ValueError(f"Stale manifest: source hashes differ for {split}")
     # The upstream loader honors config.data.splits; disable its all-split manifest writer.
-    with tempfile.NamedTemporaryFile("w", suffix=".yaml", encoding="utf-8") as handle:
+    handle = tempfile.NamedTemporaryFile("w", suffix=".yaml", encoding="utf-8", delete=False)
+    tmp_cfg = handle.name
+    try:
         yaml.safe_dump(config, handle)
-        handle.flush()
-        frames = load_lecturer_splits(handle.name, adjudication_log=log_path, write_manifest=False)
+        handle.close()
+        frames = load_lecturer_splits(tmp_cfg, adjudication_log=log_path, write_manifest=False)
+    finally:
+        if not handle.closed:
+            handle.close()
+        if os.path.exists(tmp_cfg):
+            os.unlink(tmp_cfg)
     for split, frame in frames.items():
         if len(frame) != manifest.get("final_lecturer_counts", {}).get(split):
             raise ValueError(f"Stale manifest: final {split} count differs")
