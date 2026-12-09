@@ -69,7 +69,7 @@ def load_test_split_strict(
         )
 
     config = deepcopy(load_config(config_path))
-    config["data"]["splits"] = ["test"]
+    config["data"]["splits"] = ["train", "dev", "test"]
     manifest = json.loads(resolve_path(manifest_path).read_text(encoding="utf-8"))
     data_dir = resolve_path(config["data"]["raw_dir"])
 
