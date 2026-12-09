@@ -29,7 +29,11 @@ FIG_DIR = ROOT / "docs" / "figures"
 # Bảng màu phân loại cố định theo thứ tự mô hình (đã kiểm định cho người mù màu)
 SERIES = ["#257de0", "#f47230", "#00b894"]
 TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
-DISPLAY = {"logreg": "TF-IDF + LR", "linear_svm": "TF-IDF + Linear SVM", "phobert": "PhoBERT"}
+DISPLAY = {"logreg": "TF-IDF + LR", "linear_svm": "TF-IDF + Linear SVM", "phobert": "PhoBERT",
+           "phobert_ce": "PhoBERT (CE)", "phobert_weighted": "PhoBERT (Weighted CE)",
+           "phobert_focal_g1_5": "PhoBERT (Focal γ=1,5)", "phobert_focal_g2_0": "PhoBERT (Focal γ=2,0)"}
+# Hình chỉ so sánh 3 mô hình cuối: 2 baseline T2.1 và biến thể PhoBERT được T2.2 chọn
+DEFAULT_PLOT_MODELS = ("logreg", "linear_svm", "phobert_weighted")
 CLASS_TITLES = {"tiêu cực": "Tiêu cực", "trung tính": "Trung tính", "tích cực": "Tích cực"}
 
 
@@ -47,8 +51,16 @@ def _name(model: str) -> str:
     return DISPLAY.get(model, model)
 
 
-def plot_roc(roc: dict, out_path: Path) -> Path:
-    models = list(roc["models"])
+def select_models(available, wanted=DEFAULT_PLOT_MODELS) -> list[str]:
+    """Giữ thứ tự ``wanted`` (màu cố định theo mô hình); tối đa 3 đường mỗi hình."""
+    models = [m for m in wanted if m in available] or list(available)
+    if len(models) > len(SERIES):
+        raise ValueError(f"tối đa {len(SERIES)} mô hình mỗi hình, nhận {models}; dùng --models")
+    return models
+
+
+def plot_roc(roc: dict, out_path: Path, wanted=DEFAULT_PLOT_MODELS) -> Path:
+    models = select_models(roc["models"], wanted)
     fig, axes = plt.subplots(1, 3, figsize=(12, 4.8), sharey=True)
     for ax, cls in zip(axes, LABEL_NAMES):
         ax.plot([0, 1], [0, 1], color=TEXT_2, linewidth=1, linestyle=(0, (4, 3)))
@@ -74,8 +86,8 @@ def plot_roc(roc: dict, out_path: Path) -> Path:
     return out_path
 
 
-def plot_threshold(report: dict, out_path: Path) -> Path:
-    models = list(report["models"])
+def plot_threshold(report: dict, out_path: Path, wanted=DEFAULT_PLOT_MODELS) -> Path:
+    models = select_models(report["models"], wanted)
     fig, ax = plt.subplots(figsize=(8, 5.2))
     best = max(report["models"][m]["threshold"]["macro_f1"] for m in models)
     for i, m in enumerate(models):
@@ -110,11 +122,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="T2.3 - hình ROC và đường ngưỡng tau")
     ap.add_argument("--eval-dir", type=Path, default=EVAL_DIR)
     ap.add_argument("--fig-dir", type=Path, default=FIG_DIR)
+    ap.add_argument("--models", default=",".join(DEFAULT_PLOT_MODELS),
+                    help="tối đa 3 mô hình, cách nhau bởi dấu phẩy")
     args = ap.parse_args(argv)
     roc = json.loads((args.eval_dir / "dev_roc_curves.json").read_text(encoding="utf-8"))
     report = json.loads((args.eval_dir / "dev_stats_report.json").read_text(encoding="utf-8"))
-    for p in (plot_roc(roc, args.fig_dir / "roc_ovr_dev.png"),
-              plot_threshold(report, args.fig_dir / "neutral_threshold_dev.png")):
+    wanted = [m.strip() for m in args.models.split(",") if m.strip()]
+    for p in (plot_roc(roc, args.fig_dir / "roc_ovr_dev.png", wanted),
+              plot_threshold(report, args.fig_dir / "neutral_threshold_dev.png", wanted)):
         print(p)
     return 0
 

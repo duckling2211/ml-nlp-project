@@ -231,3 +231,13 @@ def test_plots_render_from_run_outputs(tmp_path, data):
     assert plot_t23.main(["--eval-dir", str(tmp_path / "eval"), "--fig-dir", str(tmp_path / "fig")]) == 0
     for name in ("roc_ovr_dev.png", "neutral_threshold_dev.png"):
         assert (tmp_path / "fig" / name).read_bytes().startswith(b"\x89PNG")
+
+
+def test_plot_model_selection_keeps_fixed_order_and_limit():
+    from src.eval import plot_t23
+
+    six = ["logreg", "linear_svm", "phobert_ce", "phobert_weighted", "phobert_focal_g1_5", "phobert_focal_g2_0"]
+    assert plot_t23.select_models(six) == ["logreg", "linear_svm", "phobert_weighted"]
+    assert plot_t23.select_models(["good"]) == ["good"]  # không có mô hình mặc định -> vẽ tất cả
+    with pytest.raises(ValueError):
+        plot_t23.select_models(six, wanted=six)
