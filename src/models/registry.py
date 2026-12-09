@@ -30,6 +30,7 @@ class SentimentPredictor:
         registry_dir: str | Path = "models/registry/v1.0.0",
         ckpt_dir: str | Path | None = None,
         device: str | None = None,
+        local_files_only: bool = False,
     ) -> None:
         import torch
         from transformers import AutoModelForSequenceClassification
@@ -49,8 +50,12 @@ class SentimentPredictor:
             )
 
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-        self.tokenizer = PhoBERTTokenizer.from_config(self.tok_cfg["source_config_path"])
-        self.model = AutoModelForSequenceClassification.from_pretrained(str(resolved_ckpt))
+        self.tokenizer = PhoBERTTokenizer.from_config(
+            self.tok_cfg["source_config_path"], local_files_only=local_files_only
+        )
+        self.model = AutoModelForSequenceClassification.from_pretrained(
+            str(resolved_ckpt), local_files_only=local_files_only
+        )
         self.model.to(self.device)
         self.model.eval()
 
