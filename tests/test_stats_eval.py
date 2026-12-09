@@ -241,3 +241,14 @@ def test_plot_model_selection_keeps_fixed_order_and_limit():
     assert plot_t23.select_models(["good"]) == ["good"]  # không có mô hình mặc định -> vẽ tất cả
     with pytest.raises(ValueError):
         plot_t23.select_models(six, wanted=six)
+
+
+def test_plot_cli_rejects_unknown_model(tmp_path, data):
+    from src.eval import plot_t23
+
+    y, p = data
+    _save(tmp_path / "a.npz", y, good=p)
+    se.run([tmp_path / "a.npz"], tmp_path / "eval", n_boot=20)
+    with pytest.raises(SystemExit):
+        plot_t23.main(["--eval-dir", str(tmp_path / "eval"), "--fig-dir", str(tmp_path / "fig"),
+                       "--models", "good,goood"])

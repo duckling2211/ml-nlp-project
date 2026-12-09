@@ -122,12 +122,17 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="T2.3 - hình ROC và đường ngưỡng tau")
     ap.add_argument("--eval-dir", type=Path, default=EVAL_DIR)
     ap.add_argument("--fig-dir", type=Path, default=FIG_DIR)
-    ap.add_argument("--models", default=",".join(DEFAULT_PLOT_MODELS),
+    parser_default = ",".join(DEFAULT_PLOT_MODELS)
+    ap.add_argument("--models", default=parser_default,
                     help="tối đa 3 mô hình, cách nhau bởi dấu phẩy")
     args = ap.parse_args(argv)
     roc = json.loads((args.eval_dir / "dev_roc_curves.json").read_text(encoding="utf-8"))
     report = json.loads((args.eval_dir / "dev_stats_report.json").read_text(encoding="utf-8"))
     wanted = [m.strip() for m in args.models.split(",") if m.strip()]
+    if args.models != parser_default:
+        unknown = [m for m in wanted if m not in report["models"]]
+        if unknown:
+            ap.error(f"không có trong kết quả T2.3: {unknown}; có: {list(report['models'])}")
     for p in (plot_roc(roc, args.fig_dir / "roc_ovr_dev.png", wanted),
               plot_threshold(report, args.fig_dir / "neutral_threshold_dev.png", wanted)):
         print(p)
