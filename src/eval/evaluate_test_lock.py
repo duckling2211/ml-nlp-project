@@ -18,7 +18,13 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-from src.data.feature_splits import load_feature_splits
+from copy import deepcopy
+import os
+import tempfile
+import yaml
+from src.data.dataset import load_lecturer_splits, resolve_split_paths
+from src.data.leakage_guard import sha256_file
+from src.utils.config import load_config, resolve_path
 
 LABEL_NAMES_EN = {0: "negative", 1: "neutral", 2: "positive"}
 LABEL_NAMES_VI = {0: "Tiêu cực", 1: "Trung tính", 2: "Tích cực"}
@@ -49,20 +55,48 @@ def _sha256_file(path: Path) -> str | None:
     return h.hexdigest()
 
 
-def load_test_split_strict(confirm_test_lock: bool) -> pd.DataFrame:
-    """Load the locked test split only when confirm_test_lock=True."""
+def load_test_split_strict(
+    confirm_test_lock: bool,
+    config_path: str = "configs/base.yaml",
+    adjudication_log: str = "data/adjudication_log.json",
+    manifest_path: str = "data/processed/splits_manifest.json",
+) -> pd.DataFrame:
+    """Load the locked test split only when confirm_test_lock=True, verifying manifest hashes."""
     if not confirm_test_lock:
         raise TestLockError(
             "Refusing to access data/test without --confirm-test-lock. "
             "Ensure T2.2 and T2.3 are frozen before running the single-pass test evaluation."
         )
-    loaded = load_feature_splits(splits=("test",))
-    if isinstance(loaded, dict):
-        test_df = loaded["test"]
-    elif isinstance(loaded, (tuple, list)):
-        test_df = loaded[-1] if len(loaded) == 3 else loaded[0]
-    else:
-        raise TypeError(f"Unsupported return type from load_feature_splits: {type(loaded)}")
+
+    config = deepcopy(load_config(config_path))
+    config["data"]["splits"] = ["test"]
+    manifest = json.loads(resolve_path(manifest_path).read_text(encoding="utf-8"))
+    data_dir = resolve_path(config["data"]["raw_dir"])
+
+    hashes = {fp.name: sha256_file(fp) for fp in resolve_split_paths(data_dir, "test")}
+    if hashes != manifest.get("raw_file_sha256", {}).get("test"):
+        raise ValueError("Stale manifest: source hashes differ for test split")
+
+    handle = tempfile.NamedTemporaryFile("w", suffix=".yaml", encoding="utf-8", delete=False)
+    tmp_cfg = handle.name
+    try:
+        yaml.safe_dump(config, handle)
+        handle.close()
+        frames = load_lecturer_splits(
+            tmp_cfg, adjudication_log=resolve_path(adjudication_log), write_manifest=False
+        )
+    finally:
+        if not handle.closed:
+            handle.close()
+        if os.path.exists(tmp_cfg):
+            os.unlink(tmp_cfg)
+
+    test_df = frames["test"]
+    expected_rows = manifest.get("final_lecturer_counts", {}).get("test")
+    if expected_rows is not None and len(test_df) != expected_rows:
+        raise ValueError(f"Stale manifest: expected {expected_rows} test rows, got {len(test_df)}")
+    if test_df["idx"].duplicated().any() or not test_df["sentiment"].isin([0, 1, 2]).all():
+        raise ValueError("Invalid row identities or labels in test split")
 
     required_cols = {"idx", "sent", "sentiment"}
     missing = required_cols - set(test_df.columns)
@@ -78,6 +112,9 @@ def find_t23_threshold_json(explicit_path: Path | None = None) -> Path:
             raise FileNotFoundError(f"Threshold file not found: {explicit_path}")
         return explicit_path
 
+    default_thr = Path("artifacts/eval/thresholds.json")
+    if default_thr.is_file():
+        return default_thr
     candidates = sorted(Path("artifacts").rglob("*threshold*.json")) + sorted(
         Path("artifacts").rglob("*t23*.json")
     )
