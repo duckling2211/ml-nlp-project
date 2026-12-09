@@ -33,3 +33,7 @@ models/registry/**/*.onnx
 wandb/
 .codex/
 openspec/
+# Large PhoBERT weight binaries (keep summary JSONs, logs, and dev probs tracked)
+artifacts/checkpoints/**/*.bin
+artifacts/checkpoints/**/*.safetensors
+artifacts/checkpoints/**/*.pt

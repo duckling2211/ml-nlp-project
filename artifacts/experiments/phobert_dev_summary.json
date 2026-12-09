@@ -1,0 +1,251 @@
+{
+  "task": "T2.2",
+  "generated_at_utc": "2026-12-08T17:23:52.483033+00:00",
+  "git_commit": "6edd453682691e566a58deafdd2576d87a69506d",
+  "working_tree_dirty": false,
+  "device": "cuda",
+  "config": {
+    "model_name": "vinai/phobert-base-v2",
+    "max_length": 48,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "epochs": 5,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "patience": 2,
+    "seed": 42,
+    "tokenizer_revision": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
+    "word_segmenter": "pyvi",
+    "normalization_policy": "keep",
+    "losses_to_compare": [
+      {
+        "name": "ce"
+      },
+      {
+        "name": "weighted_ce"
+      },
+      {
+        "name": "focal",
+        "gamma_grid": [
+          1.5,
+          2.0
+        ]
+      }
+    ],
+    "dropout": 0.1
+  },
+  "tokenizer_metadata": {
+    "resource_kind": "pretrained",
+    "model_name": "vinai/phobert-base-v2",
+    "revision": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
+    "segmenter": "pyvi.ViTokenizer",
+    "pyvi_version": "0.1.1",
+    "transformers_version": "5.24.1",
+    "tokenizer_class": "PhobertTokenizer",
+    "special_token_ids": {
+      "bos": 0,
+      "eos": 2,
+      "pad": 1
+    },
+    "model_max_position_embeddings": 258,
+    "model_max_length": 256,
+    "max_length": 48,
+    "normalization": {
+      "rule_version": "vietnamese-features-v1",
+      "config_sha256": "4695123f443be0bf45ea8649c233cfd9c8e59a620e18596e21135b74e9e4ccf9",
+      "policy": "keep",
+      "config": {
+        "schema_version": 1,
+        "rule_version": "vietnamese-features-v1",
+        "normalization": {
+          "unicode_form": "NFC",
+          "lowercase": true,
+          "special_token_policy": "keep",
+          "special_markers": {
+            "score": "specialscore",
+            "time": "specialtime",
+            "placeholder": "specialplaceholder",
+            "emoticon": "specialemoticon",
+            "number": "specialnumber"
+          }
+        },
+        "feature_order": [
+          "has_negation",
+          "has_contrast",
+          "has_diminisher"
+        ],
+        "discourse_markers": {
+          "contrast": [
+            "nhưng",
+            "tuy nhiên",
+            "tuy",
+            "mặc dù",
+            "dù",
+            "song"
+          ],
+          "negation": [
+            "không",
+            "chưa",
+            "chẳng",
+            "chả",
+            "ko",
+            "k",
+            "hok",
+            "hông",
+            "đâu có"
+          ],
+          "negation_exceptions": [
+            "không những",
+            "không chỉ",
+            "không gian",
+            "không khí",
+            "không ngừng"
+          ],
+          "diminishers": [
+            "hơi",
+            "khá",
+            "tương đối",
+            "có vẻ",
+            "hình như",
+            "chút"
+          ]
+        }
+      }
+    }
+  },
+  "split_provenance": {
+    "schema_version": 1,
+    "approved": true,
+    "approval_reference": "T1.1 PR #1 merged; user-confirmed positive duplicate adjudication",
+    "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c",
+    "manifest_sha256": "4d30ab78418173637a710abd6ab265aeefe7c666c4b81c428f048e24a071c981",
+    "class_order": [
+      0,
+      1,
+      2
+    ],
+    "seed": 42,
+    "splits": {
+      "train": {
+        "schema_version": 1,
+        "approved": true,
+        "approval_reference": "T1.1 PR #1 merged; user-confirmed positive duplicate adjudication",
+        "split": "train",
+        "row_count": 8166,
+        "snapshot_sha256": "7c5700a93f6965e1caaf85e234c8a26ea4e032651563f85a24fd402569d8fe8e",
+        "source_sha256": {
+          "sents.txt": "5481dc1fa51f2fe72f22afd89b8aeb7f8945a126af7e66ac622e2ab0291130cb",
+          "sentiments.txt": "480480c3b9a6bc8bdf53339c721e93f8cc30472ac8f0bd21d4440ce1171aefac",
+          "topics.txt": "09cbb8147f419f225b171cadf82410c442d6c24997ab97f48dfa779f4e68a1b9"
+        },
+        "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c"
+      },
+      "dev": {
+        "schema_version": 1,
+        "approved": true,
+        "approval_reference": "T1.1 PR #1 merged; user-confirmed positive duplicate adjudication",
+        "split": "dev",
+        "row_count": 1151,
+        "snapshot_sha256": "7f65e3b3166a4a06d8702964f2f8107c1478cb0ecadf6651b6e3d9a5289fa317",
+        "source_sha256": {
+          "sents.txt": "fb7c3cc3173e1383edc03779883d91bb4d6110c8dd881612572a256878aa23b4",
+          "sentiments.txt": "a9584a22c926a54c6042236380c9a65ab8c41467477f7a5d794fb2505c96a9c3",
+          "topics.txt": "7483805b24f5362aa5a2f708509876e0b69bf35753e90199059c2409caad7d96"
+        },
+        "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c"
+      }
+    }
+  },
+  "n_train": 8166,
+  "n_dev": 1151,
+  "winner_variant": "weighted",
+  "winner_dev_macro_f1": 0.846206,
+  "results": [
+    {
+      "variant_id": "ce",
+      "loss_name": "ce",
+      "gamma": 0.0,
+      "use_alpha_in_focal": false,
+      "class_weights": null,
+      "best_epoch": 3,
+      "train_accuracy": 0.981141,
+      "train_macro_f1": 0.911919,
+      "dev_loss": 0.158995,
+      "dev_accuracy": 0.960035,
+      "dev_macro_f1": 0.827677,
+      "dev_neg_f1": 0.958435,
+      "dev_neu_precision": 0.736842,
+      "dev_neu_recall": 0.4375,
+      "dev_neu_f1": 0.54902,
+      "dev_pos_f1": 0.975576,
+      "macro_f1_gap": 0.084242,
+      "checkpoint_dir": "/content/drive/MyDrive/uit_vsfc_checkpoints/phobert_ce"
+    },
+    {
+      "variant_id": "weighted",
+      "loss_name": "weighted",
+      "gamma": 0.0,
+      "use_alpha_in_focal": false,
+      "class_weights": [
+        0.936038,
+        14.634409,
+        0.536672
+      ],
+      "best_epoch": 4,
+      "train_accuracy": 0.986285,
+      "train_macro_f1": 0.956935,
+      "dev_loss": 0.911215,
+      "dev_accuracy": 0.960904,
+      "dev_macro_f1": 0.846206,
+      "dev_neg_f1": 0.960591,
+      "dev_neu_precision": 0.761905,
+      "dev_neu_recall": 0.5,
+      "dev_neu_f1": 0.603774,
+      "dev_pos_f1": 0.974252,
+      "macro_f1_gap": 0.110729,
+      "checkpoint_dir": "/content/drive/MyDrive/uit_vsfc_checkpoints/phobert_weighted"
+    },
+    {
+      "variant_id": "focal_g1.5",
+      "loss_name": "focal",
+      "gamma": 1.5,
+      "use_alpha_in_focal": false,
+      "class_weights": null,
+      "best_epoch": 5,
+      "train_accuracy": 0.989958,
+      "train_macro_f1": 0.965821,
+      "dev_loss": 0.088403,
+      "dev_accuracy": 0.959166,
+      "dev_macro_f1": 0.824189,
+      "dev_neg_f1": 0.960494,
+      "dev_neu_precision": 0.7,
+      "dev_neu_recall": 0.4375,
+      "dev_neu_f1": 0.538462,
+      "dev_pos_f1": 0.973611,
+      "macro_f1_gap": 0.141632,
+      "checkpoint_dir": "/content/drive/MyDrive/uit_vsfc_checkpoints/phobert_focal_g1.5"
+    },
+    {
+      "variant_id": "focal_g2.0",
+      "loss_name": "focal",
+      "gamma": 2.0,
+      "use_alpha_in_focal": false,
+      "class_weights": null,
+      "best_epoch": 4,
+      "train_accuracy": 0.988979,
+      "train_macro_f1": 0.957037,
+      "dev_loss": 0.078655,
+      "dev_accuracy": 0.957428,
+      "dev_macro_f1": 0.810339,
+      "dev_neg_f1": 0.959509,
+      "dev_neu_precision": 0.75,
+      "dev_neu_recall": 0.375,
+      "dev_neu_f1": 0.5,
+      "dev_pos_f1": 0.971508,
+      "macro_f1_gap": 0.146698,
+      "checkpoint_dir": "/content/drive/MyDrive/uit_vsfc_checkpoints/phobert_focal_g2.0"
+    }
+  ]
+}

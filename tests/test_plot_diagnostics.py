@@ -95,7 +95,7 @@ def test_saved_test_errors_confusion_and_stable_representatives(locked_inputs, t
     assert summary["models"]["logreg"]["confusion_matrix"] == [[1, 0, 0], [0, 0, 1], [1, 0, 1]]
     assert summary["models"]["logreg"]["neutral_errors"] == 1
     assert summary["models"]["logreg"]["representative_indices"] == {"1->2": [3], "2->0": [9]}
-    errors = json.loads((tmp_path / "artifacts/error_analysis/test_error_cases.json").read_text())["errors"]
+    errors = json.loads((tmp_path / "artifacts/error_analysis/test_error_cases.json").read_text(encoding="utf-8"))["errors"]
     assert len(errors) == 6
     assert errors[0]["idx"] == 3
     assert {"has_contrast", "has_diminisher"} <= set(errors[0]["tags"])
