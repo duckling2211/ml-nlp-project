@@ -1,0 +1,44 @@
+{
+  "logreg": {
+    "tau_neutral": 0.64,
+    "decision_rule": {
+      "type": "neutral_threshold",
+      "tau": 0.64
+    }
+  },
+  "linear_svm": {
+    "tau_neutral": 0.17,
+    "decision_rule": {
+      "type": "neutral_threshold",
+      "tau": 0.17
+    }
+  },
+  "phobert_ce": {
+    "tau_neutral": 0.15,
+    "decision_rule": {
+      "type": "neutral_threshold",
+      "tau": 0.15
+    }
+  },
+  "phobert_weighted": {
+    "tau_neutral": 0.51,
+    "decision_rule": {
+      "type": "neutral_threshold",
+      "tau": 0.51
+    }
+  },
+  "phobert_focal_g1_5": {
+    "tau_neutral": 0.15,
+    "decision_rule": {
+      "type": "neutral_threshold",
+      "tau": 0.15
+    }
+  },
+  "phobert_focal_g2_0": {
+    "tau_neutral": 0.19,
+    "decision_rule": {
+      "type": "neutral_threshold",
+      "tau": 0.19
+    }
+  }
+}
