@@ -61,9 +61,33 @@ def read_classical_curves(path):
     return frame
 
 
-def read_epoch_logs(path):
+def read_epoch_logs(path, summary_path=None):
     frame = pd.read_csv(path)
     required = {"model", "run_id", "loss_variant", "epoch"}
+    if not required.issubset(frame.columns) and {"variant_id", "loss_name", "epoch"}.issubset(frame.columns):
+        summary_path = Path(summary_path) if summary_path else Path(path).with_name("phobert_dev_summary.json")
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        if summary.get("task") != "T2.2" or not summary.get("git_commit") or not summary.get("generated_at_utc"):
+            raise ValueError("Native T2.2 logs require summary commit and run timestamp")
+        results = summary.get("results", [])
+        variants = [result["variant_id"] for result in results]
+        if len(variants) != len(set(variants)) or set(variants) != set(frame.variant_id):
+            raise ValueError("Epoch log variants differ from T2.2 summary")
+        frame["model"] = "phobert"
+        frame["run_id"] = f"phobert:{summary['git_commit']}:{summary['generated_at_utc']}"
+        # Keep focal gamma variants distinct instead of collapsing both into 'focal'.
+        frame["loss_variant"] = frame.variant_id
+        for result in results:
+            mask = frame.variant_id == result["variant_id"]
+            group = frame.loc[mask]
+            best = group.loc[group.dev_macro_f1.idxmax()]
+            if not group.loss_name.eq(result["loss_name"]).all() or best.epoch != result["best_epoch"]:
+                raise ValueError("Best epoch/loss identity differs from T2.2 summary")
+            for metric in ("dev_loss", "dev_accuracy", "dev_macro_f1", "train_macro_f1"):
+                if not np.isclose(best[metric], result[metric], atol=5e-7, rtol=0):
+                    raise ValueError(f"Epoch {metric} differs from T2.2 summary")
+            frame.loc[mask, "best_epoch"] = result["best_epoch"]
+        frame.attrs["summary_path"] = str(summary_path)
     if frame.empty or not required.issubset(frame.columns) or frame[list(required)].isna().any().any():
         raise ValueError("Epoch logs need model, run_id, loss_variant and epoch")
     frame["epoch"] = pd.to_numeric(frame.epoch, errors="raise")
@@ -103,6 +127,12 @@ def _training_summary(group, x_column, identity):
     )
     if "best_epoch" in group and group.best_epoch.notna().any():
         summary["best_epoch"] = int(group.best_epoch.dropna().iloc[0])
+        selected = group[group[x_column] == summary["best_epoch"]].iloc[0]
+        summary["selected_epoch_metrics"] = {
+            metric: {split: float(selected[f"{split}_{metric}"]) for split in ("train", "dev")}
+            for metric in ("accuracy", "macro_f1")
+            if all(pd.notna(selected.get(f"{split}_{metric}")) for split in ("train", "dev"))
+        }
     if "stopped_early" in group:
         values = group.stopped_early.dropna().astype(str).str.lower().unique()
         if any(value not in ("true", "false") for value in values) or len(values) > 1:
@@ -113,7 +143,7 @@ def _training_summary(group, x_column, identity):
     return summary
 
 
-def plot_training_diagnostics(*, linear_path=None, epoch_path=None,
+def plot_training_diagnostics(*, linear_path=None, epoch_path=None, epoch_summary_path=None,
                                output="docs/figures/learning_curves.png",
                                summary_output="artifacts/error_analysis/diagnostics_summary.json"):
     groups, inputs, missing = [], [], []
@@ -125,10 +155,12 @@ def plot_training_diagnostics(*, linear_path=None, epoch_path=None,
     else:
         missing.append("linear_learning_curves")
     if epoch_path is not None:
-        frame = read_epoch_logs(epoch_path)
+        frame = read_epoch_logs(epoch_path, epoch_summary_path)
         groups.extend(("phobert", {"model": str(key[0]), "run_id": str(key[1]), "loss_variant": str(key[2])}, group)
                       for key, group in frame.groupby(["model", "run_id", "loss_variant"]))
         inputs.append(_input_reference(epoch_path))
+        if "summary_path" in frame.attrs:
+            inputs.append(_input_reference(frame.attrs["summary_path"]))
     else:
         missing.append("phobert_epoch_logs")
     if not groups:
@@ -327,11 +359,20 @@ def plot_locked_test_diagnostics(prediction_path, metadata_path, snapshot_path, 
             if item["model"] not in model_summaries:
                 continue
             test = model_summaries[item["model"]]
+            if item["model"] == "phobert":
+                selected_variant = test.get("loss_variant")
+                if selected_variant is None and test["model_id"].startswith("phobert_"):
+                    selected_variant = test["model_id"].split(":", 1)[0].removeprefix("phobert_")
+                if selected_variant != item.get("loss_variant"):
+                    continue
+            elif test["model_id"] != f"{item['run_id']}:{item['model']}":
+                continue
             for metric in ("accuracy", "macro_f1"):
-                latest = item["latest"].get(metric, {})
+                latest = item.get("selected_epoch_metrics", item["latest"]).get(metric, {})
                 if "train" in latest:
                     summary["recorded_comparisons"].append({
                         "model": item["model"], "training_run_id": item["run_id"], "metric": metric,
+                        "loss_variant": item.get("loss_variant"), "best_epoch": item.get("best_epoch"),
                         "train": latest["train"], "dev": latest["dev"], "test": test[metric],
                         "train_minus_test": latest["train"] - test[metric],
                         "test_model_id": test["model_id"], "test_decision_rule": test["decision_rule"],
@@ -344,6 +385,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--linear-curves")
     parser.add_argument("--epoch-logs")
+    parser.add_argument("--epoch-summary", help="Summary for native T2.2 variant_id/loss_name logs")
     parser.add_argument("--predictions")
     parser.add_argument("--metadata")
     parser.add_argument("--snapshot")
@@ -355,7 +397,7 @@ def main():
     root = Path(args.output_root)
     summary_path = root / "artifacts/error_analysis/diagnostics_summary.json"
     if args.linear_curves or args.epoch_logs:
-        plot_training_diagnostics(linear_path=args.linear_curves, epoch_path=args.epoch_logs,
+        plot_training_diagnostics(linear_path=args.linear_curves, epoch_path=args.epoch_logs, epoch_summary_path=args.epoch_summary,
                                   output=root / "docs/figures/learning_curves.png", summary_output=summary_path)
     if all(test_args):
         plot_locked_test_diagnostics(*test_args, output_dir=root,
