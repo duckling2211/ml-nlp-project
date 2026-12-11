@@ -1,12 +1,405 @@
 {
   "schema_version": 1,
-  "scope": "training_only",
+  "scope": "locked_test",
+  "evaluation_id": "T3.1-LOCKED-TEST-20261211T023911Z",
   "inputs": [
     {
-      "path": "artifacts/experiments/linear_learning_curves.csv",
-      "sha256": "4e6a0f2e63ac8a067cb1d2d9db0d1e787f1e9e75ff9dd63322cebf6eadf4fb23"
+      "path": "artifacts\\predictions\\locked_test_preds.npz",
+      "sha256": "741948743d71a0b4d3b0e5c06461fec6ec6b8da4060f8a4507445638fc27d0fd"
+    },
+    {
+      "path": "artifacts\\predictions\\locked_test_preds.meta.json",
+      "sha256": "2c3825e5db026b5f2ab3b740c3d34450f5b4224df9f4c912962aba149a05588c"
+    },
+    {
+      "path": "artifacts\\predictions\\locked_test_snapshot.json",
+      "sha256": "d8e52d5b9e595891092601872cff2c2b06189907465c7fba7cc3fdb3fecb1d4c"
     }
   ],
+  "models": {
+    "logreg": {
+      "confusion_matrix": [
+        [
+          749,
+          6,
+          36
+        ],
+        [
+          20,
+          19,
+          35
+        ],
+        [
+          90,
+          13,
+          1322
+        ]
+      ],
+      "row_normalized": [
+        [
+          0.9469026548672567,
+          0.007585335018963337,
+          0.045512010113780026
+        ],
+        [
+          0.2702702702702703,
+          0.25675675675675674,
+          0.47297297297297297
+        ],
+        [
+          0.06315789473684211,
+          0.009122807017543859,
+          0.927719298245614
+        ]
+      ],
+      "zero_support_classes": [],
+      "accuracy": 0.9126637554585153,
+      "error_count": 200,
+      "neutral_errors": 55,
+      "confusion_pairs": [
+        {
+          "true": 2,
+          "predicted": 0,
+          "count": 90
+        },
+        {
+          "true": 0,
+          "predicted": 2,
+          "count": 36
+        },
+        {
+          "true": 1,
+          "predicted": 2,
+          "count": 35
+        },
+        {
+          "true": 1,
+          "predicted": 0,
+          "count": 20
+        },
+        {
+          "true": 2,
+          "predicted": 1,
+          "count": 13
+        },
+        {
+          "true": 0,
+          "predicted": 1,
+          "count": 6
+        }
+      ],
+      "representative_indices": {
+        "0->1": [
+          1357,
+          1878,
+          2075,
+          2275,
+          2723
+        ],
+        "0->2": [
+          157,
+          213,
+          227,
+          282,
+          599
+        ],
+        "1->0": [
+          162,
+          596,
+          699,
+          737,
+          776
+        ],
+        "1->2": [
+          27,
+          362,
+          458,
+          511,
+          515
+        ],
+        "2->0": [
+          55,
+          57,
+          79,
+          82,
+          85
+        ],
+        "2->1": [
+          91,
+          403,
+          473,
+          498,
+          670
+        ]
+      },
+      "model_id": "linear-20261206T045701591525Z:logreg",
+      "decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.64
+      },
+      "macro_f1": 0.728472861024316,
+      "f1_per_class": {
+        "0": 0.9078787878787878,
+        "1": 0.3392857142857143,
+        "2": 0.9382540809084458
+      }
+    },
+    "linear_svm": {
+      "confusion_matrix": [
+        [
+          739,
+          5,
+          47
+        ],
+        [
+          18,
+          15,
+          41
+        ],
+        [
+          81,
+          11,
+          1333
+        ]
+      ],
+      "row_normalized": [
+        [
+          0.934260429835651,
+          0.006321112515802781,
+          0.05941845764854614
+        ],
+        [
+          0.24324324324324326,
+          0.20270270270270271,
+          0.5540540540540541
+        ],
+        [
+          0.056842105263157895,
+          0.0077192982456140355,
+          0.9354385964912281
+        ]
+      ],
+      "zero_support_classes": [],
+      "accuracy": 0.911353711790393,
+      "error_count": 203,
+      "neutral_errors": 59,
+      "confusion_pairs": [
+        {
+          "true": 2,
+          "predicted": 0,
+          "count": 81
+        },
+        {
+          "true": 0,
+          "predicted": 2,
+          "count": 47
+        },
+        {
+          "true": 1,
+          "predicted": 2,
+          "count": 41
+        },
+        {
+          "true": 1,
+          "predicted": 0,
+          "count": 18
+        },
+        {
+          "true": 2,
+          "predicted": 1,
+          "count": 11
+        },
+        {
+          "true": 0,
+          "predicted": 1,
+          "count": 5
+        }
+      ],
+      "representative_indices": {
+        "0->1": [
+          774,
+          2075,
+          2275,
+          2723,
+          2988
+        ],
+        "0->2": [
+          23,
+          109,
+          157,
+          175,
+          213
+        ],
+        "1->0": [
+          162,
+          596,
+          699,
+          737,
+          1101
+        ],
+        "1->2": [
+          27,
+          362,
+          458,
+          511,
+          515
+        ],
+        "2->0": [
+          55,
+          57,
+          82,
+          85,
+          123
+        ],
+        "2->1": [
+          79,
+          91,
+          403,
+          473,
+          498
+        ]
+      },
+      "model_id": "linear-20261206T045701591525Z:linear_svm",
+      "decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.17
+      },
+      "macro_f1": 0.7099242396276519,
+      "f1_per_class": {
+        "0": 0.907305095150399,
+        "1": 0.2857142857142857,
+        "2": 0.9367533380182712
+      }
+    },
+    "phobert": {
+      "confusion_matrix": [
+        [
+          768,
+          5,
+          18
+        ],
+        [
+          11,
+          30,
+          33
+        ],
+        [
+          32,
+          5,
+          1388
+        ]
+      ],
+      "row_normalized": [
+        [
+          0.9709228824273072,
+          0.006321112515802781,
+          0.022756005056890013
+        ],
+        [
+          0.14864864864864866,
+          0.40540540540540543,
+          0.44594594594594594
+        ],
+        [
+          0.02245614035087719,
+          0.0035087719298245615,
+          0.9740350877192983
+        ]
+      ],
+      "zero_support_classes": [],
+      "accuracy": 0.9545851528384279,
+      "error_count": 104,
+      "neutral_errors": 44,
+      "confusion_pairs": [
+        {
+          "true": 1,
+          "predicted": 2,
+          "count": 33
+        },
+        {
+          "true": 2,
+          "predicted": 0,
+          "count": 32
+        },
+        {
+          "true": 0,
+          "predicted": 2,
+          "count": 18
+        },
+        {
+          "true": 1,
+          "predicted": 0,
+          "count": 11
+        },
+        {
+          "true": 0,
+          "predicted": 1,
+          "count": 5
+        },
+        {
+          "true": 2,
+          "predicted": 1,
+          "count": 5
+        }
+      ],
+      "representative_indices": {
+        "0->1": [
+          719,
+          838,
+          1186,
+          2929,
+          3066
+        ],
+        "0->2": [
+          347,
+          364,
+          436,
+          599,
+          618
+        ],
+        "1->0": [
+          455,
+          776,
+          806,
+          1101,
+          1111
+        ],
+        "1->2": [
+          362,
+          458,
+          511,
+          515,
+          699
+        ],
+        "2->0": [
+          57,
+          123,
+          214,
+          247,
+          298
+        ],
+        "2->1": [
+          670,
+          868,
+          2351,
+          3089,
+          3127
+        ]
+      },
+      "model_id": "phobert_weighted:seed42:e5b026f4b594",
+      "decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.51
+      },
+      "macro_f1": 0.8181303435392616,
+      "f1_per_class": {
+        "0": 0.9588014981273408,
+        "1": 0.5263157894736842,
+        "2": 0.9692737430167597
+      }
+    }
+  },
+  "comparison_note": "Train/dev/test may have different sample populations and decision rules; test observations do not change fitted models or thresholds.",
   "training": [
     {
       "model": "linear_svm",
@@ -77,8 +470,68 @@
       }
     }
   ],
-  "missing_inputs": [
-    "phobert_epoch_logs"
+  "training_inputs": [
+    {
+      "path": "artifacts\\experiments\\linear_learning_curves.csv",
+      "sha256": "4e6a0f2e63ac8a067cb1d2d9db0d1e787f1e9e75ff9dd63322cebf6eadf4fb23"
+    }
   ],
-  "test_status": "not_requested"
+  "recorded_comparisons": [
+    {
+      "model": "linear_svm",
+      "training_run_id": "linear-20261206T045701591525Z",
+      "metric": "accuracy",
+      "train": 0.9778349253000245,
+      "dev": 0.9322328410078193,
+      "test": 0.911353711790393,
+      "train_minus_test": 0.06648121350963143,
+      "test_model_id": "linear-20261206T045701591525Z:linear_svm",
+      "test_decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.17
+      }
+    },
+    {
+      "model": "linear_svm",
+      "training_run_id": "linear-20261206T045701591525Z",
+      "metric": "macro_f1",
+      "train": 0.860902715390579,
+      "dev": 0.6280044132425386,
+      "test": 0.7099242396276519,
+      "train_minus_test": 0.1509784757629271,
+      "test_model_id": "linear-20261206T045701591525Z:linear_svm",
+      "test_decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.17
+      }
+    },
+    {
+      "model": "logreg",
+      "training_run_id": "linear-20261206T045701591525Z",
+      "metric": "accuracy",
+      "train": 0.993999510164095,
+      "dev": 0.9270199826238054,
+      "test": 0.9126637554585153,
+      "train_minus_test": 0.08133575470557974,
+      "test_model_id": "linear-20261206T045701591525Z:logreg",
+      "test_decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.64
+      }
+    },
+    {
+      "model": "logreg",
+      "training_run_id": "linear-20261206T045701591525Z",
+      "metric": "macro_f1",
+      "train": 0.9795373911666116,
+      "dev": 0.7419369562116674,
+      "test": 0.728472861024316,
+      "train_minus_test": 0.2510645301422957,
+      "test_model_id": "linear-20261206T045701591525Z:logreg",
+      "test_decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.64
+      }
+    }
+  ]
 }

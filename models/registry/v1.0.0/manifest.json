@@ -1,13 +1,13 @@
 {
   "model_name": "uit-vsfc-lecturer-sentiment",
   "version": "1.0.0",
-  "created_at_utc": "2026-12-09T15:24:07.956885+00:00",
-  "git_commit": "881ddc92cc2ebc6942bc3d98a2a0385e20ad5a00",
+  "created_at_utc": "2026-12-11T02:39:15.293971+00:00",
+  "git_commit": "063e3ed11758199083d41071216329b324522fb8",
   "backbone": "vinai/phobert-base-v2",
   "variant_id": "phobert_weighted",
   "checkpoint_path": "artifacts/checkpoints/phobert_weighted",
   "external_weights_uri": "gdrive://MyDrive/uit_vsfc_checkpoints/phobert_weighted",
-  "safetensors_sha256": null,
+  "safetensors_sha256": "e5b026f4b594a2dbc1d7322902ee90ddcdd4648b9e9b89fdaa6e23e78c477d45",
   "files": [
     "manifest.json",
     "thresholds.json",

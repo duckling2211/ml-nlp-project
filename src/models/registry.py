@@ -169,7 +169,7 @@ def build_registry_bundle(
         "variant_id": "phobert_weighted",
         "checkpoint_path": ckpt_dir.as_posix(),
         "external_weights_uri": drive_backup_uri,
-        "safetensors_sha256": _sha256_file(ckpt_dir / "model.safetensors"),
+        "safetensors_sha256": _sha256_file(ckpt_dir / "model.safetensors") or test_metrics.get("safetensors_sha256"),
         "files": [
             "manifest.json",
             "thresholds.json",
