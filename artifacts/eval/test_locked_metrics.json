@@ -1,0 +1,352 @@
+{
+  "evaluation_id": "T3.1-LOCKED-TEST-20261211T023911Z",
+  "evaluated_at_utc": "2026-12-11T02:39:11.245692+00:00",
+  "git_commit": "063e3ed11758199083d41071216329b324522fb8",
+  "working_tree_dirty": true,
+  "test_split_rows": 2290,
+  "test_split_sha256": "0bceab0064deb4e3e0d3d0a774e874855050698303b80848be22aee950d9bbac",
+  "checkpoint_dir": "artifacts/checkpoints/phobert_weighted",
+  "safetensors_sha256": "e5b026f4b594a2dbc1d7322902ee90ddcdd4648b9e9b89fdaa6e23e78c477d45",
+  "decision_rule": {
+    "mode": "neutral_threshold",
+    "tau_neutral": 0.51,
+    "multipliers": null,
+    "source_file": "artifacts/eval/thresholds.json"
+  },
+  "phobert_weighted_argmax": {
+    "accuracy": 0.954585,
+    "macro_f1": 0.81813,
+    "weighted_f1": 0.951343,
+    "per_class": {
+      "negative": {
+        "label_id": 0,
+        "label_vi": "Tiêu cực",
+        "precision": 0.946979,
+        "recall": 0.970923,
+        "f1": 0.958801,
+        "support": 791
+      },
+      "neutral": {
+        "label_id": 1,
+        "label_vi": "Trung tính",
+        "precision": 0.75,
+        "recall": 0.405405,
+        "f1": 0.526316,
+        "support": 74
+      },
+      "positive": {
+        "label_id": 2,
+        "label_vi": "Tích cực",
+        "precision": 0.964559,
+        "recall": 0.974035,
+        "f1": 0.969274,
+        "support": 1425
+      }
+    },
+    "confusion_matrix": [
+      [
+        768,
+        5,
+        18
+      ],
+      [
+        11,
+        30,
+        33
+      ],
+      [
+        32,
+        5,
+        1388
+      ]
+    ]
+  },
+  "phobert_weighted_tuned": {
+    "accuracy": 0.954585,
+    "macro_f1": 0.81813,
+    "weighted_f1": 0.951343,
+    "per_class": {
+      "negative": {
+        "label_id": 0,
+        "label_vi": "Tiêu cực",
+        "precision": 0.946979,
+        "recall": 0.970923,
+        "f1": 0.958801,
+        "support": 791
+      },
+      "neutral": {
+        "label_id": 1,
+        "label_vi": "Trung tính",
+        "precision": 0.75,
+        "recall": 0.405405,
+        "f1": 0.526316,
+        "support": 74
+      },
+      "positive": {
+        "label_id": 2,
+        "label_vi": "Tích cực",
+        "precision": 0.964559,
+        "recall": 0.974035,
+        "f1": 0.969274,
+        "support": 1425
+      }
+    },
+    "confusion_matrix": [
+      [
+        768,
+        5,
+        18
+      ],
+      [
+        11,
+        30,
+        33
+      ],
+      [
+        32,
+        5,
+        1388
+      ]
+    ]
+  },
+  "mcnemar_argmax_vs_tuned": {
+    "baseline_wrong_candidate_right": 0,
+    "baseline_right_candidate_wrong": 0,
+    "discordant_pairs": 0,
+    "exact_two_sided_p_value": 1.0
+  },
+  "linear_baselines": {
+    "logreg": {
+      "model_id": "linear-20261206T045701591525Z:logreg",
+      "source": "artifacts/checkpoints/linear/logreg.joblib",
+      "decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.64
+      },
+      "argmax": {
+        "accuracy": 0.90786,
+        "macro_f1": 0.729395,
+        "weighted_f1": 0.906309,
+        "per_class": {
+          "negative": {
+            "label_id": 0,
+            "label_vi": "Tiêu cực",
+            "precision": 0.873684,
+            "recall": 0.944374,
+            "f1": 0.907655,
+            "support": 791
+          },
+          "neutral": {
+            "label_id": 1,
+            "label_vi": "Trung tính",
+            "precision": 0.389831,
+            "recall": 0.310811,
+            "f1": 0.345865,
+            "support": 74
+          },
+          "positive": {
+            "label_id": 2,
+            "label_vi": "Tích cực",
+            "precision": 0.951308,
+            "recall": 0.918596,
+            "f1": 0.934666,
+            "support": 1425
+          }
+        },
+        "confusion_matrix": [
+          [
+            747,
+            8,
+            36
+          ],
+          [
+            20,
+            23,
+            31
+          ],
+          [
+            88,
+            28,
+            1309
+          ]
+        ]
+      },
+      "tuned": {
+        "accuracy": 0.912664,
+        "macro_f1": 0.728473,
+        "weighted_f1": 0.908407,
+        "per_class": {
+          "negative": {
+            "label_id": 0,
+            "label_vi": "Tiêu cực",
+            "precision": 0.871944,
+            "recall": 0.946903,
+            "f1": 0.907879,
+            "support": 791
+          },
+          "neutral": {
+            "label_id": 1,
+            "label_vi": "Trung tính",
+            "precision": 0.5,
+            "recall": 0.256757,
+            "f1": 0.339286,
+            "support": 74
+          },
+          "positive": {
+            "label_id": 2,
+            "label_vi": "Tích cực",
+            "precision": 0.949031,
+            "recall": 0.927719,
+            "f1": 0.938254,
+            "support": 1425
+          }
+        },
+        "confusion_matrix": [
+          [
+            749,
+            6,
+            36
+          ],
+          [
+            20,
+            19,
+            35
+          ],
+          [
+            90,
+            13,
+            1322
+          ]
+        ]
+      },
+      "mcnemar_argmax_vs_tuned": {
+        "baseline_wrong_candidate_right": 15,
+        "baseline_right_candidate_wrong": 4,
+        "discordant_pairs": 19,
+        "exact_two_sided_p_value": 0.019211
+      },
+      "mcnemar_vs_phobert_tuned": {
+        "baseline_wrong_candidate_right": 122,
+        "baseline_right_candidate_wrong": 26,
+        "discordant_pairs": 148,
+        "exact_two_sided_p_value": 0.0
+      }
+    },
+    "linear_svm": {
+      "model_id": "linear-20261206T045701591525Z:linear_svm",
+      "source": "artifacts/checkpoints/linear/linear_svm.joblib",
+      "decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.17
+      },
+      "argmax": {
+        "accuracy": 0.91048,
+        "macro_f1": 0.631089,
+        "weighted_f1": 0.89735,
+        "per_class": {
+          "negative": {
+            "label_id": 0,
+            "label_vi": "Tiêu cực",
+            "precision": 0.873969,
+            "recall": 0.938053,
+            "f1": 0.904878,
+            "support": 791
+          },
+          "neutral": {
+            "label_id": 1,
+            "label_vi": "Trung tính",
+            "precision": 0.5,
+            "recall": 0.027027,
+            "f1": 0.051282,
+            "support": 74
+          },
+          "positive": {
+            "label_id": 2,
+            "label_vi": "Tích cực",
+            "precision": 0.933194,
+            "recall": 0.941053,
+            "f1": 0.937107,
+            "support": 1425
+          }
+        },
+        "confusion_matrix": [
+          [
+            742,
+            0,
+            49
+          ],
+          [
+            25,
+            2,
+            47
+          ],
+          [
+            82,
+            2,
+            1341
+          ]
+        ]
+      },
+      "tuned": {
+        "accuracy": 0.911354,
+        "macro_f1": 0.709924,
+        "weighted_f1": 0.905544,
+        "per_class": {
+          "negative": {
+            "label_id": 0,
+            "label_vi": "Tiêu cực",
+            "precision": 0.881862,
+            "recall": 0.93426,
+            "f1": 0.907305,
+            "support": 791
+          },
+          "neutral": {
+            "label_id": 1,
+            "label_vi": "Trung tính",
+            "precision": 0.483871,
+            "recall": 0.202703,
+            "f1": 0.285714,
+            "support": 74
+          },
+          "positive": {
+            "label_id": 2,
+            "label_vi": "Tích cực",
+            "precision": 0.938072,
+            "recall": 0.935439,
+            "f1": 0.936753,
+            "support": 1425
+          }
+        },
+        "confusion_matrix": [
+          [
+            739,
+            5,
+            47
+          ],
+          [
+            18,
+            15,
+            41
+          ],
+          [
+            81,
+            11,
+            1333
+          ]
+        ]
+      },
+      "mcnemar_argmax_vs_tuned": {
+        "baseline_wrong_candidate_right": 13,
+        "baseline_right_candidate_wrong": 11,
+        "discordant_pairs": 24,
+        "exact_two_sided_p_value": 0.83882
+      },
+      "mcnemar_vs_phobert_tuned": {
+        "baseline_wrong_candidate_right": 122,
+        "baseline_right_candidate_wrong": 23,
+        "discordant_pairs": 145,
+        "exact_two_sided_p_value": 0.0
+      }
+    }
+  }
+}
