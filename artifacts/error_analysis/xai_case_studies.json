@@ -1,0 +1,434 @@
+[
+  {
+    "idx": 436,
+    "sent": "làm bài giảng sinh động .",
+    "true_label": "Tiêu cực",
+    "phobert_pred": "Tích cực",
+    "phobert_probs": [
+      0.0042,
+      0.0035,
+      0.9923
+    ],
+    "logreg_pred": "Tiêu cực",
+    "logreg_probs": [
+      0.4284,
+      0.2104,
+      0.3612
+    ],
+    "logreg_exact_contributions": [
+      {
+        "feature": "tfidf::làm bài",
+        "contribution": -0.7394362367349497,
+        "value": 0.4330159965761935,
+        "weight": -1.7076418482956404
+      },
+      {
+        "feature": "tfidf::bài giảng",
+        "contribution": 0.616628582835343,
+        "value": 0.3379613856591275,
+        "weight": 1.8245533631977802
+      },
+      {
+        "feature": "tfidf::làm",
+        "contribution": 0.5946100472591972,
+        "value": 0.2815110826319909,
+        "weight": 2.1122083070402917
+      },
+      {
+        "feature": "tfidf::giảng",
+        "contribution": -0.2811722007367263,
+        "value": 0.21639718780325543,
+        "weight": -1.299333894266515
+      },
+      {
+        "feature": "tfidf::giảng sinh_động",
+        "contribution": 0.1905365967473289,
+        "value": 0.5884458937986973,
+        "weight": 0.32379628909860314
+      }
+    ],
+    "svm_pred": "Tích cực",
+    "svm_mean_margin_contributions": [
+      {
+        "feature": "tfidf::làm",
+        "contribution": -0.3160301562110619
+      },
+      {
+        "feature": "tfidf::sinh_động",
+        "contribution": 0.20731165343055538
+      },
+      {
+        "feature": "tfidf::làm bài",
+        "contribution": 0.05911147519606171
+      },
+      {
+        "feature": "tfidf::giảng",
+        "contribution": -0.03324667069075018
+      },
+      {
+        "feature": "tfidf::giảng sinh_động",
+        "contribution": -0.02310716593527436
+      }
+    ]
+  },
+  {
+    "idx": 1082,
+    "sent": "cách truyền đạt hơi khó hiểu .",
+    "true_label": "Tiêu cực",
+    "phobert_pred": "Tiêu cực",
+    "phobert_probs": [
+      0.9899,
+      0.0037,
+      0.0064
+    ],
+    "logreg_pred": "Tiêu cực",
+    "logreg_probs": [
+      0.9979,
+      0.0011,
+      0.001
+    ],
+    "logreg_exact_contributions": [
+      {
+        "feature": "tfidf::khó",
+        "contribution": 1.8088712730910377,
+        "value": 0.22497333191985266,
+        "weight": 8.040380864943819
+      },
+      {
+        "feature": "tfidf::hơi",
+        "contribution": 1.4361838023306919,
+        "value": 0.23610769873065982,
+        "weight": 6.0827487204007715
+      },
+      {
+        "feature": "tfidf::khó hiểu",
+        "contribution": 0.9373862693861582,
+        "value": 0.26215099121274676,
+        "weight": 3.5757494757112287
+      },
+      {
+        "feature": "tfidf::hơi khó",
+        "contribution": 0.373319953468652,
+        "value": 0.30146225260914516,
+        "weight": 1.2383638423636159
+      },
+      {
+        "feature": "tfidf::cách truyền_đạt",
+        "contribution": 0.309143416426315,
+        "value": 0.3299968036111935,
+        "weight": 0.9368073055354553
+      }
+    ],
+    "svm_pred": "Tiêu cực",
+    "svm_mean_margin_contributions": [
+      {
+        "feature": "tfidf::khó",
+        "contribution": 0.6945239851707563
+      },
+      {
+        "feature": "tfidf::hơi",
+        "contribution": 0.5956978462880251
+      },
+      {
+        "feature": "tfidf::khó hiểu",
+        "contribution": 0.3749862411227152
+      },
+      {
+        "feature": "tfidf::cách truyền_đạt",
+        "contribution": 0.12451245787982322
+      },
+      {
+        "feature": "tfidf::hiểu",
+        "contribution": -0.1108318772656162
+      }
+    ]
+  },
+  {
+    "idx": 55,
+    "sent": "ấn tượng nhất doubledot dạy không cần máy chiếu hay laptop , nhưng lượng bài giảng có thể nói là \" khủng \" , nhìn thầy ghi bài giảng lên bảng mà bất ngờ .",
+    "true_label": "Tích cực",
+    "phobert_pred": "Tích cực",
+    "phobert_probs": [
+      0.0069,
+      0.0048,
+      0.9884
+    ],
+    "logreg_pred": "Tiêu cực",
+    "logreg_probs": [
+      0.9763,
+      0.0123,
+      0.0114
+    ],
+    "logreg_exact_contributions": [
+      {
+        "feature": "tfidf::cần",
+        "contribution": 0.9065451431654723,
+        "value": 0.1201057453032236,
+        "weight": 7.547891575684189
+      },
+      {
+        "feature": "tfidf::không",
+        "contribution": 0.8744343931164765,
+        "value": 0.08119635575694845,
+        "weight": 10.769379794999557
+      },
+      {
+        "feature": "tfidf::bài giảng",
+        "contribution": 0.4073040588296747,
+        "value": 0.22323493905150488,
+        "weight": 1.8245533631977802
+      },
+      {
+        "feature": "tfidf::không cần",
+        "contribution": -0.3425443421769397,
+        "value": 0.19437136668778335,
+        "weight": -1.7623189465306637
+      },
+      {
+        "feature": "tfidf::có_thể",
+        "contribution": 0.3296779279328453,
+        "value": 0.13528081394219674,
+        "weight": 2.4369895355132267
+      }
+    ],
+    "svm_pred": "Tiêu cực",
+    "svm_mean_margin_contributions": [
+      {
+        "feature": "tfidf::không",
+        "contribution": 0.39132613005937517
+      },
+      {
+        "feature": "tfidf::cần",
+        "contribution": 0.38326971306122165
+      },
+      {
+        "feature": "tfidf::không cần",
+        "contribution": -0.19666786915430626
+      },
+      {
+        "feature": "tfidf::có_thể",
+        "contribution": 0.14993339283837795
+      },
+      {
+        "feature": "tfidf::lên",
+        "contribution": 0.13908583530342622
+      }
+    ]
+  },
+  {
+    "idx": 184,
+    "sent": "giáo viên nhiệt tình nhưng dạy khó hiểu quá .",
+    "true_label": "Tiêu cực",
+    "phobert_pred": "Tiêu cực",
+    "phobert_probs": [
+      0.988,
+      0.0035,
+      0.0085
+    ],
+    "logreg_pred": "Tiêu cực",
+    "logreg_probs": [
+      0.9832,
+      0.0014,
+      0.0154
+    ],
+    "logreg_exact_contributions": [
+      {
+        "feature": "tfidf::khó",
+        "contribution": 1.4367410002122092,
+        "value": 0.17869066457739852,
+        "weight": 8.040380864943819
+      },
+      {
+        "feature": "tfidf::quá",
+        "contribution": 1.0642368117067211,
+        "value": 0.18263995736170707,
+        "weight": 5.826965944801807
+      },
+      {
+        "feature": "tfidf::khó hiểu",
+        "contribution": 0.7445423598118466,
+        "value": 0.2082199451805148,
+        "weight": 3.5757494757112287
+      },
+      {
+        "feature": "tfidf::nhiệt_tình nhưng",
+        "contribution": 0.612847947866303,
+        "value": 0.3247499835971945,
+        "weight": 1.887137733089011
+      },
+      {
+        "feature": "tfidf::nhiệt_tình",
+        "contribution": -0.5496623850953857,
+        "value": 0.11074459344232435,
+        "weight": -4.9633338117011485
+      }
+    ],
+    "svm_pred": "Tiêu cực",
+    "svm_mean_margin_contributions": [
+      {
+        "feature": "tfidf::khó",
+        "contribution": 0.5433145383723659
+      },
+      {
+        "feature": "tfidf::quá",
+        "contribution": 0.369690810924794
+      },
+      {
+        "feature": "tfidf::nhiệt_tình",
+        "contribution": -0.30025201702027654
+      },
+      {
+        "feature": "tfidf::khó hiểu",
+        "contribution": 0.293646447642838
+      },
+      {
+        "feature": "tfidf::nhiệt_tình nhưng",
+        "contribution": 0.24904034055895033
+      }
+    ]
+  },
+  {
+    "idx": 205,
+    "sent": "nhưng đi thực hành mà giảng viên hoàn toàn không giảng dạy hay tiếp xúc gì với sinh viên cả thì không giống gì cái lớp học cho lắm .",
+    "true_label": "Tiêu cực",
+    "phobert_pred": "Tiêu cực",
+    "phobert_probs": [
+      0.9891,
+      0.0037,
+      0.0072
+    ],
+    "logreg_pred": "Tiêu cực",
+    "logreg_probs": [
+      0.9917,
+      0.0055,
+      0.0029
+    ],
+    "logreg_exact_contributions": [
+      {
+        "feature": "tfidf::không",
+        "contribution": 1.7219139934268106,
+        "value": 0.15988980110315457,
+        "weight": 10.769379794999557
+      },
+      {
+        "feature": "tfidf::hoàn_toàn",
+        "contribution": 0.36077954895951225,
+        "value": 0.2204129008542802,
+        "weight": 1.6368349926941506
+      },
+      {
+        "feature": "tfidf::thì",
+        "contribution": 0.3096432074492508,
+        "value": 0.1498028271023136,
+        "weight": 2.0670050988942155
+      },
+      {
+        "feature": "tfidf::hoàn_toàn không",
+        "contribution": 0.2826548251791249,
+        "value": 0.24552563058836807,
+        "weight": 1.1512232938849678
+      },
+      {
+        "feature": "tfidf::gì",
+        "contribution": 0.249721846097052,
+        "value": 0.2703357359217465,
+        "weight": 0.9237470778533641
+      }
+    ],
+    "svm_pred": "Tiêu cực",
+    "svm_mean_margin_contributions": [
+      {
+        "feature": "tfidf::không",
+        "contribution": 0.744943442914558
+      },
+      {
+        "feature": "tfidf::thì",
+        "contribution": 0.16612963381167248
+      },
+      {
+        "feature": "tfidf::nhưng",
+        "contribution": 0.1551982691851463
+      },
+      {
+        "feature": "tfidf::hoàn_toàn",
+        "contribution": 0.14547947537092512
+      },
+      {
+        "feature": "tfidf::hoàn_toàn không",
+        "contribution": 0.12173611757796925
+      }
+    ]
+  },
+  {
+    "idx": 220,
+    "sent": "thiết nghĩ giảng viên đứng lớp lý thuyết phải có kỹ năng sư phạm nhất định khả năng truyền đạt , cách hướng dẫn sinh viên , tuy nhiên tại lớp này giảng viên không làm được điều đó .",
+    "true_label": "Tiêu cực",
+    "phobert_pred": "Tiêu cực",
+    "phobert_probs": [
+      0.9871,
+      0.0038,
+      0.0092
+    ],
+    "logreg_pred": "Tiêu cực",
+    "logreg_probs": [
+      0.8448,
+      0.1496,
+      0.0056
+    ],
+    "logreg_exact_contributions": [
+      {
+        "feature": "tfidf::không",
+        "contribution": 0.8371021566794851,
+        "value": 0.07772983891497343,
+        "weight": 10.769379794999557
+      },
+      {
+        "feature": "tfidf::phải",
+        "contribution": 0.4275484809790919,
+        "value": 0.1326464855718892,
+        "weight": 3.223217555563335
+      },
+      {
+        "feature": "tfidf::sư_phạm",
+        "contribution": 0.33861518603735125,
+        "value": 0.1939789593345788,
+        "weight": 1.7456284289746136
+      },
+      {
+        "feature": "tfidf::tuy_nhiên",
+        "contribution": 0.29363202297670166,
+        "value": 0.1710903057786821,
+        "weight": 1.7162399800520334
+      },
+      {
+        "feature": "tfidf::giảng_viên không",
+        "contribution": 0.262463071849641,
+        "value": 0.15031490164607836,
+        "weight": 1.7460881720670611
+      }
+    ],
+    "svm_pred": "Tiêu cực",
+    "svm_mean_margin_contributions": [
+      {
+        "feature": "tfidf::không",
+        "contribution": 0.3607659359228134
+      },
+      {
+        "feature": "tfidf::phải",
+        "contribution": 0.18402709947729323
+      },
+      {
+        "feature": "tfidf::tuy_nhiên",
+        "contribution": 0.13392002641374787
+      },
+      {
+        "feature": "tfidf::lớp",
+        "contribution": 0.12112719227103963
+      },
+      {
+        "feature": "tfidf::sư_phạm",
+        "contribution": 0.11834033570448259
+      }
+    ]
+  }
+]

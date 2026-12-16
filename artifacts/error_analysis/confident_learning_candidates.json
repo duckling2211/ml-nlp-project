@@ -1,0 +1,1688 @@
+{
+  "total_flagged": 187,
+  "candidates": [
+    {
+      "train_pos": 1031,
+      "idx": 1463,
+      "sent": "tiếng anh không phải là môn dạy lý thuyết , ngữ pháp , nên em nghĩ cô nên thay đổi cách dạy .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0019,
+      "p_suggested": 0.9494
+    },
+    {
+      "train_pos": 3580,
+      "idx": 4960,
+      "sent": "cô dạy nhanh quá , khó hiểu dẫn đến chán nản .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0022,
+      "p_suggested": 0.9947
+    },
+    {
+      "train_pos": 5393,
+      "idx": 7501,
+      "sent": "cô nói nhanh và làm sinh viên rối hơn khi giải thích , diễn đạt khó hiểu .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0025,
+      "p_suggested": 0.9936
+    },
+    {
+      "train_pos": 4587,
+      "idx": 6383,
+      "sent": "đối với em thì cách thầy giảng khá là dễ hiểu nên thầy đừng lo quá về vấn đề đó ạ , với lại sinh viên đa phần thụ động nên nếu không hiểu lại càng không dám hỏi .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0028,
+      "p_suggested": 0.9931
+    },
+    {
+      "train_pos": 7296,
+      "idx": 10204,
+      "sent": "giảng viên tận tình chu đáo , truyền đạt dễ hiểu .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.003,
+      "p_suggested": 0.9882
+    },
+    {
+      "train_pos": 371,
+      "idx": 543,
+      "sent": "mở rộng kiến thức nâng cao cho sinh viên .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0047,
+      "p_suggested": 0.9549
+    },
+    {
+      "train_pos": 2196,
+      "idx": 3074,
+      "sent": "thầy nên dạy nhiều hơn , nên dạy kỹ lý thuyết hơn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0048,
+      "p_suggested": 0.9908
+    },
+    {
+      "train_pos": 8058,
+      "idx": 11304,
+      "sent": "nhiệt tình , tận tâm , giải đáp các thắc mắc .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0049,
+      "p_suggested": 0.9879
+    },
+    {
+      "train_pos": 5689,
+      "idx": 7940,
+      "sent": "hóa hợp với sinh viên hơn .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0055,
+      "p_suggested": 0.9599
+    },
+    {
+      "train_pos": 3051,
+      "idx": 4228,
+      "sent": "sự nhiệt tình giảng dạy của giảng viên .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0059,
+      "p_suggested": 0.8868
+    },
+    {
+      "train_pos": 3421,
+      "idx": 4745,
+      "sent": "thầy hay đi trễ nhưng không nhiều , chỉ 15 phút mỗi ngày .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0059,
+      "p_suggested": 0.9937
+    },
+    {
+      "train_pos": 2464,
+      "idx": 3432,
+      "sent": "dạy chậm về kiến thức , chưa hoàn tất chuyển c sang cplusplus .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0063,
+      "p_suggested": 0.9761
+    },
+    {
+      "train_pos": 4490,
+      "idx": 6235,
+      "sent": "giọng nói của cô hơi khó nghe nhưng dần dần quen rồi thì mọi việc điều tốt .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0065,
+      "p_suggested": 0.9552
+    },
+    {
+      "train_pos": 4070,
+      "idx": 5631,
+      "sent": "giảng viên không cung cấp tài liệu cho sinh viên , khả năng truyền đạt của giảng viên chưa tốt .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0068,
+      "p_suggested": 0.9821
+    },
+    {
+      "train_pos": 6257,
+      "idx": 8728,
+      "sent": "thầy ngầu quá em hơi sợ .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0079,
+      "p_suggested": 0.9858
+    },
+    {
+      "train_pos": 4991,
+      "idx": 6953,
+      "sent": "được làm seminar nên sinh viên nghiên cứu nhiều hơn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0081,
+      "p_suggested": 0.9835
+    },
+    {
+      "train_pos": 3938,
+      "idx": 5454,
+      "sent": "có chỗ thầy dạy quá kỹ nhưng có chỗ thì lại chỉ nói sơ qua .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0084,
+      "p_suggested": 0.8617
+    },
+    {
+      "train_pos": 4542,
+      "idx": 6320,
+      "sent": "giọng của thầy không được hay lắm .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0086,
+      "p_suggested": 0.9685
+    },
+    {
+      "train_pos": 5084,
+      "idx": 7074,
+      "sent": "thầy đảm bảo tốt về giờ lên lớp .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0086,
+      "p_suggested": 0.9443
+    },
+    {
+      "train_pos": 5162,
+      "idx": 7188,
+      "sent": "dạy đúng giờ .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0088,
+      "p_suggested": 0.9606
+    },
+    {
+      "train_pos": 1713,
+      "idx": 2416,
+      "sent": "báo cáo cuối kỳ thầy tập trung cả lớp trong một buổi .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0093,
+      "p_suggested": 0.855
+    },
+    {
+      "train_pos": 660,
+      "idx": 944,
+      "sent": "có nghĩ 2 buổi không hề báo trước .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0095,
+      "p_suggested": 0.9829
+    },
+    {
+      "train_pos": 2758,
+      "idx": 3823,
+      "sent": "phần cho điểm , nội dung ôn thi .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0095,
+      "p_suggested": 0.8244
+    },
+    {
+      "train_pos": 6596,
+      "idx": 9221,
+      "sent": "sau giờ học thầy còn hỏi về tình hình buổi học có nhanh hay chậm quá không , có chỗ nào chưa rõ , tình hình thầy trợ giảng dạy sao .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0096,
+      "p_suggested": 0.98
+    },
+    {
+      "train_pos": 430,
+      "idx": 631,
+      "sent": "chưa học nhiều với thầy nên chưa có ý kiến gì về thầy .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0097,
+      "p_suggested": 0.9872
+    },
+    {
+      "train_pos": 8048,
+      "idx": 11293,
+      "sent": "thầy dạy hay , tuy nhiên còn nhiều chỗ chưa thật sự giải đáp hoàn toàn cho sinh viên vì chưa đủ thời gian .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0101,
+      "p_suggested": 0.9862
+    },
+    {
+      "train_pos": 8158,
+      "idx": 11417,
+      "sent": "thầy dạy hay , tuy nhiên còn nhiều chỗ chưa thật sự giải đáp hoàn toàn cho sinh viên vì chưa đủ thời gian .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0101,
+      "p_suggested": 0.9862
+    },
+    {
+      "train_pos": 613,
+      "idx": 875,
+      "sent": "cho quá nhiều bài tập , chỉ nên cho bài tập ví dụ điển hình .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0105,
+      "p_suggested": 0.9838
+    },
+    {
+      "train_pos": 1793,
+      "idx": 2526,
+      "sent": "kiến thức giảng hơi khó hiểu , nhưng giải bài tập hay hướng dẫn sinh viên làm bài thì dễ hiểu và còn tận tình chỉ bảo cho sinh viên những gì không biết , cô có thể nói lại , giảng lại một vấn đề vài lần nếu sinh viên vẫn chưa hiểu !",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.011,
+      "p_suggested": 0.9857
+    },
+    {
+      "train_pos": 2887,
+      "idx": 4001,
+      "sent": "cho nghỉ học quá nhiều , bù học vào các ngày cuối tuần và kéo dài .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.011,
+      "p_suggested": 0.9788
+    },
+    {
+      "train_pos": 473,
+      "idx": 694,
+      "sent": "giảng viên rất đảm bảo giờ lên lớp .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0116,
+      "p_suggested": 0.9341
+    },
+    {
+      "train_pos": 7889,
+      "idx": 11065,
+      "sent": "giảng viên cần quan tâm đến sinh viên nhiều hơn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0118,
+      "p_suggested": 0.9844
+    },
+    {
+      "train_pos": 2925,
+      "idx": 4058,
+      "sent": "nhất là những bạn nhỏ đến lớn chưa chơi game bao giờ .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0121,
+      "p_suggested": 0.8952
+    },
+    {
+      "train_pos": 885,
+      "idx": 1260,
+      "sent": "giảng viên dạy không nhàm chán .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0122,
+      "p_suggested": 0.9522
+    },
+    {
+      "train_pos": 6878,
+      "idx": 9615,
+      "sent": "cô rất hiền .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0125,
+      "p_suggested": 0.9756
+    },
+    {
+      "train_pos": 6679,
+      "idx": 9332,
+      "sent": "mong thầy thay đổi trong các học kỳ sau .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.013,
+      "p_suggested": 0.9188
+    },
+    {
+      "train_pos": 2167,
+      "idx": 3032,
+      "sent": "bước vào lớp học cứ như \" đi nhầm lớp \" .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0132,
+      "p_suggested": 0.9645
+    },
+    {
+      "train_pos": 847,
+      "idx": 1211,
+      "sent": "đầy đủ .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0137,
+      "p_suggested": 0.9821
+    },
+    {
+      "train_pos": 8005,
+      "idx": 11238,
+      "sent": "giảng viên cho nhiều bài tập để sinh viên làm .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0137,
+      "p_suggested": 0.8127
+    },
+    {
+      "train_pos": 2478,
+      "idx": 3452,
+      "sent": "sử dụng trang web trao đổi thảo luận trong lớp .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0147,
+      "p_suggested": 0.8659
+    },
+    {
+      "train_pos": 666,
+      "idx": 955,
+      "sent": "chưa thực sự tận dụng tốt thời gian và chưa mở rộng vấn đề .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0148,
+      "p_suggested": 0.9426
+    },
+    {
+      "train_pos": 2895,
+      "idx": 4013,
+      "sent": "rất nhiệt tình , nhưng cách truyền đạt còn hạn chế , nên sự tiếp thu từ thầy là rất ít .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0151,
+      "p_suggested": 0.9659
+    },
+    {
+      "train_pos": 4791,
+      "idx": 6684,
+      "sent": "có một lần cúp điện cô không dùng slide để giảng bài em thấy dễ hiểu hơn nhiều .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0155,
+      "p_suggested": 0.9318
+    },
+    {
+      "train_pos": 946,
+      "idx": 1339,
+      "sent": "quan tâm .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.016,
+      "p_suggested": 0.858
+    },
+    {
+      "train_pos": 7543,
+      "idx": 10568,
+      "sent": "thầy dạy hay kêu sinh viên uống bia !",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0169,
+      "p_suggested": 0.9752
+    },
+    {
+      "train_pos": 1111,
+      "idx": 1570,
+      "sent": "chưa bao giờ có ý định nghỉ tiết của thầy ( trừ trường hợp ngủ quên colonbigsmile ) .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0174,
+      "p_suggested": 0.9662
+    },
+    {
+      "train_pos": 6876,
+      "idx": 9612,
+      "sent": "giảng sát với bài học , không cho bài quá nhiều , lan man .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0182,
+      "p_suggested": 0.9749
+    },
+    {
+      "train_pos": 6879,
+      "idx": 9616,
+      "sent": "giảng viên dạy còn khó hiểu .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0182,
+      "p_suggested": 0.9745
+    },
+    {
+      "train_pos": 4211,
+      "idx": 5827,
+      "sent": "thầy giảng dạy nhiều kiến thức .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0186,
+      "p_suggested": 0.9162
+    },
+    {
+      "train_pos": 2308,
+      "idx": 3219,
+      "sent": "thầy cho nhiều bài tập .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0189,
+      "p_suggested": 0.8844
+    },
+    {
+      "train_pos": 7619,
+      "idx": 10675,
+      "sent": "cô dạy còn hơi nhanh nhưng tụi em vẫn hiểu .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0191,
+      "p_suggested": 0.8257
+    },
+    {
+      "train_pos": 2792,
+      "idx": 3873,
+      "sent": "đôi khi thầy hơi khó tính .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0201,
+      "p_suggested": 0.9151
+    },
+    {
+      "train_pos": 7184,
+      "idx": 10045,
+      "sent": "em chưa gặp thầy lần nào .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0208,
+      "p_suggested": 0.9505
+    },
+    {
+      "train_pos": 4964,
+      "idx": 6919,
+      "sent": "mong thầy sẽ lại dạy lớp z một lần nữa !",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0218,
+      "p_suggested": 0.9187
+    },
+    {
+      "train_pos": 5683,
+      "idx": 7931,
+      "sent": "đôi khi sinh viên không thể suy nghĩ ra mà không có sự giúp đỡ của thầy .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0218,
+      "p_suggested": 0.942
+    },
+    {
+      "train_pos": 3478,
+      "idx": 4821,
+      "sent": "cô dạy hay nhưng hơi nhanh .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0222,
+      "p_suggested": 0.8987
+    },
+    {
+      "train_pos": 585,
+      "idx": 836,
+      "sent": "thầy cho đề thực hành cũng khá hay , nhưng mà thật thì em toàn code mấy bài đó trên notepad rồi nộp , không test gì cả , nhưng được cái là đồ án 10 thì điểm thực hành cũng 10 luôn .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.023,
+      "p_suggested": 0.9719
+    },
+    {
+      "train_pos": 651,
+      "idx": 929,
+      "sent": "thời gian và cách thức thầy dạy .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0234,
+      "p_suggested": 0.885
+    },
+    {
+      "train_pos": 2438,
+      "idx": 3392,
+      "sent": "có nhiều bài tập .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.024,
+      "p_suggested": 0.9389
+    },
+    {
+      "train_pos": 6997,
+      "idx": 9789,
+      "sent": "đôi lúc giảng hơi nhanh .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0242,
+      "p_suggested": 0.9714
+    },
+    {
+      "train_pos": 4361,
+      "idx": 6050,
+      "sent": "tôi và các bạn khác cùng bước vào , khi đó thầy yêu cầu đồng loạt mở hết code lên chạy demo để thầy chấm , và không may thay thầy đã tìm ra 2 bạn có source code y chang nhau , thầy bắt đầu tra hỏi lý thuyết về đề tài 'xxx' đối với 2 bạn đó .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0245,
+      "p_suggested": 0.961
+    },
+    {
+      "train_pos": 522,
+      "idx": 751,
+      "sent": "đảm bảo giời lên lớp .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0252,
+      "p_suggested": 0.8729
+    },
+    {
+      "train_pos": 4847,
+      "idx": 6752,
+      "sent": "có liên hệ thực tế .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0255,
+      "p_suggested": 0.9294
+    },
+    {
+      "train_pos": 869,
+      "idx": 1239,
+      "sent": "thầy trẻ trâu .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0258,
+      "p_suggested": 0.9199
+    },
+    {
+      "train_pos": 1495,
+      "idx": 2105,
+      "sent": "không có điều không hài lòng .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0258,
+      "p_suggested": 0.972
+    },
+    {
+      "train_pos": 3446,
+      "idx": 4776,
+      "sent": "giảng viên không bao giờ nghỉ buổi nào .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0258,
+      "p_suggested": 0.9219
+    },
+    {
+      "train_pos": 6166,
+      "idx": 8602,
+      "sent": "không tạo được sự chú ý của sinh viên .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0262,
+      "p_suggested": 0.9639
+    },
+    {
+      "train_pos": 7865,
+      "idx": 11028,
+      "sent": "giáo viên .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0265,
+      "p_suggested": 0.9129
+    },
+    {
+      "train_pos": 5703,
+      "idx": 7960,
+      "sent": "cô đi bài tập hơi chậm nhưng như vậy cũng được .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0271,
+      "p_suggested": 0.9401
+    },
+    {
+      "train_pos": 4059,
+      "idx": 5617,
+      "sent": "em rất mong muốn được học tiếp các môn liên quan như phân tích mã độc .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0276,
+      "p_suggested": 0.888
+    },
+    {
+      "train_pos": 5389,
+      "idx": 7497,
+      "sent": "mong thầy vẫn giữa phong độ như thế ;) .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0282,
+      "p_suggested": 0.8656
+    },
+    {
+      "train_pos": 7175,
+      "idx": 10034,
+      "sent": "cô rất nghiêm túc colonsad .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0282,
+      "p_suggested": 0.8115
+    },
+    {
+      "train_pos": 6046,
+      "idx": 8449,
+      "sent": "đây là mong muốn của em chứ không phải không hài lòng ) .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0307,
+      "p_suggested": 0.9658
+    },
+    {
+      "train_pos": 5910,
+      "idx": 8260,
+      "sent": "phong cách thầy rất giống wzjwz225 .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0308,
+      "p_suggested": 0.9464
+    },
+    {
+      "train_pos": 8156,
+      "idx": 11415,
+      "sent": "cô cho bài tập hơi nhiều ( nhưng mà không sao colonsmilesmile ) .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0309,
+      "p_suggested": 0.9651
+    },
+    {
+      "train_pos": 715,
+      "idx": 1024,
+      "sent": "chỉ cần học sinh siêng năng là sẽ làm được và hiểu rõ hơn về lý thuyết sau mỗi lần làm bài thực hành .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.031,
+      "p_suggested": 0.8949
+    },
+    {
+      "train_pos": 2573,
+      "idx": 3578,
+      "sent": "nếu thỉnh thoảng thầy bù lịch học thì em không nói ạ .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0316,
+      "p_suggested": 0.9537
+    },
+    {
+      "train_pos": 4186,
+      "idx": 5797,
+      "sent": "quá dễ thương nên học sinh khó lòng mà rớt được .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0322,
+      "p_suggested": 0.9634
+    },
+    {
+      "train_pos": 1098,
+      "idx": 1549,
+      "sent": "thầy không dạy em môn này .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0329,
+      "p_suggested": 0.9536
+    },
+    {
+      "train_pos": 2518,
+      "idx": 3506,
+      "sent": "thầy rất bận , hay quên .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0334,
+      "p_suggested": 0.9609
+    },
+    {
+      "train_pos": 379,
+      "idx": 552,
+      "sent": "đôi khi trong giờ học kể vài chuyện về đời để đỡ chán =) .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0339,
+      "p_suggested": 0.8686
+    },
+    {
+      "train_pos": 2147,
+      "idx": 3006,
+      "sent": "như thầy lý thuyết , thầy cho chúng em tự tìm hiểu 3dsmax từ đầu kỳ nên cuối kỳ làm đồ án rất khỏe .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0339,
+      "p_suggested": 0.9332
+    },
+    {
+      "train_pos": 4042,
+      "idx": 5594,
+      "sent": "cơ mà em nghĩ là thầy phải hơn cả tuổi ba em .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0341,
+      "p_suggested": 0.8901
+    },
+    {
+      "train_pos": 5579,
+      "idx": 7779,
+      "sent": "thầy không khắt khe với sinh viên .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0346,
+      "p_suggested": 0.93
+    },
+    {
+      "train_pos": 804,
+      "idx": 1143,
+      "sent": "thầy lên lớp đúng giờ và đều đặn .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0349,
+      "p_suggested": 0.9235
+    },
+    {
+      "train_pos": 3221,
+      "idx": 4468,
+      "sent": "nhưng thầy rất nhiệt tình giảng lại và đứng chỉ lại .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.035,
+      "p_suggested": 0.9578
+    },
+    {
+      "train_pos": 3839,
+      "idx": 5312,
+      "sent": "thầy nói nhỏ quá colonsmile .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0357,
+      "p_suggested": 0.9442
+    },
+    {
+      "train_pos": 4420,
+      "idx": 6127,
+      "sent": "lớp có 3 thầy nhưng không biết thầy wzjwz282 , 3 thầy đó là doubledot wzjwz283 , wzjwz284 , wzjwz285 .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0363,
+      "p_suggested": 0.9495
+    },
+    {
+      "train_pos": 2790,
+      "idx": 3871,
+      "sent": "thầy dạy hơi nhanh , nhưng kỹ và sâu .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0371,
+      "p_suggested": 0.9295
+    },
+    {
+      "train_pos": 558,
+      "idx": 797,
+      "sent": "hiện tại em không nhớ nổi mặt của thầy fraction cô như nào nữa colondoublesurprise .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0384,
+      "p_suggested": 0.8302
+    },
+    {
+      "train_pos": 947,
+      "idx": 1340,
+      "sent": "học sinh luôn thích những giáo viên thân thiện với học sinh để tăng được sự tương tác giữa đôi bên .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0392,
+      "p_suggested": 0.9213
+    },
+    {
+      "train_pos": 1510,
+      "idx": 2126,
+      "sent": "giảng viên tận tình , có kinh nghiệm sư phạm .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0407,
+      "p_suggested": 0.9468
+    },
+    {
+      "train_pos": 2014,
+      "idx": 2830,
+      "sent": "thầy rất tận tâm , về lý thuyết thầy giảng rất hay và tuyệt đối , song về bài tập thì ngược lại , thầy nói chỉ sơ qua , như là mặc định các sinh viên đều đã biết tính toán .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0407,
+      "p_suggested": 0.9178
+    },
+    {
+      "train_pos": 6928,
+      "idx": 9682,
+      "sent": "thầy chỉ hướng dẫn , còn lại để sinh viên tìm hiểu nên kiến thức khắc sâu .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0429,
+      "p_suggested": 0.9536
+    },
+    {
+      "train_pos": 2105,
+      "idx": 2947,
+      "sent": "thầy cung cấp nhiều thông tin hay , hữu ích đối với đồ án .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0431,
+      "p_suggested": 0.9479
+    },
+    {
+      "train_pos": 1816,
+      "idx": 2553,
+      "sent": "giảng dạy nhiệt tình , giờ học đúng không đi trễ về sớm .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0438,
+      "p_suggested": 0.9402
+    },
+    {
+      "train_pos": 1512,
+      "idx": 2131,
+      "sent": "giảng viên cần trao đổi thêm với sinh viên thông qua website môn học .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0447,
+      "p_suggested": 0.9452
+    },
+    {
+      "train_pos": 1963,
+      "idx": 2759,
+      "sent": "giáo viên là thầy , không phải cô .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.045,
+      "p_suggested": 0.9262
+    },
+    {
+      "train_pos": 3123,
+      "idx": 4327,
+      "sent": "giáo viên ít hướng dẫn bài tập về nhà .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0461,
+      "p_suggested": 0.9031
+    },
+    {
+      "train_pos": 6141,
+      "idx": 8570,
+      "sent": "mục tiêu quá xa so với sinh viên yếu , sinh viên yếu không theo kịp , chết đuối với thầy .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0465,
+      "p_suggested": 0.9319
+    },
+    {
+      "train_pos": 1345,
+      "idx": 1893,
+      "sent": "nhưng thầy cũng cho thời gian hỏi lại những điều chưa hiểu .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0473,
+      "p_suggested": 0.9417
+    },
+    {
+      "train_pos": 4871,
+      "idx": 6782,
+      "sent": "đề án soạn thảo kỹ càng .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0496,
+      "p_suggested": 0.9243
+    },
+    {
+      "train_pos": 1851,
+      "idx": 2601,
+      "sent": "p fraction s doubledot phía trên là ý kiến em tổng hợp từ em và các bạn học cùng lớp này , có nhiều bạn ngại nói ra , hy vọng trường sẽ không cho giảng viên biết tên của người ghi ý kiến ạ .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0503,
+      "p_suggested": 0.8841
+    },
+    {
+      "train_pos": 190,
+      "idx": 293,
+      "sent": "thầy giảng hay nhưng nên tự tin hơn , nói to hơn để học sinh hiểu bài một cách rõ ràng hơn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0508,
+      "p_suggested": 0.9412
+    },
+    {
+      "train_pos": 2808,
+      "idx": 3895,
+      "sent": "thích cách dạy của thầy , chỉ ra hướng đi cho sinh viên chứ không quá máy móc vào slide , giáo án .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0527,
+      "p_suggested": 0.9112
+    },
+    {
+      "train_pos": 5122,
+      "idx": 7129,
+      "sent": "hay kể chuyện cho lớp em nghe .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0534,
+      "p_suggested": 0.8185
+    },
+    {
+      "train_pos": 872,
+      "idx": 1244,
+      "sent": "thầy có hơi đi trễ chút xíu .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0542,
+      "p_suggested": 0.935
+    },
+    {
+      "train_pos": 6664,
+      "idx": 9313,
+      "sent": "đây là tình trạng chung của tất cả các lớp thực hành không chỉ riêng lớp này .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0555,
+      "p_suggested": 0.8915
+    },
+    {
+      "train_pos": 4673,
+      "idx": 6500,
+      "sent": "do chỉ mới được học thầy nhiệm trong 2 tuần cuối nên em không có đủ thời gian tiếp súc để đưa ra đánh giá cho khảo sát trên .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.057,
+      "p_suggested": 0.8525
+    },
+    {
+      "train_pos": 7331,
+      "idx": 10259,
+      "sent": "giảng dạy và hướng dẫn bài tập cần cụ thể hơn , cần có tài liệu trên website môn học .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0571,
+      "p_suggested": 0.9357
+    },
+    {
+      "train_pos": 3643,
+      "idx": 5043,
+      "sent": "thầy rất tận tình , nhưng hay vắng .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0572,
+      "p_suggested": 0.932
+    },
+    {
+      "train_pos": 4115,
+      "idx": 5697,
+      "sent": "cô dạy được .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0573,
+      "p_suggested": 0.8165
+    },
+    {
+      "train_pos": 7646,
+      "idx": 10714,
+      "sent": "những bài lab cuối thầy cũng dễ tính hơn , sử dụng thời gian trên lớp hợp lý hơn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0599,
+      "p_suggested": 0.931
+    },
+    {
+      "train_pos": 7612,
+      "idx": 10662,
+      "sent": "một số giảng viên khác nên có một số điều giống như cô .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0602,
+      "p_suggested": 0.9197
+    },
+    {
+      "train_pos": 6889,
+      "idx": 9628,
+      "sent": "giáo viên dạy tốt nên phát huy ngoài ra không cần cải tiến thêm đều gì .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0607,
+      "p_suggested": 0.9366
+    },
+    {
+      "train_pos": 1207,
+      "idx": 1698,
+      "sent": "thầy dạy rất trầm .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0615,
+      "p_suggested": 0.9261
+    },
+    {
+      "train_pos": 6093,
+      "idx": 8507,
+      "sent": "thầy dễ chịu nên tiết học diễn ra vui vẻ không nhàm chán .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0618,
+      "p_suggested": 0.9109
+    },
+    {
+      "train_pos": 3655,
+      "idx": 5058,
+      "sent": "mặc dù môn này đã được nghe thầy nói được dạy lần đầu cho khóa 3 .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0621,
+      "p_suggested": 0.8443
+    },
+    {
+      "train_pos": 4659,
+      "idx": 6482,
+      "sent": "giảng dạy không tập trung vào chuyên môn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0625,
+      "p_suggested": 0.9226
+    },
+    {
+      "train_pos": 5477,
+      "idx": 7621,
+      "sent": "cô khá hiền và cho nhiều bài tập .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0626,
+      "p_suggested": 0.9036
+    },
+    {
+      "train_pos": 2767,
+      "idx": 3836,
+      "sent": "chỉ là đôi khi thầy hơi nóng tính lúc làm việc .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0646,
+      "p_suggested": 0.9172
+    },
+    {
+      "train_pos": 1677,
+      "idx": 2364,
+      "sent": "thầy này không có dạy lớp em .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0647,
+      "p_suggested": 0.8783
+    },
+    {
+      "train_pos": 2166,
+      "idx": 3031,
+      "sent": "giảng viên thường không trả lời câu hỏi của sinh viền hoặc là khó chịu khi sinh viên hỏi bài .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0651,
+      "p_suggested": 0.9234
+    },
+    {
+      "train_pos": 4402,
+      "idx": 6103,
+      "sent": "khả năng truyền đạt chưa thực sự xuất sắc .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0655,
+      "p_suggested": 0.9179
+    },
+    {
+      "train_pos": 6602,
+      "idx": 9229,
+      "sent": "cách giải bài tập của thầy lúc nào cũng ngắn gọn và dễ hiểu .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0669,
+      "p_suggested": 0.9239
+    },
+    {
+      "train_pos": 6232,
+      "idx": 8696,
+      "sent": "phương pháp dạy cần cải thiện .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0689,
+      "p_suggested": 0.9256
+    },
+    {
+      "train_pos": 6065,
+      "idx": 8472,
+      "sent": "cách dạy hài hước , không gây buồn ngủ .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0728,
+      "p_suggested": 0.9139
+    },
+    {
+      "train_pos": 4380,
+      "idx": 6072,
+      "sent": "cô dạy quá tuyệt vời không còn điều gi để nói .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0738,
+      "p_suggested": 0.9193
+    },
+    {
+      "train_pos": 2484,
+      "idx": 3460,
+      "sent": "hơi khó tính nhưng cái khó tính đó giúp ích cho em rất nhiều !",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0745,
+      "p_suggested": 0.9152
+    },
+    {
+      "train_pos": 7726,
+      "idx": 10828,
+      "sent": "chuyện gì dễ thì cô dễ mà chuyện gì khó thì cô khó .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0751,
+      "p_suggested": 0.9084
+    },
+    {
+      "train_pos": 2139,
+      "idx": 2998,
+      "sent": "em học phân tích thiết kế cô wzjwz276 mà .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.076,
+      "p_suggested": 0.8267
+    },
+    {
+      "train_pos": 6265,
+      "idx": 8742,
+      "sent": "thầy thường xuyên cho làm bài tập trên lớp để điểm danh , đồng thời ôn lại bài học trong buổi học .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0764,
+      "p_suggested": 0.9021
+    },
+    {
+      "train_pos": 2984,
+      "idx": 4142,
+      "sent": "giảng viên cho bài tập về nhà để không quên bài .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0775,
+      "p_suggested": 0.8273
+    },
+    {
+      "train_pos": 8153,
+      "idx": 11411,
+      "sent": "gặp giáo viên cũng chỉ là biết mặt để thầy cô còn chấm điểm đồ án hi hi .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0782,
+      "p_suggested": 0.8355
+    },
+    {
+      "train_pos": 1198,
+      "idx": 1686,
+      "sent": "chưa bao giờ gặp mặt giáo viên từ lúc bắt đầu học đến bây giờ !",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0787,
+      "p_suggested": 0.9032
+    },
+    {
+      "train_pos": 6481,
+      "idx": 9055,
+      "sent": "cho sinh viên khả năng chủ động trong việc tạo ứng dụng bằng các nền tẳng , từ đó giáo viên có thang điểm phù hợp để quy đổi .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0792,
+      "p_suggested": 0.8973
+    },
+    {
+      "train_pos": 3087,
+      "idx": 4274,
+      "sent": "nhìn chung cô dạy khá là nhanh bạn nào có tư duy , logic không được tốt thì sẽ không hiểu cô nói .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0799,
+      "p_suggested": 0.9131
+    },
+    {
+      "train_pos": 4253,
+      "idx": 5890,
+      "sent": "thầy nói rất lôi cuốn ( mặc dù không cần micro ) .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0825,
+      "p_suggested": 0.9117
+    },
+    {
+      "train_pos": 627,
+      "idx": 895,
+      "sent": "không có hoạt động giảng dạy nào không hài lòng .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.0831,
+      "p_suggested": 0.8725
+    },
+    {
+      "train_pos": 3739,
+      "idx": 5173,
+      "sent": "dạy thêm giờ khi sinh viên chưa hoàn thành xong bài .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0833,
+      "p_suggested": 0.9075
+    },
+    {
+      "train_pos": 4447,
+      "idx": 6171,
+      "sent": "khi lớp có các bạn vắng quá nhiều , thầy gọi lớp trưởng để nhác nhở các bạn trong lớp đi học .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.084,
+      "p_suggested": 0.8751
+    },
+    {
+      "train_pos": 7281,
+      "idx": 10182,
+      "sent": "mong muốn của em đó là làm thế nào để bài giảng của giảng viên vừa đào sâu kiến thức lý thuyết vừa đi vào thực tế luôn .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0842,
+      "p_suggested": 0.8695
+    },
+    {
+      "train_pos": 3428,
+      "idx": 4755,
+      "sent": "cám ơn thầy .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0856,
+      "p_suggested": 0.8172
+    },
+    {
+      "train_pos": 2632,
+      "idx": 3663,
+      "sent": "thầy khá là tận tâm trong việc truyền đạt kiến thức .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0878,
+      "p_suggested": 0.8963
+    },
+    {
+      "train_pos": 6531,
+      "idx": 9124,
+      "sent": "cô dạy nhiệt tình , mặc dù bài hơi khó hiểu .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0887,
+      "p_suggested": 0.908
+    },
+    {
+      "train_pos": 5759,
+      "idx": 8050,
+      "sent": "các bài hướng dẫn lab thực hiện trên win server 2k3 rất lỗi thời .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0899,
+      "p_suggested": 0.8613
+    },
+    {
+      "train_pos": 272,
+      "idx": 407,
+      "sent": "thầy quá bảo thủ , thầy luôn cho rằng ý kiến của thầy là đúng nhất , ngoài ra mọi ý kiến khác đều sai .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0904,
+      "p_suggested": 0.8815
+    },
+    {
+      "train_pos": 6250,
+      "idx": 8717,
+      "sent": "nhưng cũng rất nóng tính .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0904,
+      "p_suggested": 0.8126
+    },
+    {
+      "train_pos": 7954,
+      "idx": 11174,
+      "sent": "đầy đủ số tiết .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0917,
+      "p_suggested": 0.8319
+    },
+    {
+      "train_pos": 4282,
+      "idx": 5933,
+      "sent": "thầy dạy rất tâm huyết , dạy chậm và kỹ lưỡng .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0951,
+      "p_suggested": 0.8962
+    },
+    {
+      "train_pos": 2828,
+      "idx": 3922,
+      "sent": "dạy cụ thể từng bài tập .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.0958,
+      "p_suggested": 0.8806
+    },
+    {
+      "train_pos": 6523,
+      "idx": 9115,
+      "sent": "hướng dẫn , giảng dạy .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0961,
+      "p_suggested": 0.8346
+    },
+    {
+      "train_pos": 7629,
+      "idx": 10693,
+      "sent": "đảm bảo thời gian .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.0963,
+      "p_suggested": 0.8638
+    },
+    {
+      "train_pos": 1419,
+      "idx": 2000,
+      "sent": "dạy quá thời gian quy định .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.0969,
+      "p_suggested": 0.8624
+    },
+    {
+      "train_pos": 4482,
+      "idx": 6225,
+      "sent": "thầy có giải thích phần thực hành trước khi cho sinh viên làm .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1008,
+      "p_suggested": 0.8394
+    },
+    {
+      "train_pos": 2466,
+      "idx": 3434,
+      "sent": "thường xuyên nhắc lại nội dung buổi trước khi bắt đầu buổi học .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1009,
+      "p_suggested": 0.8769
+    },
+    {
+      "train_pos": 5327,
+      "idx": 7411,
+      "sent": "thời gian kết thúc buổi học là 10h30 nhưng cô vẫn tận tâm bỏ ra 30 phút để dạy thêm .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1025,
+      "p_suggested": 0.8693
+    },
+    {
+      "train_pos": 3903,
+      "idx": 5409,
+      "sent": "thầy không điểm danh .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.1027,
+      "p_suggested": 0.8945
+    },
+    {
+      "train_pos": 6210,
+      "idx": 8668,
+      "sent": "một số đề về nhà thầy cho rất khó so với một số bạn trong lớp , nhưng cũng vì thế mà kỹ năng lập trình cũng được nâng cao hơn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1041,
+      "p_suggested": 0.8879
+    },
+    {
+      "train_pos": 3423,
+      "idx": 4748,
+      "sent": "kỳ trước có học thầy , thầy nhiệt tình , nhưng chắc mới dạy nên chưa có kinh nghiệm truyền tải kiến thức để sinh viên hiểu dễ dàng .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1046,
+      "p_suggested": 0.8653
+    },
+    {
+      "train_pos": 2827,
+      "idx": 3919,
+      "sent": "giảng lý thuyết trước khi cho sinh viên làm bài thực hành trên lớp .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.106,
+      "p_suggested": 0.8466
+    },
+    {
+      "train_pos": 2847,
+      "idx": 3947,
+      "sent": "thật chất em không học thầy này .",
+      "given_label": 1,
+      "suggested_label": 0,
+      "p_given": 0.1069,
+      "p_suggested": 0.8158
+    },
+    {
+      "train_pos": 261,
+      "idx": 394,
+      "sent": "tuy có phần chém gió kinh điển nhưng kiến thức , hiểu biết rộng , đặc biệt về công nghệ .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1099,
+      "p_suggested": 0.8484
+    },
+    {
+      "train_pos": 2634,
+      "idx": 3665,
+      "sent": "đánh giá tính chuyên cần .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.111,
+      "p_suggested": 0.8055
+    },
+    {
+      "train_pos": 2489,
+      "idx": 3465,
+      "sent": "thầy wzjwz289 nên dạy thêm vài môn cho tụi em học .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1131,
+      "p_suggested": 0.8687
+    },
+    {
+      "train_pos": 3246,
+      "idx": 4510,
+      "sent": "cách thầy dạy môn này trong kỳ trước em không được biết chỉ được nghe từ các bạnem đã cảm thấy vui khi được học với thầy .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1133,
+      "p_suggested": 0.8674
+    },
+    {
+      "train_pos": 4121,
+      "idx": 5706,
+      "sent": "cô dạy em rất buồn ngủ .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.1144,
+      "p_suggested": 0.8166
+    },
+    {
+      "train_pos": 1054,
+      "idx": 1493,
+      "sent": "đưa thêm các ví dụ trong thực tiễn để sinh viên dễ tiếp thu bài .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.1181,
+      "p_suggested": 0.8749
+    },
+    {
+      "train_pos": 2410,
+      "idx": 3349,
+      "sent": "thường xuyên gửi bài lên mạng .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1182,
+      "p_suggested": 0.8591
+    },
+    {
+      "train_pos": 2332,
+      "idx": 3251,
+      "sent": "sinh viên cần đi học chăm nghe thầy giảng và làm bài tập thầy cho .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1187,
+      "p_suggested": 0.8218
+    },
+    {
+      "train_pos": 172,
+      "idx": 263,
+      "sent": "giảng viên tạo điều kiện làm nhiều bài tập .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.1234,
+      "p_suggested": 0.8111
+    },
+    {
+      "train_pos": 6588,
+      "idx": 9213,
+      "sent": "cần có nhiều người như cô .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.124,
+      "p_suggested": 0.8187
+    },
+    {
+      "train_pos": 3089,
+      "idx": 4276,
+      "sent": "em cảm thấy không có gì không hài lòng cả vì thầy dạy hay .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1286,
+      "p_suggested": 0.8258
+    },
+    {
+      "train_pos": 5575,
+      "idx": 7771,
+      "sent": "khi có việc bận riêng và không thể đứng lớp , giảng viên đều bù đúng số buổi .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1326,
+      "p_suggested": 0.8568
+    },
+    {
+      "train_pos": 822,
+      "idx": 1171,
+      "sent": "thầy nghiêm khắc khiến học sinh tập trung học hơn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1354,
+      "p_suggested": 0.8441
+    },
+    {
+      "train_pos": 6618,
+      "idx": 9248,
+      "sent": "không tạo điều kiện cho sinh viên thoải mái học tập .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.1366,
+      "p_suggested": 0.8582
+    },
+    {
+      "train_pos": 7526,
+      "idx": 10544,
+      "sent": "chỉ giải đáp thắc mắc cho một bạn mà không nói cho các bạn xung quanh biết về thắc mắc đó .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1387,
+      "p_suggested": 0.8196
+    },
+    {
+      "train_pos": 3252,
+      "idx": 4519,
+      "sent": "thầy không chú trọng đến kết quả tốt hay không mà khuyến khích sinh viên làm việc hết khả năng của mình .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1393,
+      "p_suggested": 0.8452
+    },
+    {
+      "train_pos": 1116,
+      "idx": 1575,
+      "sent": "nêu rõ mục đích cũng như ứng dụng của môn học ngay từ đầu .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.1407,
+      "p_suggested": 0.8221
+    },
+    {
+      "train_pos": 6388,
+      "idx": 8912,
+      "sent": "thầy dạy rất nhanh .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.1412,
+      "p_suggested": 0.8512
+    },
+    {
+      "train_pos": 8027,
+      "idx": 11265,
+      "sent": "những kiến thức mà thầy mang đến giúp sinh viên có những kiến thức sâu hơn về nhiều mặt !",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.1414,
+      "p_suggested": 0.8259
+    },
+    {
+      "train_pos": 5988,
+      "idx": 8370,
+      "sent": "cung cấp slide trước để sinh viên có tư liệu tìm hiểu trước ở nhà .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.142,
+      "p_suggested": 0.8444
+    },
+    {
+      "train_pos": 2994,
+      "idx": 4158,
+      "sent": "cô dễ gắt lên với sinh viên .",
+      "given_label": 0,
+      "suggested_label": 2,
+      "p_given": 0.1428,
+      "p_suggested": 0.8437
+    },
+    {
+      "train_pos": 730,
+      "idx": 1042,
+      "sent": "giảng dạy đầy đủ bài học .",
+      "given_label": 1,
+      "suggested_label": 2,
+      "p_given": 0.1436,
+      "p_suggested": 0.8417
+    },
+    {
+      "train_pos": 6700,
+      "idx": 9368,
+      "sent": "thầy hơi khó tính nhưng dạy khá hay .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1441,
+      "p_suggested": 0.8436
+    },
+    {
+      "train_pos": 5905,
+      "idx": 8255,
+      "sent": "thầy chủ động sửa bài tập trên lớp để sinh viên nắm kiến thức rõ hơn .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1459,
+      "p_suggested": 0.8238
+    },
+    {
+      "train_pos": 7649,
+      "idx": 10719,
+      "sent": "thầy nóng tính , đối với sinh viên có thể lâu lâu đùa giỡn ( chấp nhận được ) để thoải mái dễ tiếp thu bài học những thầy không cho phép điều đó .",
+      "given_label": 2,
+      "suggested_label": 0,
+      "p_given": 0.1497,
+      "p_suggested": 0.8243
+    }
+  ]
+}

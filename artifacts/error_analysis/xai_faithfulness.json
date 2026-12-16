@@ -1,0 +1,23 @@
+{
+  "n_eval_samples": 200,
+  "k_values": {
+    "k=1": {
+      "comprehensiveness_xai_higher_better": 0.1376,
+      "comprehensiveness_random_baseline": 0.0321,
+      "sufficiency_xai_lower_better": 0.0608,
+      "sufficiency_random_baseline": 0.4044
+    },
+    "k=2": {
+      "comprehensiveness_xai_higher_better": 0.2042,
+      "comprehensiveness_random_baseline": 0.0528,
+      "sufficiency_xai_lower_better": 0.0555,
+      "sufficiency_random_baseline": 0.3434
+    },
+    "k=3": {
+      "comprehensiveness_xai_higher_better": 0.2456,
+      "comprehensiveness_random_baseline": 0.0925,
+      "sufficiency_xai_lower_better": 0.0424,
+      "sufficiency_random_baseline": 0.2948
+    }
+  }
+}

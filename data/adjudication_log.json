@@ -10,6 +10,78 @@
       "new_sentiment": 2,
       "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
       "reason": "User adjudication in this session: unify duplicate lecturer feedback at original zero-based idx 11293 and 11417 as positive (2). idx 11293 already has label 2; only idx 11417 is relabeled."
+    },
+    {
+      "split": "train",
+      "idx": 4960,
+      "action": "relabel",
+      "old_sentiment": 2,
+      "new_sentiment": 0,
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "Confident learning audit: explicit negative feedback ('nhanh quá, khó hiểu dẫn đến chán nản') mislabeled positive."
+    },
+    {
+      "split": "train",
+      "idx": 7501,
+      "action": "relabel",
+      "old_sentiment": 2,
+      "new_sentiment": 0,
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "Confident learning audit: explicit negative feedback ('nói nhanh và làm sinh viên rối hơn... khó hiểu') mislabeled positive."
+    },
+    {
+      "split": "train",
+      "idx": 5631,
+      "action": "relabel",
+      "old_sentiment": 2,
+      "new_sentiment": 0,
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "Confident learning audit: explicit negative feedback ('không cung cấp tài liệu... truyền đạt chưa tốt') mislabeled positive."
+    },
+    {
+      "split": "train",
+      "idx": 3432,
+      "action": "relabel",
+      "old_sentiment": 2,
+      "new_sentiment": 0,
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "Confident learning audit: explicit negative feedback ('dạy chậm về kiến thức, chưa hoàn tất...') mislabeled positive."
+    },
+    {
+      "split": "train",
+      "idx": 1463,
+      "action": "relabel",
+      "old_sentiment": 2,
+      "new_sentiment": 0,
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "Confident learning audit: critical suggestion ('nên thay đổi cách dạy') mislabeled positive."
+    },
+    {
+      "split": "train",
+      "idx": 3074,
+      "action": "relabel",
+      "old_sentiment": 2,
+      "new_sentiment": 0,
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "Confident learning audit: critical suggestion ('nên dạy nhiều hơn, nên dạy kỹ lý thuyết hơn') mislabeled positive."
+    },
+    {
+      "split": "train",
+      "idx": 10204,
+      "action": "relabel",
+      "old_sentiment": 0,
+      "new_sentiment": 2,
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "Confident learning audit: explicit praise ('tận tình chu đáo, truyền đạt dễ hiểu') mislabeled negative."
+    },
+    {
+      "split": "train",
+      "idx": 11304,
+      "action": "relabel",
+      "old_sentiment": 0,
+      "new_sentiment": 2,
+      "sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "reason": "Confident learning audit: explicit praise ('nhiệt tình, tận tâm, giải đáp các thắc mắc') mislabeled negative."
     }
   ]
 }

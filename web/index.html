@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UIT-VSFC — Phân tích Cảm xúc Phản hồi Giảng viên & XAI</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #dde3ec;
+      --text: #162032;
+      --muted: #5a677d;
+      --primary: #1d4ed8;
+      --neg: #dc2626;
+      --neu: #d97706;
+      --pos: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 960px; margin: 28px auto; padding: 0 18px; }
+    header { margin-bottom: 20px; }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+    }
+    .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 6px; }
+    select, textarea, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 8px;
+    }
+    select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      min-width: 310px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      resize: vertical;
+    }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .chip {
+      background: #eef2ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+      padding: 5px 10px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      display: none;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+    .badge-0 { background: var(--neg); }
+    .badge-1 { background: var(--neu); }
+    .badge-2 { background: var(--pos); }
+    .prob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .prob-box { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .bar-bg { background: #e5e7eb; height: 8px; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; }
+    .feat-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 84px;
+      gap: 10px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+    }
+    .feat-name { font-family: Consolas, monospace; font-size: 0.85rem; word-break: break-word; }
+    .contrib-track { background: #f1f5f9; height: 10px; border-radius: 6px; overflow: hidden; }
+    .contrib-pos { background: #16a34a; height: 100%; }
+    .contrib-neg { background: #dc2626; height: 100%; }
+    .meta { color: var(--muted); font-size: 0.84rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>UIT-VSFC — Phân tích Cảm xúc Phản hồi về Giảng viên (Topic 0)</h1>
+      <p>Hệ thống phân loại 3 nhãn (Tiêu cực / Trung tính / Tích cực) kèm hiệu chỉnh ngưỡng & giải thích đóng góp đặc trưng (XAI).</p>
+    </header>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+        <div>
+          <label for="modelSelect">Mô hình suy luận</label>
+          <select id="modelSelect"></select>
+        </div>
+        <div id="modelStats" class="meta"></div>
+      </div>
+
+      <div id="statusBanner" class="banner"></div>
+
+      <label for="feedbackInput">Câu phản hồi của sinh viên</label>
+      <div class="presets">
+        <button type="button" class="chip" data-text="cách truyền đạt hơi khó hiểu .">Mẫu 1: Tiêu cực trực tiếp</button>
+        <button type="button" class="chip" data-text="giáo viên nhiệt tình nhưng dạy khó hiểu quá .">Mẫu 2: Mệnh đề tương phản (nhưng)</button>
+        <button type="button" class="chip" data-text="ấn tượng nhất doubledot dạy không cần máy chiếu hay laptop , nhưng lượng bài giảng có thể nói là &quot; khủng &quot; , nhìn thầy ghi bài giảng lên bảng mà bất ngờ .">Mẫu 3: Tích cực ẩn dụ (idx=55)</button>
+        <button type="button" class="chip" data-text="thầy dạy bình thường , đúng giờ theo lịch trình môn học .">Mẫu 4: Trung tính</button>
+      </div>
+      <textarea id="feedbackInput" placeholder="Nhập nhận xét của sinh viên về giảng viên...">giáo viên nhiệt tình nhưng dạy khó hiểu quá .</textarea>
+
+      <div class="row" style="margin-top: 12px; justify-content: space-between;">
+        <button id="analyzeBtn" class="primary">Phân tích & Giải thích XAI</button>
+        <span id="latencyText" class="meta"></span>
+      </div>
+    </div>
+
+    <div id="resultCard" class="card" style="display: none;">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <span class="meta">Nhãn dự đoán: </span>
+          <span id="predBadge" class="badge"></span>
+        </div>
+        <div id="ruleMeta" class="meta"></div>
+      </div>
+
+      <div class="prob-grid" id="probGrid"></div>
+
+      <h3 style="margin: 20px 0 6px; font-size: 1.05rem;">Giải thích đóng góp từ / cụm từ (XAI)</h3>
+      <div id="xaiMeta" class="meta" style="margin-bottom: 10px;"></div>
+      <div id="xaiList"></div>
+    </div>
+  </div>
+
+  <script>
+    let modelsCache = [];
+
+    async function initModels() {
+      const res = await fetch("/api/models");
+      const data = await res.json();
+      modelsCache = data.models;
+      const sel = document.getElementById("modelSelect");
+      sel.innerHTML = "";
+      for (const m of modelsCache) {
+        const opt = document.createElement("option");
+        opt.value = m.model_id;
+        opt.textContent = m.available
+          ? `${m.display_name} [τ=${m.tau_neutral}]`
+          : `${m.display_name} [Chưa tải weights cục bộ]`;
+        opt.disabled = !m.available;
+        if (m.model_id === data.default_model) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      updateModelInfo();
+    }
+
+    function updateModelInfo() {
+      const sel = document.getElementById("modelSelect");
+      const m = modelsCache.find(x => x.model_id === sel.value);
+      const phobert = modelsCache.find(x => x.model_id === "phobert_weighted");
+      const banner = document.getElementById("statusBanner");
+      if (phobert && !phobert.available) {
+        banner.style.display = "block";
+        banner.textContent = "Lưu ý xác thực: " + phobert.unavailable_reason;
+      } else {
+        banner.style.display = "none";
+      }
+      if (m) {
+        document.getElementById("modelStats").textContent =
+          `Test Macro-F1: ${m.locked_test_macro_f1} | Test Acc: ${m.locked_test_accuracy} | XAI: ${m.xai_method}`;
+      }
+    }
+
+    document.getElementById("modelSelect").addEventListener("change", updateModelInfo);
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("feedbackInput").value = btn.dataset.text;
+      });
+    });
+
+    document.getElementById("analyzeBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("analyzeBtn");
+      const text = document.getElementById("feedbackInput").value.trim();
+      const model_id = document.getElementById("modelSelect").value;
+      if (!text) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, model_id, top_k: 8 })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.detail || "Lỗi suy luận");
+          return;
+        }
+        renderResult(data);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function renderResult(data) {
+      document.getElementById("resultCard").style.display = "block";
+      const badge = document.getElementById("predBadge");
+      badge.className = `badge badge-${data.prediction.label_id}`;
+      badge.textContent = `${data.prediction.label_vi} (${(data.prediction.confidence * 100).toFixed(1)}%)`;
+      document.getElementById("ruleMeta").textContent =
+        `Mô hình: ${data.model_name} | Ngưỡng Neutral τ = ${data.tau_neutral}`;
+      document.getElementById("latencyText").textContent = `Thời gian suy luận + XAI: ${data.latency_ms} ms`;
+
+      const p = data.prediction.probabilities;
+      const items = [
+        { name: "Tiêu cực (0)", val: p.negative, color: "var(--neg)" },
+        { name: "Trung tính (1)", val: p.neutral, color: "var(--neu)" },
+        { name: "Tích cực (2)", val: p.positive, color: "var(--pos)" }
+      ];
+      document.getElementById("probGrid").innerHTML = items.map(it => `
+        <div class="prob-box">
+          <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.9rem;">
+            <span>${it.name}</span><span>${(it.val * 100).toFixed(2)}%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${(it.val*100).toFixed(1)}%; background:${it.color};"></div></div>
+        </div>
+      `).join("");
+
+      const exp = data.explanation;
+      const biasTxt = exp.bias !== undefined ? ` | Bias = ${exp.bias.toFixed(4)} | Raw score = ${exp.score.toFixed(4)}` : "";
+      document.getElementById("xaiMeta").textContent =
+        `Không gian giải thích: ${exp.score_space}${biasTxt}` + (exp.note ? ` — ${exp.note}` : "");
+
+      const contribs = exp.contributions || [];
+      const maxAbs = Math.max(...contribs.map(c => Math.abs(c.contribution)), 1e-6);
+      document.getElementById("xaiList").innerHTML = contribs.map(c => {
+        const pct = Math.min(100, (Math.abs(c.contribution) / maxAbs) * 100).toFixed(1);
+        const cls = c.contribution >= 0 ? "contrib-pos" : "contrib-neg";
+        const sign = c.contribution >= 0 ? "+" : "";
+        return `
+          <div class="feat-row">
+            <div class="feat-name">${c.feature}</div>
+            <div class="contrib-track"><div class="${cls}" style="width:${pct}%;"></div></div>
+            <div style="text-align:right; font-family:Consolas, monospace;">${sign}${c.contribution.toFixed(4)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    initModels();
+  </script>
+</body>
+</html>
