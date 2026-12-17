@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Literal
 
@@ -14,13 +15,11 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from src.explain.attributor import explain_linear
+from src.models.inference_contract import (neutral_predictions, temperature_probabilities,
+    validate_probabilities, validate_model_contract, validate_checkpoint, sha256)
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-REGISTRY_V11 = ROOT_DIR / "models" / "registry" / "v1.1.0"
-REGISTRY_V10 = ROOT_DIR / "models" / "registry" / "v1.0.0"
-REGISTRY_DIR = REGISTRY_V11 if REGISTRY_V11.is_dir() else REGISTRY_V10
-LINEAR_DIR = ROOT_DIR / "artifacts" / "checkpoints" / "linear"
-CALIB_PATH = ROOT_DIR / "artifacts" / "eval" / "calibration_report.json"
+CONTRACT_PATH = ROOT_DIR / "configs" / "inference.json"
 WEB_INDEX = ROOT_DIR / "web" / "index.html"
 
 LABEL_VI = {0: "Tiêu cực", 1: "Trung tính", 2: "Tích cực"}
@@ -43,16 +42,11 @@ class PredictRequest(BaseModel):
 
 
 def _apply_neutral_threshold(probs: np.ndarray, tau_neutral: float) -> int:
-    if float(probs[1]) >= float(tau_neutral):
-        return 1
-    return int(np.argmax(probs))
+    return int(neutral_predictions(np.asarray(probs)[None, :], tau_neutral)[0])
 
 
 def _apply_temperature(probs: np.ndarray, temperature: float) -> np.ndarray:
-    log_p = np.log(np.clip(probs, 1e-12, 1.0)) / float(temperature)
-    log_p -= np.max(log_p)
-    exp_p = np.exp(log_p)
-    return exp_p / np.sum(exp_p)
+    return temperature_probabilities(np.asarray(probs)[None, :], temperature)[0]
 
 
 def _normalized_entropy(probs: np.ndarray) -> float:
@@ -89,195 +83,176 @@ def _explain_phobert_occlusion(predictor: Any, text: str, target_class: int, top
     }
 
 
+def _load_transformer(spec, root):
+    from src.models.registry import SentimentPredictor
+    return SentimentPredictor(registry_dir=root / spec["registry_dir"],
+                              ckpt_dir=root / spec["checkpoint_path"],
+                              local_files_only=True, feature_config=spec["feature_config"])
+
+
+def _load_linear(spec, root):
+    return joblib.load(root / spec["artifact_path"])
+
+
 class ModelHub:
-    """Loads persisted registry metadata and available local checkpoints without mocking."""
+    """Validate pinned contracts, then load each local model independently."""
 
-    def __init__(self) -> None:
-        self.manifest = json.loads((REGISTRY_DIR / "manifest.json").read_text(encoding="utf-8"))
-        self.thresholds = json.loads((REGISTRY_DIR / "thresholds.json").read_text(encoding="utf-8"))
-        self.calib = json.loads(CALIB_PATH.read_text(encoding="utf-8")) if CALIB_PATH.is_file() else {}
+    def __init__(self, *, config_path=CONTRACT_PATH, root=ROOT_DIR,
+                 loaders=None, linear_explainer=explain_linear):
+        self.root = Path(root)
+        self.models = {}
+        self.model_info = {}
+        self.linear_explainer = linear_explainer
+        self.manifest = {"version": None}
+        self.initialization_error = None
+        try:
+            config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+            if config.get("schema_version") != 1 or not isinstance(config.get("models"), dict):
+                raise ValueError("Expected schema-version-1 inference contracts")
+        except (OSError, ValueError, TypeError) as exc:
+            self.initialization_error = str(exc)
+            for mid in ("logreg", "linear_svm", "phobert_weighted", "phobert_ens_ls_v2"):
+                self.model_info[mid] = {"model_id": mid, "display_name": mid, "available": False,
+                                        "unavailable_reason": f"Inference contracts unavailable: {exc}"}
+            return
+        self.manifest = {"version": config.get("registry_version")}
+        loaders = loaders or {"linear": _load_linear, "transformer": _load_transformer}
+        for mid, spec in config["models"].items():
+            if not isinstance(spec, dict):
+                self.model_info[mid] = {"model_id": mid, "display_name": mid, "available": False,
+                                        "unavailable_reason": "Invalid model contract: expected an object"}
+                continue
+            info = {**spec, "model_id": mid, "available": False}
+            self.model_info[mid] = info
+            try:
+                if spec.get("unavailable_reason"):
+                    raise ValueError(spec["unavailable_reason"])
+                validate_model_contract(spec, self.root)
+                self._check_resources(spec)
+                model = loaders[spec["family"]](spec, self.root)
+                if spec["family"] == "linear" and list(model.classes_) != spec["class_order"]:
+                    raise ValueError("Loaded estimator class order differs from frozen contract")
+                self.models[mid] = model
+                info["available"] = True
+            except Exception as exc:
+                # Individual dependency, resource and deserialization failures must
+                # not take down another valid model. Never retry on the network.
+                info["unavailable_reason"] = f"{type(exc).__name__}: {exc}"
 
-        self.models: dict[str, Any] = {}
-        self.model_info: dict[str, dict[str, Any]] = {}
+    def _check_resources(self, spec):
+        if spec["family"] == "linear":
+            path = self.root / spec["artifact_path"]
+            if not path.is_file() or sha256(path) != spec["artifact_sha256"]:
+                raise ValueError(f"Missing or changed local estimator: {path}")
+        elif spec["family"] == "transformer":
+            ckpt = self.root / spec["checkpoint_path"]
+            weights = validate_checkpoint(ckpt)
+            declared = spec.get("weight_sha256")
+            if declared is not None:
+                if set(declared) != {p.name for p in weights} or any(sha256(p) != declared[p.name] for p in weights):
+                    raise ValueError("Checkpoint shard identities differ from frozen contract")
+            elif len(weights) != 1 or sha256(weights[0]) != spec.get("artifact_sha256"):
+                raise ValueError("Checkpoint weights differ from frozen contract")
+            registry = self.root / spec["registry_dir"]
+            for name in ("manifest.json", "thresholds.json", "tokenizer_config.json"):
+                if not (registry / name).is_file():
+                    raise ValueError(f"Missing local registry resource: {name}")
+            tokenizer = json.loads((registry / "tokenizer_config.json").read_text())
+            if not tokenizer.get("tokenizer_revision") or not spec.get("feature_config"):
+                raise ValueError("Missing frozen tokenizer or normalization metadata")
+        else:
+            raise ValueError("Unsupported model family")
 
-        # Register PhoBERT checkpoints if present locally
-        phobert_specs = [
-            ("phobert_ens_ls_v2", "PhoBERT-base-v2 (ENS + Label Smoothing v2)", ROOT_DIR / "artifacts" / "checkpoints" / "phobert_ens_ls_v2", 0.50, 0.85, 0.96),
-            ("phobert_weighted", "PhoBERT-base-v2 (Weighted CE v1)", ROOT_DIR / self.manifest["checkpoint_path"], float(self.thresholds.get("tau_neutral", 0.51)), 0.8181, 0.9546),
-        ]
-        for mid, disp, ckpt_dir, default_tau, ref_f1, ref_acc in phobert_specs:
-            has_weights = ckpt_dir.is_dir() and any(ckpt_dir.glob(pat) for pat in ("*.safetensors", "pytorch_model*.bin"))
-            v2_summary_file = ckpt_dir / "v2_dev_summary.json"
-            temp_T = 1.0
-            if v2_summary_file.is_file():
-                v2_meta = json.loads(v2_summary_file.read_text(encoding="utf-8"))
-                default_tau = float(v2_meta.get("tau_neutral_dev", default_tau))
-                temp_T = float(v2_meta.get("temperature_T_dev", 1.0))
-
-            if has_weights:
-                from src.models.registry import SentimentPredictor
-                try:
-                    predictor = SentimentPredictor(registry_dir=REGISTRY_DIR, ckpt_dir=ckpt_dir, local_files_only=True)
-                except Exception:
-                    predictor = SentimentPredictor(registry_dir=REGISTRY_DIR, ckpt_dir=ckpt_dir, local_files_only=False)
-                self.models[mid] = predictor
-                self.model_info[mid] = {
-                    "model_id": mid,
-                    "display_name": disp,
-                    "family": "transformer",
-                    "available": True,
-                    "tau_neutral": default_tau,
-                    "temperature_T": temp_T,
-                    "xai_method": "leave_one_token_out_occlusion",
-                    "locked_test_macro_f1": ref_f1,
-                    "locked_test_accuracy": ref_acc,
-                }
-            elif mid == "phobert_weighted":
-                self.model_info[mid] = {
-                    "model_id": mid,
-                    "display_name": disp,
-                    "family": "transformer",
-                    "available": False,
-                    "tau_neutral": default_tau,
-                    "temperature_T": temp_T,
-                    "xai_method": "leave_one_token_out_occlusion",
-                    "locked_test_macro_f1": ref_f1,
-                    "locked_test_accuracy": ref_acc,
-                    "unavailable_reason": (
-                        f"Local weights missing at {ckpt_dir.relative_to(ROOT_DIR).as_posix()}. "
-                        f"Sync from Google Drive to enable live PhoBERT inference."
-                    ),
-                }
-
-        # Linear models
-        logreg_path = LINEAR_DIR / "logreg.joblib"
-        if logreg_path.is_file():
-            self.models["logreg"] = joblib.load(logreg_path)
-            self.model_info["logreg"] = {
-                "model_id": "logreg",
-                "display_name": "TF-IDF + Logistic Regression (Balanced, C=10)",
-                "family": "linear",
-                "available": True,
-                "tau_neutral": 0.64,
-                "temperature_T": float(self.calib.get("logreg", {}).get("temperature_T", 1.0)),
-                "xai_method": "exact_additive_log_odds",
-                "locked_test_macro_f1": 0.7285,
-                "locked_test_accuracy": 0.9127,
-            }
-
-        svm_path = LINEAR_DIR / "linear_svm.joblib"
-        if svm_path.is_file():
-            self.models["linear_svm"] = joblib.load(svm_path)
-            self.model_info["linear_svm"] = {
-                "model_id": "linear_svm",
-                "display_name": "TF-IDF + Calibrated Linear SVM (C=1.0)",
-                "family": "linear",
-                "available": True,
-                "tau_neutral": 0.17,
-                "temperature_T": float(self.calib.get("linear_svm", {}).get("temperature_T", 1.0)),
-                "xai_method": "fold_mean_additive_margin",
-                "locked_test_macro_f1": 0.7099,
-                "locked_test_accuracy": 0.9114,
-            }
-
-    def predict_one(self, text: str, model_id: str, top_k: int, abstain_threshold: float | None = None) -> dict[str, Any]:
+    def predict_one(self, text, model_id, top_k, abstain_threshold=None):
         if model_id not in self.model_info:
-            raise HTTPException(status_code=404, detail=f"Unknown model_id: {model_id}")
+            raise HTTPException(status_code=404, detail={"code": "unknown_model", "model_id": model_id})
         info = self.model_info[model_id]
         if not info["available"]:
-            raise HTTPException(status_code=503, detail=info["unavailable_reason"])
-
+            raise HTTPException(status_code=503, detail={"code": "model_unavailable", "model_id": model_id,
+                                                        "reason": info["unavailable_reason"]})
         t0 = time.perf_counter()
-        if model_id.startswith("phobert"):
-            predictor = self.models[model_id]
-            raw = predictor.predict([text])[0]
-            probs = np.array(
-                [raw["probabilities"]["negative"], raw["probabilities"]["neutral"], raw["probabilities"]["positive"]],
-                dtype=float,
-            )
-            pred_id = _apply_neutral_threshold(probs, float(info["tau_neutral"]))
-            explanation = _explain_phobert_occlusion(predictor, text, pred_id, top_k)
+        model = self.models[model_id]
+        try:
+            if info["family"] == "transformer":
+                probs = validate_probabilities(model.predict_probabilities([text]))[0]
+            else:
+                probs = validate_probabilities(model.predict_proba([text]))[0]
+            pred_id = _apply_neutral_threshold(probs, info["tau_neutral"])
+            calibration = info.get("calibration")
+            temperature = calibration["temperature"] if calibration else 1.0
+            probs_cal = _apply_temperature(probs, temperature) if calibration else probs.copy()
+        except (ValueError, TypeError, KeyError) as exc:
+            raise HTTPException(status_code=503, detail={"code": "invalid_model_output", "model_id": model_id,
+                                                        "reason": str(exc)}) from exc
+        if info["family"] == "transformer":
+            explanation = _explain_phobert_occlusion(model, text, pred_id, top_k)
         else:
-            estimator = self.models[model_id]
-            probs = np.asarray(estimator.predict_proba([text])[0], dtype=float)
-            pred_id = _apply_neutral_threshold(probs, float(info["tau_neutral"]))
-            persisted_id = f"linear-20261206T045701591525Z:{model_id}"
-            explanation = explain_linear(estimator, text, pred_id, model_id=persisted_id, top_k=top_k)
-
-        probs_cal = _apply_temperature(probs, float(info["temperature_T"]))
+            explanation = self.linear_explainer(model, text, pred_id, model_id=info["model_version"], top_k=top_k)
         entropy = _normalized_entropy(probs_cal)
-        needs_review = bool(abstain_threshold is not None and entropy > abstain_threshold)
-        latency_ms = round((time.perf_counter() - t0) * 1000.0, 3)
-
+        as_dict = lambda values: {name: float(p) for name, p in zip(("negative", "neutral", "positive"), values)}
         return {
-            "text": text,
-            "model_id": model_id,
-            "model_name": info["display_name"],
-            "tau_neutral": info["tau_neutral"],
-            "temperature_T": info["temperature_T"],
+            "text": text, "model_id": model_id, "model_name": info["display_name"],
+            "tau_neutral": info["tau_neutral"], "temperature_T": temperature,
+            "lineage": {key: info.get(key) for key in ("model_version", "training_snapshot_id", "adjudication_sha256", "class_order", "decision_probability_space")},
+            "calibration_version": calibration["version"] if calibration else None,
             "prediction": {
-                "label_id": pred_id,
-                "label_en": LABEL_EN[pred_id],
-                "label_vi": LABEL_VI[pred_id],
-                "confidence": round(float(probs_cal[pred_id]), 6),
-                "normalized_entropy": round(entropy, 6),
-                "needs_human_review": needs_review,
-                "probabilities": {
-                    "negative": round(float(probs_cal[0]), 6),
-                    "neutral": round(float(probs_cal[1]), 6),
-                    "positive": round(float(probs_cal[2]), 6),
-                },
+                "label_id": pred_id, "label_en": LABEL_EN[pred_id], "label_vi": LABEL_VI[pred_id],
+                "confidence": float(probs_cal[pred_id]),
+                "confidence_space": "temperature_calibrated_uncertainty" if calibration else "original_model_probabilities",
+                "normalized_entropy": entropy,
+                "needs_human_review": bool(abstain_threshold is not None and entropy > abstain_threshold),
+                "decision_probabilities": as_dict(probs),
+                "uncertainty_probabilities": as_dict(probs_cal),
+                "probabilities": as_dict(probs_cal),  # Backward-compatible UI alias, same space as confidence.
             },
             "explanation": explanation,
-            "latency_ms": latency_ms,
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 3),
         }
 
 
-hub = ModelHub()
-app = FastAPI(
-    title="UIT-VSFC Lecturer Sentiment API",
-    version=hub.manifest.get("version", "1.0.0"),
-    description="Authentic multi-model sentiment classification, calibrated uncertainty, and XAI attribution.",
-)
+def create_app(*, hub=None, hub_factory=ModelHub):
+    @asynccontextmanager
+    async def lifespan(app):
+        app.state.hub = hub if hub is not None else hub_factory()
+        yield
+
+    app = FastAPI(title="UIT-VSFC Lecturer Sentiment API", version="1.0.0", lifespan=lifespan)
+
+    def current_hub():
+        return app.state.hub
+
+    @app.get("/", response_class=HTMLResponse)
+    def serve_ui():
+        if not WEB_INDEX.is_file():
+            raise HTTPException(status_code=404, detail="web/index.html not found")
+        return HTMLResponse(content=WEB_INDEX.read_text(encoding="utf-8"))
+
+    @app.get("/api/health")
+    def health():
+        selected = current_hub()
+        return {"status": "ok" if any(i["available"] for i in selected.model_info.values()) else "degraded",
+                "registry_version": selected.manifest.get("version"),
+                "initialization_error": selected.initialization_error,
+                "available_models": [m for m, i in selected.model_info.items() if i["available"]],
+                "unavailable_models": [m for m, i in selected.model_info.items() if not i["available"]]}
+
+    @app.get("/api/models")
+    def list_models():
+        selected = current_hub()
+        default = next((m for m in ("phobert_ens_ls_v2", "phobert_weighted", "logreg", "linear_svm")
+                        if selected.model_info.get(m, {}).get("available")), None)
+        return {"default_model": default, "registry_manifest": selected.manifest,
+                "models": list(selected.model_info.values())}
+
+    @app.post("/api/predict")
+    def predict(req: PredictRequest):
+        text = req.text.strip()
+        if not text:
+            raise HTTPException(status_code=422, detail="Text must not be blank")
+        return current_hub().predict_one(text, req.model_id, req.top_k, req.abstain_threshold)
+
+    return app
 
 
-@app.get("/", response_class=HTMLResponse)
-def serve_ui() -> HTMLResponse:
-    if not WEB_INDEX.is_file():
-        raise HTTPException(status_code=404, detail="web/index.html not found")
-    return HTMLResponse(content=WEB_INDEX.read_text(encoding="utf-8"))
-
-
-@app.get("/api/health")
-def health() -> dict[str, Any]:
-    return {
-        "status": "ok",
-        "registry_version": hub.manifest.get("version"),
-        "available_models": [m for m, info in hub.model_info.items() if info["available"]],
-        "unavailable_models": [m for m, info in hub.model_info.items() if not info["available"]],
-    }
-
-
-@app.get("/api/models")
-def list_models() -> dict[str, Any]:
-    for cand in ("phobert_ens_ls_v2", "phobert_weighted", "logreg"):
-        if cand in hub.model_info and hub.model_info[cand]["available"]:
-            default_model = cand
-            break
-    else:
-        default_model = "logreg"
-    return {
-        "default_model": default_model,
-        "registry_manifest": hub.manifest,
-        "models": list(hub.model_info.values()),
-    }
-
-
-@app.post("/api/predict")
-def predict(req: PredictRequest) -> dict[str, Any]:
-    return hub.predict_one(
-        text=req.text.strip(),
-        model_id=req.model_id,
-        top_k=req.top_k,
-        abstain_threshold=req.abstain_threshold,
-    )
+# Model loading happens during ASGI lifespan, never as an import side effect.
+app = create_app()

@@ -46,9 +46,11 @@ def test_macro_f1_missing_class_counts_as_zero():
 
 def test_threshold_extremes():
     p = np.array([[0.6, 0.3, 0.1], [0.1, 0.2, 0.7], [0.2, 0.5, 0.3]])
-    assert se.predict_with_threshold(p, 1.01).tolist() == [0, 2, 2]  # không bao giờ Trung tính
+    assert se.predict_with_threshold(p, 1.0).tolist() == [0, 2, 2]  # không bao giờ Trung tính
     assert se.predict_with_threshold(p, 0.0).tolist() == [1, 1, 1]   # luôn Trung tính
     assert se.predict_with_threshold(p, 0.25).tolist() == [1, 2, 1]
+    with pytest.raises(ValueError, match="threshold"):
+        se.predict_with_threshold(p, 1.01)
 
 
 def test_threshold_equals_argmax_when_tau_is_half():

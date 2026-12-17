@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "registry_version": "1.0.0",
+  "models": {
+    "logreg": {
+      "family": "linear",
+      "display_name": "logreg",
+      "model_version": "linear-20261206T045701591525Z:logreg",
+      "training_snapshot_id": "d17cfc5e530bbd414853967bac4496c3a22311bcd65635a980ca477c04ef29ac",
+      "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c",
+      "class_order": [
+        0,
+        1,
+        2
+      ],
+      "tau_neutral": 0.64,
+      "decision_probability_space": "original_model_probabilities",
+      "calibration": null,
+      "evidence_sha256": {
+        "artifacts/checkpoints/linear/metadata.json": "64d2f4c4138b5140ea4596db5d5133cfccf6204750e69bd6c7181bee3bc9a933",
+        "artifacts/eval/thresholds.json": "df7b8e2fb0dd5627b16e3e92cef3a0da2fe5aa1c6793aca00dd312e6fded068f"
+      },
+      "legacy_compatibility": "Explicit mapping from pinned original train provenance and T2.3 thresholds; historical artifacts remain unchanged.",
+      "artifact_path": "artifacts/checkpoints/linear/logreg.joblib",
+      "artifact_sha256": "fc32e8f76b1da6649ae8737d6ce175499094273e5f700eec1dc7660cd89d2fe9",
+      "training_row_snapshot_sha256": "7c5700a93f6965e1caaf85e234c8a26ea4e032651563f85a24fd402569d8fe8e"
+    },
+    "linear_svm": {
+      "family": "linear",
+      "display_name": "linear_svm",
+      "model_version": "linear-20261206T045701591525Z:linear_svm",
+      "training_snapshot_id": "d17cfc5e530bbd414853967bac4496c3a22311bcd65635a980ca477c04ef29ac",
+      "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c",
+      "class_order": [
+        0,
+        1,
+        2
+      ],
+      "tau_neutral": 0.17,
+      "decision_probability_space": "original_model_probabilities",
+      "calibration": null,
+      "evidence_sha256": {
+        "artifacts/checkpoints/linear/metadata.json": "64d2f4c4138b5140ea4596db5d5133cfccf6204750e69bd6c7181bee3bc9a933",
+        "artifacts/eval/thresholds.json": "df7b8e2fb0dd5627b16e3e92cef3a0da2fe5aa1c6793aca00dd312e6fded068f"
+      },
+      "legacy_compatibility": "Explicit mapping from pinned original train provenance and T2.3 thresholds; historical artifacts remain unchanged.",
+      "artifact_path": "artifacts/checkpoints/linear/linear_svm.joblib",
+      "artifact_sha256": "18b116569c8dfa5a4cd48530a601e79cfd9149ce15e948de8184c5ac36bd2e82",
+      "training_row_snapshot_sha256": "7c5700a93f6965e1caaf85e234c8a26ea4e032651563f85a24fd402569d8fe8e"
+    },
+    "phobert_weighted": {
+      "family": "transformer",
+      "display_name": "phobert_weighted",
+      "model_version": "v1.0.0:phobert_weighted",
+      "training_snapshot_id": "d17cfc5e530bbd414853967bac4496c3a22311bcd65635a980ca477c04ef29ac",
+      "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c",
+      "class_order": [
+        0,
+        1,
+        2
+      ],
+      "tau_neutral": 0.51,
+      "decision_probability_space": "original_model_probabilities",
+      "calibration": null,
+      "evidence_sha256": {
+        "artifacts/experiments/phobert_dev_summary.json": "2d0e06c92bb8cace1a89c8943bce5cb23d650b84c3df8ce6c21f03ad7dde6299",
+        "models/registry/v1.0.0/manifest.json": "a6e91bf5dae5b32356785d13b88c254ea6d711d8f4852a03b822f0b5e3128bba",
+        "models/registry/v1.0.0/tokenizer_config.json": "b01a09147cce070e29c60cb3b468e68c0c726d099ecc148cdc2c140f77df5ebf",
+        "models/registry/v1.0.0/thresholds.json": "0e2cc8c885842113e42c7529a30fd6641ecbd62ae75813ab36c1242b25c2adb2",
+        "artifacts/eval/thresholds.json": "df7b8e2fb0dd5627b16e3e92cef3a0da2fe5aa1c6793aca00dd312e6fded068f"
+      },
+      "legacy_compatibility": "Explicit mapping from pinned original train provenance and T2.3 thresholds; historical artifacts remain unchanged.",
+      "checkpoint_path": "artifacts/checkpoints/phobert_weighted",
+      "registry_dir": "models/registry/v1.0.0",
+      "artifact_sha256": "e5b026f4b594a2dbc1d7322902ee90ddcdd4648b9e9b89fdaa6e23e78c477d45",
+      "feature_config": {
+        "schema_version": 1,
+        "rule_version": "vietnamese-features-v1",
+        "normalization": {
+          "unicode_form": "NFC",
+          "lowercase": true,
+          "special_token_policy": "keep",
+          "special_markers": {
+            "score": "specialscore",
+            "time": "specialtime",
+            "placeholder": "specialplaceholder",
+            "emoticon": "specialemoticon",
+            "number": "specialnumber"
+          }
+        },
+        "feature_order": [
+          "has_negation",
+          "has_contrast",
+          "has_diminisher"
+        ],
+        "discourse_markers": {
+          "contrast": [
+            "nhưng",
+            "tuy nhiên",
+            "tuy",
+            "mặc dù",
+            "dù",
+            "song"
+          ],
+          "negation": [
+            "không",
+            "chưa",
+            "chẳng",
+            "chả",
+            "ko",
+            "k",
+            "hok",
+            "hông",
+            "đâu có"
+          ],
+          "negation_exceptions": [
+            "không những",
+            "không chỉ",
+            "không gian",
+            "không khí",
+            "không ngừng"
+          ],
+          "diminishers": [
+            "hơi",
+            "khá",
+            "tương đối",
+            "có vẻ",
+            "hình như",
+            "chút"
+          ]
+        }
+      },
+      "training_row_snapshot_sha256": "7c5700a93f6965e1caaf85e234c8a26ea4e032651563f85a24fd402569d8fe8e"
+    },
+    "phobert_ens_ls_v2": {
+      "family": "transformer",
+      "display_name": "PhoBERT ENS + label smoothing v2",
+      "unavailable_reason": "No verified model/training/decision lineage was supplied for this candidate."
+    }
+  }
+}

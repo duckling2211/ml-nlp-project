@@ -15,6 +15,7 @@ import pandas as pd
 import yaml
 
 from src.data.feature_splits import load_feature_splits
+from src.data.training_snapshot import training_identity
 from src.features.normalizer import config_digest, load_feature_config
 from src.features.phobert_tokenizer import _validate_train_snapshot, train_snapshot_digest
 from src.models.linear_baselines import (candidate_grid, export_models, fit_candidate,
@@ -29,6 +30,10 @@ def validate_experiment_provenance(train, dev, provenance):
         raise ValueError("Experiment requires approved provenance, seed=42 and class_order=[0,1,2]")
     records = train.to_dict("records")
     _validate_train_snapshot(records, provenance.get("splits", {}).get("train", {}))
+    tp = provenance["splits"]["train"]
+    expected_identity = training_identity(tp["snapshot_sha256"], tp["source_sha256"], tp["adjudication_sha256"])
+    if provenance.get("training_snapshot_id") != expected_identity or provenance.get("adjudication_sha256") != tp["adjudication_sha256"]:
+        raise ValueError("Missing or stale training snapshot identity/adjudication lineage")
     dp = provenance.get("splits", {}).get("dev", {})
     if dp.get("split") != "dev" or dp.get("approved") is not True or dp.get("row_count") != len(dev) or dp.get("snapshot_sha256") != train_snapshot_digest(dev.to_dict("records")):
         raise ValueError("Stale or invalid dev provenance")

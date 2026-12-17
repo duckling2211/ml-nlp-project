@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "split": "train",
+  "approved": true,
+  "status": "approved",
+  "row_count": 8166,
+  "snapshot_sha256": "7c5700a93f6965e1caaf85e234c8a26ea4e032651563f85a24fd402569d8fe8e",
+  "source_sha256": {
+    "sents.txt": "5481dc1fa51f2fe72f22afd89b8aeb7f8945a126af7e66ac622e2ab0291130cb",
+    "sentiments.txt": "480480c3b9a6bc8bdf53339c721e93f8cc30472ac8f0bd21d4440ce1171aefac",
+    "topics.txt": "09cbb8147f419f225b171cadf82410c442d6c24997ab97f48dfa779f4e68a1b9"
+  },
+  "adjudication_sha256": "a498537502beaa53305be808566a9759a4b444d3d63fbfb45af59982f006a97c",
+  "training_snapshot_id": "d17cfc5e530bbd414853967bac4496c3a22311bcd65635a980ca477c04ef29ac",
+  "parent_training_snapshot_id": null
+}

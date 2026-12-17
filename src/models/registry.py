@@ -30,7 +30,8 @@ class SentimentPredictor:
         registry_dir: str | Path = "models/registry/v1.0.0",
         ckpt_dir: str | Path | None = None,
         device: str | None = None,
-        local_files_only: bool = False,
+        local_files_only: bool = True,
+        feature_config: dict | None = None,
     ) -> None:
         import torch
         from transformers import AutoModelForSequenceClassification
@@ -50,8 +51,12 @@ class SentimentPredictor:
             )
 
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-        self.tokenizer = PhoBERTTokenizer.from_config(
-            self.tok_cfg["source_config_path"], local_files_only=local_files_only
+        if self.tok_cfg.get("word_segmenter") != "pyvi" or self.tok_cfg.get("normalization_policy") != "keep":
+            raise ValueError("Unsupported frozen tokenizer segmentation/normalization")
+        self.tokenizer = PhoBERTTokenizer.from_pretrained(
+            model_name=self.tok_cfg["model_name"], revision=self.tok_cfg["tokenizer_revision"],
+            max_length=self.tok_cfg["max_length"], feature_config=feature_config,
+            local_files_only=local_files_only,
         )
         self.model = AutoModelForSequenceClassification.from_pretrained(
             str(resolved_ckpt), local_files_only=local_files_only
@@ -59,11 +64,11 @@ class SentimentPredictor:
         self.model.to(self.device)
         self.model.eval()
 
-    def predict(self, texts: list[str], batch_size: int = 32) -> list[dict[str, Any]]:
+    def predict_probabilities(self, texts: list[str], batch_size: int = 32) -> np.ndarray:
         import torch
 
         if not texts:
-            return []
+            return np.empty((0, 3))
         probs_list: list[np.ndarray] = []
         with torch.no_grad():
             for i in range(0, len(texts), batch_size):
@@ -72,7 +77,10 @@ class SentimentPredictor:
                 logits = self.model(**enc).logits
                 probs_list.append(torch.softmax(logits, dim=-1).cpu().numpy())
 
-        probs = np.vstack(probs_list)
+        return np.vstack(probs_list)
+
+    def predict(self, texts: list[str], batch_size: int = 32) -> list[dict[str, Any]]:
+        probs = self.predict_probabilities(texts, batch_size)
         preds = apply_decision_rule(probs, self.thresholds)
         results: list[dict[str, Any]] = []
         for idx_row, (pred_id, p_vec) in enumerate(zip(preds.tolist(), probs.tolist())):

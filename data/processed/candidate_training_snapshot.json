@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "split": "train",
+  "approved": false,
+  "status": "blocked",
+  "row_count": 8166,
+  "snapshot_sha256": "5e4613144ab6b50767fcbe42bda264d1e0a145991c96be0a1c1e3865cdc785dc",
+  "source_sha256": {
+    "sents.txt": "5481dc1fa51f2fe72f22afd89b8aeb7f8945a126af7e66ac622e2ab0291130cb",
+    "sentiments.txt": "480480c3b9a6bc8bdf53339c721e93f8cc30472ac8f0bd21d4440ce1171aefac",
+    "topics.txt": "09cbb8147f419f225b171cadf82410c442d6c24997ab97f48dfa779f4e68a1b9"
+  },
+  "adjudication_sha256": "7f0f7c0334f0b733f0f3c90695b4045f34af7052ebca3f2c00f710b881354068",
+  "training_snapshot_id": "7725fb61410768d252eaaba921c19554aa8277deea2fd66cf4d3656517ca2e2f",
+  "parent_training_snapshot_id": "d17cfc5e530bbd414853967bac4496c3a22311bcd65635a980ca477c04ef29ac",
+  "candidate_log": "data/adjudication_candidates/d9ee48b.json",
+  "issues": [
+    {
+      "idx": 4960,
+      "submitted_sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "approval_verified": false,
+      "expected_sent_sha256": "c8df3d9df88d79db8a8a0fa4b0e9a33562f093ae377479374edd2d628076240e",
+      "error": "Adjudication train idx=4960: sentence hash mismatch (expected c8df3d9df88d79db8a8a0fa4b0e9a33562f093ae377479374edd2d628076240e)"
+    },
+    {
+      "idx": 7501,
+      "submitted_sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "approval_verified": false,
+      "expected_sent_sha256": "a663b82fbcda7ee6c22878c1e16cc7f87ad2b6a4ab19cde95641c2f28dc6a6c6",
+      "error": "Adjudication train idx=7501: sentence hash mismatch (expected a663b82fbcda7ee6c22878c1e16cc7f87ad2b6a4ab19cde95641c2f28dc6a6c6)"
+    },
+    {
+      "idx": 5631,
+      "submitted_sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "approval_verified": false,
+      "expected_sent_sha256": "aeeb97dbd7ced5eb962df00088adcc50b9b601c208c43bf9dfb9353416743d8c",
+      "error": "Adjudication train idx=5631: sentence hash mismatch (expected aeeb97dbd7ced5eb962df00088adcc50b9b601c208c43bf9dfb9353416743d8c)"
+    },
+    {
+      "idx": 3432,
+      "submitted_sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "approval_verified": false,
+      "expected_sent_sha256": "59fbd1140cee766521c8dad870a98e9f8543bdb28985b9fd840f53cae65a67b2",
+      "error": "Adjudication train idx=3432: sentence hash mismatch (expected 59fbd1140cee766521c8dad870a98e9f8543bdb28985b9fd840f53cae65a67b2)"
+    },
+    {
+      "idx": 1463,
+      "submitted_sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "approval_verified": false,
+      "expected_sent_sha256": "c70674183fafe704623c3f89184b2013e0d3560b8ec0e6ef118f3ab7c56851cf",
+      "error": "Adjudication train idx=1463: sentence hash mismatch (expected c70674183fafe704623c3f89184b2013e0d3560b8ec0e6ef118f3ab7c56851cf)"
+    },
+    {
+      "idx": 3074,
+      "submitted_sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "approval_verified": false,
+      "expected_sent_sha256": "426b3f946fbca5ec5fac40636f636cdd53a5115a45fd68a57caa6201a6966661",
+      "error": "Adjudication train idx=3074: sentence hash mismatch (expected 426b3f946fbca5ec5fac40636f636cdd53a5115a45fd68a57caa6201a6966661)"
+    },
+    {
+      "idx": 10204,
+      "submitted_sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "approval_verified": false,
+      "expected_sent_sha256": "fe10a8c099f4ba2c24c854ab386ce296f3d1c2c00578a9a26a4fe4177fed3c8d",
+      "error": "Adjudication train idx=10204: sentence hash mismatch (expected fe10a8c099f4ba2c24c854ab386ce296f3d1c2c00578a9a26a4fe4177fed3c8d)"
+    },
+    {
+      "idx": 11304,
+      "submitted_sent_sha256": "a193a8ff49cc5ab43da189f9126aea19a0a0e9df1e16acc0a710cf7e880d0daa",
+      "approval_verified": false,
+      "expected_sent_sha256": "4bb3ab35dc2cf053992116f6dac4ede8a993e4da97cdd9d7e9da7cf99e1ab73d",
+      "error": "Adjudication train idx=11304: sentence hash mismatch (expected 4bb3ab35dc2cf053992116f6dac4ede8a993e4da97cdd9d7e9da7cf99e1ab73d)"
+    }
+  ],
+  "note": "Unapproved identity preview only; no candidate rows may be used for fitting. Correct hashes and obtain explicit per-decision approval before promotion."
+}

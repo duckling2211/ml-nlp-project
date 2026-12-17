@@ -179,7 +179,7 @@
         opt.value = m.model_id;
         opt.textContent = m.available
           ? `${m.display_name} [τ=${m.tau_neutral}]`
-          : `${m.display_name} [Chưa tải weights cục bộ]`;
+          : `${m.display_name} [Chưa sẵn sàng]`;
         opt.disabled = !m.available;
         if (m.model_id === data.default_model) opt.selected = true;
         sel.appendChild(opt);
@@ -200,7 +200,7 @@
       }
       if (m) {
         document.getElementById("modelStats").textContent =
-          `Test Macro-F1: ${m.locked_test_macro_f1} | Test Acc: ${m.locked_test_accuracy} | XAI: ${m.xai_method}`;
+          `Phiên bản: ${m.model_version || "Chưa xác minh"} | Calibration: ${m.calibration?.version || "Không áp dụng"}`;
       }
     }
 

@@ -11,6 +11,7 @@ import yaml
 
 from src.data.dataset import _read_lines, load_lecturer_splits, resolve_split_paths
 from src.data.leakage_guard import normalize_key, sha256_file
+from src.data.training_snapshot import training_identity
 from src.features.phobert_tokenizer import train_snapshot_digest
 from src.utils.config import load_config, resolve_path
 
@@ -80,7 +81,10 @@ def load_feature_splits(config_path="configs/base.yaml", *, splits=("train", "de
             raise ValueError("Train/dev text overlap must be resolved by the data owner")
     if any(item.get("overlap_unique_sentences", -1) != 0 for item in manifest.get("cross_split_leakage_audit", {}).values()) or len(manifest.get("cross_split_leakage_audit", {})) != 3:
         raise ValueError("Approved manifest must attest zero cross-split overlap")
-    provenance = {"schema_version": 1, "approved": True, "approval_reference": "T1.1 PR #1 merged; user-confirmed positive duplicate adjudication",
+    references = [item.get("approval", {}).get("reference", "user-confirmed positive duplicate adjudication")
+                  for item in log.get("decisions", [])]
+    approval_reference = "; ".join(dict.fromkeys(["T1.1 PR #1 merged", *references]))
+    provenance = {"schema_version": 1, "approved": True, "approval_reference": approval_reference,
                   "adjudication_sha256": sha256_file(log_path), "manifest_sha256": sha256_file(resolve_path(manifest_path)),
                   "class_order": [0, 1, 2], "seed": 42, "splits": {}}
     for split, frame in frames.items():
@@ -89,4 +93,7 @@ def load_feature_splits(config_path="configs/base.yaml", *, splits=("train", "de
             "split": split, "row_count": len(frame), "snapshot_sha256": train_snapshot_digest(frame.to_dict("records")),
             "source_sha256": hashes[split], "adjudication_sha256": provenance["adjudication_sha256"],
         }
+    provenance["training_snapshot_id"] = training_identity(
+        provenance["splits"]["train"]["snapshot_sha256"], hashes["train"], provenance["adjudication_sha256"])
+    provenance["parent_training_snapshot_id"] = log.get("parent_training_snapshot_id")
     return frames, provenance

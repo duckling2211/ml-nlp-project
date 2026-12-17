@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from src.models.inference_contract import neutral_predictions, validate_probabilities
 import pandas as pd
 import yaml
 from sklearn.metrics import (
@@ -223,19 +224,14 @@ def resolve_thresholds(thresholds_path: Path) -> dict[str, Any]:
 
 def apply_decision_rule(probs: np.ndarray, threshold_cfg: dict[str, Any]) -> np.ndarray:
     """Convert (N, 3) class probabilities into discrete predictions {0, 1, 2}."""
-    probs = np.asarray(probs, dtype=np.float64)
-    if probs.ndim != 2 or probs.shape[1] != 3:
-        raise ValueError(f"Expected probs shape (N, 3), got {probs.shape}")
+    probs = validate_probabilities(probs)
 
     mode = threshold_cfg.get("mode", "argmax")
     if mode == "argmax":
         return np.argmax(probs, axis=1).astype(np.int64)
 
     if mode == "neutral_threshold":
-        tau = float(threshold_cfg["tau_neutral"])
-        neu_mask = probs[:, 1] >= tau
-        non_neu_pred = np.where(probs[:, 0] >= probs[:, 2], 0, 2)
-        return np.where(neu_mask, 1, non_neu_pred).astype(np.int64)
+        return neutral_predictions(probs, threshold_cfg["tau_neutral"])
 
     if mode == "class_multipliers":
         mult = np.asarray(threshold_cfg["multipliers"], dtype=np.float64)
