@@ -265,18 +265,30 @@
 
       const contribs = exp.contributions || [];
       const maxAbs = Math.max(...contribs.map(c => Math.abs(c.contribution)), 1e-6);
-      document.getElementById("xaiList").innerHTML = contribs.map(c => {
+      const list = document.getElementById("xaiList");
+      list.replaceChildren();
+      for (const c of contribs) {
         const pct = Math.min(100, (Math.abs(c.contribution) / maxAbs) * 100).toFixed(1);
         const cls = c.contribution >= 0 ? "contrib-pos" : "contrib-neg";
         const sign = c.contribution >= 0 ? "+" : "";
-        return `
-          <div class="feat-row">
-            <div class="feat-name">${c.feature}</div>
-            <div class="contrib-track"><div class="${cls}" style="width:${pct}%;"></div></div>
-            <div style="text-align:right; font-family:Consolas, monospace;">${sign}${c.contribution.toFixed(4)}</div>
-          </div>
-        `;
-      }).join("");
+        const row = document.createElement("div");
+        row.className = "feat-row";
+        const feature = document.createElement("div");
+        feature.className = "feat-name";
+        feature.textContent = c.feature;
+        const track = document.createElement("div");
+        track.className = "contrib-track";
+        const bar = document.createElement("div");
+        bar.className = cls;
+        bar.style.width = `${pct}%`;
+        track.append(bar);
+        const score = document.createElement("div");
+        score.style.textAlign = "right";
+        score.style.fontFamily = "Consolas, monospace";
+        score.textContent = `${sign}${c.contribution.toFixed(4)}`;
+        row.append(feature, track, score);
+        list.append(row);
+      }
     }
 
     initModels();

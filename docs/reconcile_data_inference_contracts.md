@@ -2,7 +2,7 @@
 
 ## Integration scope
 
-Local branch: `feat/reconcile-data-inference-contracts`, based on remote PR #6 head `d9ee48be69f07c6c4a3616a815b202b44d4daecc` so these changes repair the reviewed code directly. Develop remained `a0080d6`; PR #7 remained `6d01a73`. No PR was merged. Implementation was initially prepared without commit or push; the user subsequently authorized publication and a draft PR. This branch includes the unmerged PR #6 history; review its diff against that head for this change alone.
+Local branch: `feat/reconcile-data-inference-contracts`, based on remote PR #6 head `d9ee48be69f07c6c4a3616a815b202b44d4daecc` so these changes repair the reviewed code directly. Develop remained `a0080d6`; PR #7 remained `6d01a73`. No PR was merged. Implementation was initially prepared without commit or push; the user subsequently authorized publication and a draft PR. PR #6 was subsequently closed without merging. By user request, PR #8 now integrates that history and its repairs directly into develop; review the complete diff against develop.
 
 ## Review evidence
 
@@ -54,7 +54,7 @@ ASGI imports do not load models. `create_app` initializes its injectable hub dur
 
 Final validation:
 
-- `python -m pytest -q`: **207 passed**, no skips, one upstream Starlette/httpx deprecation warning (24.29 seconds).
+- `python -m pytest -q`: **223 passed**, no skips, one upstream Starlette/httpx deprecation warning (14.96 seconds), including the follow-up durable test-lock and web-rendering regressions.
 - `python -m compileall -q api src/data src/models src/eval src/experiments`: passed.
 - `git diff --check`: passed.
 - `openspec validate reconcile-data-inference-contracts --strict`: passed.
@@ -68,8 +68,18 @@ The baseline digest inventory is `artifacts/audits/reconcile_contracts_frozen_di
 
 ## Manual handoff
 
-The user authorized commit, push and creation of a draft PR after implementation. The PR is stacked on PR #6 (`feat/T3.1-test-eval-registry`) to keep its review diff scoped; it must not bypass the normal teammate review or merge process. After PR #6 merges, retarget this PR to `develop` and reconcile its base as needed.
+The user authorized commit, push and creation of a draft PR after implementation. PR #8 now targets `develop` and supersedes the closed PR #6, retaining its original history. The user authorized the durable-lock fix, full testing, another review, commit/push and merge if eligible. Normal teammate approval and applicable GitHub branch rules still apply.
 
 Main specs were synced and the completed change was archived to `openspec/changes/archive/2026-12-17-reconcile-data-inference-contracts/`. The repository ignores OpenSpec by default; the two affected main specs and this archive are explicitly included in the publication commit. Other local changes and archives remain ignored.
 
 Promotion of the eight proposed relabels, retraining, a new model version, PR approval and merge are separate actions.
+
+## Follow-up durable lock and integration review
+
+The official evaluator now claims the fixed repository ledger atomically before loading test rows. Successful, failed, interrupted and corrupt reservations all block another run, including with different threshold/output/CWD arguments. Existing canonical test artifacts also block evaluation when the ledger is missing. The historical evaluation was imported as completed without regenerating any result; the CLI has no reset/force switch.
+
+Fifteen guard tests cover lifecycle, argument changes, concurrent reservations, restart, interrupted/corrupt state, receipt publication failure, historical sealing and incomplete model-set rejection. Only synthetic data can exercise a fresh reservation in these tests. A complete report requires all three selected models.
+
+Full integration review also replaced XAI feature HTML interpolation with text nodes; a Node regression executes the real renderer with hostile markup. Existing locked prediction metadata/indices/probabilities/decisions validate for all three models and 2,290 rows; this validation does not call a model or regenerate metrics. The development probability file differs from the earlier develop version only by tiny normalization changes (maximum absolute difference below 5e-10), with identical indices and labels.
+
+`.github/workflows/pytest.yml` adds the repository's previously missing automatic pytest gate on PRs and protected-branch pushes, using Python 3.12, Node 24 and CPU Torch with model downloads disabled. Local tests pass; remote check results and teammate approval must be checked on the final pushed head before merge.

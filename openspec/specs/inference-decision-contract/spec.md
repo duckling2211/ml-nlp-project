@@ -50,3 +50,18 @@ The service SHALL report a model as available only when its required local confi
 #### Scenario: Available alternative
 - **WHEN** one configured model is unavailable and another has complete valid local resources
 - **THEN** requests for the unavailable model return HTTP 503 and the valid model remains usable
+
+### Requirement: Durable final test evaluation consumption
+The official final-test evaluator SHALL reserve a repository-scoped durable ledger atomically before reading test examples or labels. Completed, failed, interrupted or unreadable reservations SHALL prevent a subsequent evaluation before test access, regardless of output paths, thresholds or working directory. Existing frozen test artifacts SHALL prevent evaluation when the ledger is missing. Historical final-test results SHALL be imported as consumed metadata without rerunning inference or rewriting those results. The evaluation CLI MUST NOT expose a force or reset option.
+
+#### Scenario: Repeated evaluation with changed arguments
+- **WHEN** a final-test evaluation has already been reserved and another call changes thresholds or output paths
+- **THEN** the evaluator fails before reading test data and preserves the existing outputs
+
+#### Scenario: Concurrent and interrupted evaluations
+- **WHEN** concurrent calls attempt the first reservation or an earlier process stops after reserving
+- **THEN** at most one call may access test data and the interrupted reservation remains consumed
+
+#### Scenario: Historical evaluation already exists
+- **WHEN** final-test results predate the durable ledger
+- **THEN** their identity and digests are sealed as already consumed and no new inference is performed
