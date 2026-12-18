@@ -35,6 +35,9 @@ def _timestamp():
 
 
 def _sync_directory(path):
+    if os.name == "nt":
+        # Windows raises PermissionError when opening a directory with os.O_RDONLY.
+        return
     descriptor = os.open(path, os.O_RDONLY)
     try:
         os.fsync(descriptor)

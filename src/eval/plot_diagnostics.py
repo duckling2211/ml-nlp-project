@@ -319,7 +319,7 @@ def plot_locked_test_diagnostics(prediction_path, metadata_path, snapshot_path, 
                "inputs": references, "models": model_summaries,
                "comparison_note": "Train/dev/test may have different sample populations and decision rules; test observations do not change fitted models or thresholds."}
     if training_summary_path is not None:
-        training = json.loads(Path(training_summary_path).read_text())
+        training = json.loads(Path(training_summary_path).read_text(encoding="utf-8"))
         summary["training"] = training["training"]
         summary["training_inputs"] = training["inputs"]
         summary["recorded_comparisons"] = []

@@ -11,7 +11,7 @@ def test_explanation_feature_is_text_instead_of_html():
     node = shutil.which("node")
     if node is None:
         pytest.skip("Node is needed to execute the browser result renderer")
-    source = Path("web/index.html").read_text()
+    source = Path("web/index.html").read_text(encoding="utf-8")
     source = source[source.index("    function renderResult(data) {"):source.index("    initModels();")]
     harness = r"""
 const vm = require('node:vm');

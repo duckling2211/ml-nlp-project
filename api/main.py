@@ -157,7 +157,7 @@ class ModelHub:
             for name in ("manifest.json", "thresholds.json", "tokenizer_config.json"):
                 if not (registry / name).is_file():
                     raise ValueError(f"Missing local registry resource: {name}")
-            tokenizer = json.loads((registry / "tokenizer_config.json").read_text())
+            tokenizer = json.loads((registry / "tokenizer_config.json").read_text(encoding="utf-8"))
             if not tokenizer.get("tokenizer_revision") or not spec.get("feature_config"):
                 raise ValueError("Missing frozen tokenizer or normalization metadata")
         else:
