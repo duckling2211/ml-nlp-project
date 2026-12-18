@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "common": {
+    "ledger": {
+      "path": "artifacts/eval/test_evaluation_ledger.json",
+      "sha256": "7c1eebbc4e13ec284ab537f7dd78d0b445528f713056cec6b29ea7bf8ed0e3a6"
+    },
+    "report": {
+      "path": "artifacts/eval/test_locked_metrics.json",
+      "sha256": "a712f21bd1b1577fc0bb254dd5753dacbb85599033a5588c64138ae9c4d789e0"
+    },
+    "predictions_meta": {
+      "path": "artifacts/predictions/locked_test_preds.meta.json",
+      "sha256": "79194b273ff979658beac780b4cdb6ebe05d00ffaa037edbf28ccb4ae239b4ff"
+    }
+  },
+  "models": {
+    "logreg": {
+      "model_version": "linear-20261206T045701591525Z:logreg",
+      "family": "linear",
+      "metadata_key": "logreg",
+      "training_evidence": {
+        "path": "artifacts/predictions/linear_dev_probs.meta.json",
+        "sha256": "cf34e7273ec1dc7e614cf2e15132618330e02ee181fb507db13b0f07cf7b4ae4"
+      }
+    },
+    "linear_svm": {
+      "model_version": "linear-20261206T045701591525Z:linear_svm",
+      "family": "linear",
+      "metadata_key": "linear_svm",
+      "training_evidence": {
+        "path": "artifacts/predictions/linear_dev_probs.meta.json",
+        "sha256": "cf34e7273ec1dc7e614cf2e15132618330e02ee181fb507db13b0f07cf7b4ae4"
+      }
+    },
+    "phobert_weighted": {
+      "model_version": "v1.0.0:phobert_weighted",
+      "family": "transformer",
+      "metadata_key": "phobert",
+      "training_evidence": {
+        "path": "artifacts/experiments/phobert_dev_summary.json",
+        "sha256": "2d0e06c92bb8cace1a89c8943bce5cb23d650b84c3df8ce6c21f03ad7dde6299"
+      },
+      "registry": {
+        "path": "models/registry/v1.0.0/manifest.json",
+        "sha256": "a6e91bf5dae5b32356785d13b88c254ea6d711d8f4852a03b822f0b5e3128bba"
+      }
+    }
+  }
+}

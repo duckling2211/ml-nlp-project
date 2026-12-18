@@ -6,13 +6,15 @@ import json
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, Field
+from fastapi.responses import HTMLResponse, Response
+from api.schemas import MAX_BATCH_ROWS, MAX_TEXT_LENGTH, PredictRequest, MetricsResponse
+from api.metrics_evidence import recorded_metrics
+from api.router_inference import router as inference_router
 
 from src.explain.attributor import explain_linear
 from src.models.inference_contract import (neutral_predictions, temperature_probabilities,
@@ -24,21 +26,6 @@ WEB_INDEX = ROOT_DIR / "web" / "index.html"
 
 LABEL_VI = {0: "Tiêu cực", 1: "Trung tính", 2: "Tích cực"}
 LABEL_EN = {0: "negative", 1: "neutral", 2: "positive"}
-
-
-class PredictRequest(BaseModel):
-    text: str = Field(..., min_length=1, max_length=2000, description="Vietnamese student feedback text")
-    model_id: Literal["phobert_ens_ls_v2", "phobert_weighted", "logreg", "linear_svm"] = Field(
-        default="logreg",
-        description="Model identifier to run inference with",
-    )
-    top_k: int = Field(default=8, ge=1, le=25, description="Number of top feature attributions to return")
-    abstain_threshold: float | None = Field(
-        default=None,
-        ge=0.0,
-        le=1.0,
-        description="Optional normalized Shannon entropy threshold [0, 1]; above this value flags needs_human_review=True",
-    )
 
 
 def _apply_neutral_threshold(probs: np.ndarray, tau_neutral: float) -> int:
@@ -163,20 +150,27 @@ class ModelHub:
         else:
             raise ValueError("Unsupported model family")
 
-    def predict_one(self, text, model_id, top_k, abstain_threshold=None):
+    def require_available(self, model_id):
         if model_id not in self.model_info:
             raise HTTPException(status_code=404, detail={"code": "unknown_model", "model_id": model_id})
         info = self.model_info[model_id]
         if not info["available"]:
             raise HTTPException(status_code=503, detail={"code": "model_unavailable", "model_id": model_id,
                                                         "reason": info["unavailable_reason"]})
+        return info
+
+    def predict_one(self, text, model_id, top_k=8, abstain_threshold=None, *, explain=True):
+        info = self.require_available(model_id)
         t0 = time.perf_counter()
         model = self.models[model_id]
         try:
             if info["family"] == "transformer":
-                probs = validate_probabilities(model.predict_probabilities([text]))[0]
+                matrix = validate_probabilities(model.predict_probabilities([text]))
             else:
-                probs = validate_probabilities(model.predict_proba([text]))[0]
+                matrix = validate_probabilities(model.predict_proba([text]))
+            if matrix.shape != (1, 3):
+                raise ValueError("Expected exactly one probability row per input text")
+            probs = matrix[0]
             pred_id = _apply_neutral_threshold(probs, info["tau_neutral"])
             calibration = info.get("calibration")
             temperature = calibration["temperature"] if calibration else 1.0
@@ -184,7 +178,9 @@ class ModelHub:
         except (ValueError, TypeError, KeyError) as exc:
             raise HTTPException(status_code=503, detail={"code": "invalid_model_output", "model_id": model_id,
                                                         "reason": str(exc)}) from exc
-        if info["family"] == "transformer":
+        if not explain:
+            explanation = {"status": "disabled", "contributions": []}
+        elif info["family"] == "transformer":
             explanation = _explain_phobert_occlusion(model, text, pred_id, top_k)
         else:
             explanation = self.linear_explainer(model, text, pred_id, model_id=info["model_version"], top_k=top_k)
@@ -209,8 +205,35 @@ class ModelHub:
             "latency_ms": round((time.perf_counter() - t0) * 1000, 3),
         }
 
+    def predict_batch(self, texts, model_id, *, explain=False, top_k=8, abstain_threshold=None):
+        self.require_available(model_id)
+        if not 1 <= len(texts) <= MAX_BATCH_ROWS:
+            raise HTTPException(422, detail={"code": "invalid_batch_size", "reason": "Batch requires 1–100 items"})
+        rows = []
+        for index, original in enumerate(texts):
+            row = {"row_index": index, "text": original if isinstance(original, str) else None,
+                   "status": "error", "result": None, "error": None}
+            if not isinstance(original, str):
+                row["error"] = {"code": "invalid_text_type", "reason": "Text must be a string"}
+            elif not original.strip():
+                row["error"] = {"code": "empty_text", "reason": "Text must not be blank"}
+            elif len(original) > MAX_TEXT_LENGTH:
+                row["error"] = {"code": "text_too_long", "reason": "Text limit is 2,000 characters"}
+            else:
+                try:
+                    row["result"] = self.predict_one(original.strip(), model_id, top_k, abstain_threshold, explain=explain)
+                    row["status"] = "ok"
+                except HTTPException as exc:
+                    if exc.status_code != 503 or not isinstance(exc.detail, dict) or exc.detail.get("code") != "invalid_model_output":
+                        raise
+                    row["error"] = {"code": exc.detail["code"], "reason": exc.detail["reason"]}
+            rows.append(row)
+        successes = sum(row["status"] == "ok" for row in rows)
+        return {"model_id": model_id, "row_count": len(rows), "success_count": successes,
+                "error_count": len(rows) - successes, "results": rows}
 
-def create_app(*, hub=None, hub_factory=ModelHub):
+
+def create_app(*, hub=None, hub_factory=ModelHub, metrics_config_path=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.hub = hub if hub is not None else hub_factory()
@@ -226,6 +249,10 @@ def create_app(*, hub=None, hub_factory=ModelHub):
         if not WEB_INDEX.is_file():
             raise HTTPException(status_code=404, detail="web/index.html not found")
         return HTMLResponse(content=WEB_INDEX.read_text(encoding="utf-8"))
+
+    @app.get("/batch.js", include_in_schema=False)
+    def batch_script():
+        return Response((ROOT_DIR / "web/batch.js").read_text(encoding="utf-8"), media_type="application/javascript")
 
     @app.get("/api/health")
     def health():
@@ -244,12 +271,12 @@ def create_app(*, hub=None, hub_factory=ModelHub):
         return {"default_model": default, "registry_manifest": selected.manifest,
                 "models": list(selected.model_info.values())}
 
-    @app.post("/api/predict")
-    def predict(req: PredictRequest):
-        text = req.text.strip()
-        if not text:
-            raise HTTPException(status_code=422, detail="Text must not be blank")
-        return current_hub().predict_one(text, req.model_id, req.top_k, req.abstain_threshold)
+    @app.get("/metrics", response_model=MetricsResponse)
+    @app.get("/api/metrics", response_model=MetricsResponse)
+    def metrics():
+        return recorded_metrics(current_hub(), config_path=metrics_config_path)
+
+    app.include_router(inference_router)
 
     return app
 

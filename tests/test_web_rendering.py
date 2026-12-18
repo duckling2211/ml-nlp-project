@@ -43,3 +43,11 @@ assert.equal(elements.xaiList.children.length, 0);
     import json
     result = subprocess.run([node, "-e", harness.replace("SOURCE", json.dumps(source))], text=True, capture_output=True)
     assert result.returncode == 0, result.stderr
+
+
+def test_batch_upload_preview_export_and_errors():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node is needed to execute the CSV demo controller")
+    result = subprocess.run([node, str(Path("tests/web_batch_contract.cjs"))], text=True, capture_output=True)
+    assert result.returncode == 0, result.stderr

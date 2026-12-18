@@ -112,6 +112,14 @@
     .contrib-track { background: #f1f5f9; height: 10px; border-radius: 6px; overflow: hidden; }
     .contrib-pos { background: #16a34a; height: 100%; }
     .contrib-neg { background: #dc2626; height: 100%; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    td { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 330px; }
+    .error-text { color: var(--neg); }
+    input[type=file] { max-width: 100%; padding: 10px 0; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    @media (max-width: 600px) { select { min-width: 0; width: 100%; } .prob-grid { grid-template-columns: 1fr; } .feat-row { grid-template-columns: 1fr; } }
     .meta { color: var(--muted); font-size: 0.84rem; margin-top: 8px; }
   </style>
 </head>
@@ -148,6 +156,30 @@
       </div>
     </div>
 
+    <section class="card" aria-labelledby="batchTitle">
+      <h2 id="batchTitle">Phân tích hàng loạt từ CSV</h2>
+      <p id="csvHelp" class="meta">CSV UTF-8 có cột <code>text</code>; tối đa 100 dòng, 1 MiB và 2.000 ký tự mỗi câu. Dùng mô hình đang chọn ở trên. Không tính XAI cho batch.</p>
+      <form id="batchForm" aria-busy="false">
+        <label for="csvFile">File phản hồi CSV</label>
+        <input id="csvFile" name="file" type="file" accept=".csv,text/csv" aria-describedby="csvHelp" />
+        <button id="batchSubmit" type="submit" class="primary" disabled>Phân tích CSV</button>
+      </form>
+      <p id="batchStatus" role="status" aria-live="polite" class="meta"></p>
+      <p id="batchError" role="alert" class="error-text"></p>
+      <div id="batchResults" hidden>
+        <p id="batchSummary" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <caption>Kết quả theo thứ tự dòng dữ liệu (chỉ số bắt đầu từ 0)</caption>
+            <thead><tr><th scope="col">Dòng</th><th scope="col">Nội dung</th><th scope="col">Nhãn</th><th scope="col">Độ tin cậy</th><th scope="col">Phiên bản</th><th scope="col">Trạng thái</th></tr></thead>
+            <tbody id="batchRows"></tbody>
+          </table>
+        </div>
+        <button id="batchExport" type="button" class="primary" disabled>Tải CSV kết quả</button>
+        <p class="meta">Khi xuất, ô có thể là công thức bảng tính sẽ được thêm dấu nháy đơn để giữ dưới dạng văn bản. Bản JSON giữ nguyên nội dung gốc.</p>
+      </div>
+    </section>
+
     <div id="resultCard" class="card" style="display: none;">
       <div class="row" style="justify-content: space-between;">
         <div>
@@ -165,10 +197,14 @@
     </div>
   </div>
 
+  <script src="/batch.js"></script>
   <script>
     let modelsCache = [];
+    const batchDemo = BatchDemo.mount({document, fetch: window.fetch.bind(window),
+      getSelectedModel: () => modelsCache.find(model => model.model_id === document.getElementById("modelSelect").value),
+      FormData, Blob, URL, setTimeout});
 
-    async function initModels() {
+    async function loadModels() {
       const res = await fetch("/api/models");
       const data = await res.json();
       modelsCache = data.models;
@@ -187,7 +223,15 @@
       updateModelInfo();
     }
 
+    function initModels() {
+      loadModels().catch(error => {
+        document.getElementById("batchError").textContent = "Không thể tải danh sách mô hình: " + error.message;
+        document.getElementById("analyzeBtn").disabled = true;
+      });
+    }
+
     function updateModelInfo() {
+      batchDemo.refreshAvailability();
       const sel = document.getElementById("modelSelect");
       const m = modelsCache.find(x => x.model_id === sel.value);
       const phobert = modelsCache.find(x => x.model_id === "phobert_weighted");
@@ -225,7 +269,7 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          alert(data.detail || "Lỗi suy luận");
+          alert(BatchDemo.errorMessage(data));
           return;
         }
         renderResult(data);
