@@ -4,6 +4,7 @@ import csv
 import io
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
+from starlette.concurrency import run_in_threadpool
 
 from api.schemas import (BatchRequest, BatchResponse, MAX_BATCH_ROWS, MAX_CSV_BYTES,
                          ModelId, PredictRequest, PredictionResponse)
@@ -62,6 +63,6 @@ async def predict_csv(request: Request, file: UploadFile = File(...), model_id: 
         hub.require_available(model_id)
         payload = await file.read(MAX_CSV_BYTES + 1)
         texts = parse_csv(payload)
-        return hub.predict_batch(texts, model_id)
+        return await run_in_threadpool(hub.predict_batch, texts, model_id)
     finally:
         await file.close()

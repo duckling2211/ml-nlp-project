@@ -167,3 +167,18 @@ def test_probability_row_cardinality_must_match_input(serving, count):
     assert response.status_code == 200
     assert response.json()["results"][0]["error"]["code"] == "invalid_model_output"
     assert client.post("/predict", json={"text": "hay"}).status_code == 503
+
+
+def test_csv_inference_runs_off_the_async_event_loop(serving, monkeypatch):
+    import asyncio
+    client, hub, _ = serving
+    original = hub.predict_batch
+    calls = []
+    def worker(*args, **kwargs):
+        with pytest.raises(RuntimeError, match="no running event loop"):
+            asyncio.get_running_loop()
+        calls.append(True)
+        return original(*args, **kwargs)
+    monkeypatch.setattr(hub, "predict_batch", worker)
+    assert upload(client, b"text\nhay\n").status_code == 200
+    assert calls == [True]
