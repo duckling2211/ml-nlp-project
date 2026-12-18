@@ -192,3 +192,47 @@ def test_diagnostics_do_not_import_or_call_training_or_inference(locked_inputs, 
     figure, _ = plot_locked_test_diagnostics(*locked_inputs, output_dir=tmp_path)
     import matplotlib.pyplot as plt
     plt.close(figure)
+
+
+def test_native_t22_logs_preserve_variants_best_epochs_and_source():
+    frame = read_epoch_logs('artifacts/experiments/phobert_epoch_logs.csv')
+    assert len(frame) == 20
+    assert frame.loss_variant.nunique() == 4
+    assert frame.run_id.nunique() == 1
+    assert frame.groupby('loss_variant').best_epoch.first().to_dict() == {
+        'ce': 3., 'weighted': 4., 'focal_g1.5': 5., 'focal_g2.0': 4.}
+    assert 'summary_path' in frame.attrs
+    assert 'stopped_early' not in frame  # Reaching epoch budget does not prove a stopping cause.
+
+
+def test_native_t22_rejects_mismatched_summary(tmp_path):
+    source = Path('artifacts/experiments/phobert_dev_summary.json')
+    summary = json.loads(source.read_text())
+    summary['results'][0]['best_epoch'] = 1
+    target = tmp_path / 'summary.json'
+    target.write_text(json.dumps(summary))
+    with pytest.raises(ValueError, match='Best epoch'):
+        read_epoch_logs('artifacts/experiments/phobert_epoch_logs.csv', target)
+
+
+def test_comparisons_use_champion_variant_and_selected_epoch(locked_inputs, tmp_path):
+    pp, mp, sp = locked_inputs
+    meta, snapshot = json.loads(mp.read_text()), json.loads(sp.read_text())
+    meta['models']['phobert']['model_id'] = 'phobert_weighted:fixture'
+    snapshot['model_ids']['phobert'] = 'phobert_weighted:fixture'
+    mp.write_text(json.dumps(meta)); sp.write_text(json.dumps(snapshot))
+    training = {'inputs': [], 'training': [
+        {'model': 'phobert', 'run_id': 'fixture', 'loss_variant': 'ce',
+         'latest': {'accuracy': {'train': .99, 'dev': .9}}},
+        {'model': 'phobert', 'run_id': 'fixture', 'loss_variant': 'weighted', 'best_epoch': 4,
+         'latest': {'accuracy': {'train': .99, 'dev': .8}},
+         'selected_epoch_metrics': {'accuracy': {'train': .95, 'dev': .9}}}]}
+    path = tmp_path / 'training.json'; path.write_text(json.dumps(training))
+    fig, summary = plot_locked_test_diagnostics(pp, mp, sp, output_dir=tmp_path,
+                                                training_summary_path=path)
+    comparisons = summary['recorded_comparisons']
+    assert len(comparisons) == 1
+    assert comparisons[0]['loss_variant'] == 'weighted'
+    assert comparisons[0]['best_epoch'] == 4 and comparisons[0]['train'] == .95
+    import matplotlib.pyplot as plt
+    plt.close(fig)
