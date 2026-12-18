@@ -198,3 +198,23 @@ def test_incomplete_model_set_cannot_publish_success(synthetic_run, isolated_gua
         evaluation.run_locked_test_evaluation(**args)
     assert not args["out_metrics_json"].exists()
     assert json.loads(isolated_guard.read_text())["status"] == "failed"
+
+
+def test_windows_directory_sync_does_not_open_directory(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    def forbidden(*args):
+        pytest.fail("Windows cannot open a directory with os.O_RDONLY")
+    monkeypatch.setattr(guard, "os", SimpleNamespace(name="nt", open=forbidden, fsync=forbidden))
+    guard._sync_directory(tmp_path)
+
+
+def test_posix_directory_sync_closes_descriptor_on_failure(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    closed = []
+    def fail(descriptor):
+        raise OSError("fixture sync failure")
+    monkeypatch.setattr(guard, "os", SimpleNamespace(name="posix", O_RDONLY=0,
+        open=lambda *_: 17, fsync=fail, close=closed.append))
+    with pytest.raises(OSError, match="sync failure"):
+        guard._sync_directory(tmp_path)
+    assert closed == [17]
