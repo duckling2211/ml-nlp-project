@@ -1,0 +1,119 @@
+{
+  "dataset": {
+    "name": "UIT-VSFC (Topic 0: Lecturer)",
+    "splits": {
+      "train": 8166,
+      "dev": 1151,
+      "test": 2290
+    },
+    "imbalance_ratio": 27.27
+  },
+  "validation_t22": {
+    "winner_variant": "weighted",
+    "winner_dev_macro_f1": 0.846206
+  },
+  "locked_test_t31": {
+    "phobert_weighted_argmax": {
+      "accuracy": 0.954585,
+      "macro_f1": 0.81813,
+      "weighted_f1": 0.951343,
+      "per_class": {
+        "negative": {
+          "label_id": 0,
+          "label_vi": "Tiêu cực",
+          "precision": 0.946979,
+          "recall": 0.970923,
+          "f1": 0.958801,
+          "support": 791
+        },
+        "neutral": {
+          "label_id": 1,
+          "label_vi": "Trung tính",
+          "precision": 0.75,
+          "recall": 0.405405,
+          "f1": 0.526316,
+          "support": 74
+        },
+        "positive": {
+          "label_id": 2,
+          "label_vi": "Tích cực",
+          "precision": 0.964559,
+          "recall": 0.974035,
+          "f1": 0.969274,
+          "support": 1425
+        }
+      },
+      "confusion_matrix": [
+        [
+          768,
+          5,
+          18
+        ],
+        [
+          11,
+          30,
+          33
+        ],
+        [
+          32,
+          5,
+          1388
+        ]
+      ]
+    },
+    "phobert_weighted_tuned": {
+      "accuracy": 0.954585,
+      "macro_f1": 0.81813,
+      "weighted_f1": 0.951343,
+      "per_class": {
+        "negative": {
+          "label_id": 0,
+          "label_vi": "Tiêu cực",
+          "precision": 0.946979,
+          "recall": 0.970923,
+          "f1": 0.958801,
+          "support": 791
+        },
+        "neutral": {
+          "label_id": 1,
+          "label_vi": "Trung tính",
+          "precision": 0.75,
+          "recall": 0.405405,
+          "f1": 0.526316,
+          "support": 74
+        },
+        "positive": {
+          "label_id": 2,
+          "label_vi": "Tích cực",
+          "precision": 0.964559,
+          "recall": 0.974035,
+          "f1": 0.969274,
+          "support": 1425
+        }
+      },
+      "confusion_matrix": [
+        [
+          768,
+          5,
+          18
+        ],
+        [
+          11,
+          30,
+          33
+        ],
+        [
+          32,
+          5,
+          1388
+        ]
+      ]
+    },
+    "mcnemar_argmax_vs_tuned": {
+      "baseline_wrong_candidate_right": 0,
+      "baseline_right_candidate_wrong": 0,
+      "discordant_pairs": 0,
+      "exact_two_sided_p_value": 1.0
+    }
+  }
+}

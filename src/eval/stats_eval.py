@@ -47,6 +47,7 @@ from scipy.stats import binomtest
 from sklearn.metrics import roc_auc_score, roc_curve
 
 from src.utils.config import load_config
+from src.models.inference_contract import neutral_predictions, validate_probabilities
 
 LABELS = (0, 1, 2)
 NEUTRAL = 1
@@ -168,13 +169,12 @@ def roc_ovr(y_true: np.ndarray, probs: np.ndarray, decimals: int = 6) -> dict:
 # ------------------------------------------------------------------ ngưỡng
 
 def predict_argmax(probs: np.ndarray) -> np.ndarray:
-    return probs.argmax(axis=1)
+    return validate_probabilities(probs).argmax(axis=1)
 
 
 def predict_with_threshold(probs: np.ndarray, tau: float) -> np.ndarray:
     """Trung tính nếu P(trung tính) >= tau; ngược lại lớp lớn hơn giữa 0 và 2."""
-    polar = np.where(probs[:, 0] >= probs[:, 2], 0, 2)
-    return np.where(probs[:, NEUTRAL] >= tau, NEUTRAL, polar)
+    return neutral_predictions(probs, tau)
 
 
 def tune_neutral_threshold(y_true: np.ndarray, probs: np.ndarray, grid=DEFAULT_GRID) -> dict:

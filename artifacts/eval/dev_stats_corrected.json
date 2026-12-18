@@ -1,0 +1,245 @@
+{
+  "total_tests": 30,
+  "adjusted_comparisons": [
+    {
+      "test_id": "pairwise_tests[0].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.6173826173826173,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.693863,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[0].mcnemar_accuracy::p_value",
+      "raw_p": 0.6476058959960938,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.693863,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[1].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.001998001998001998,
+      "holm_bonferroni_p": 0.043956,
+      "bh_fdr_p": 0.004995,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[1].mcnemar_accuracy::p_value",
+      "raw_p": 1.8809621564294015e-06,
+      "holm_bonferroni_p": 5.6e-05,
+      "bh_fdr_p": 5e-05,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[2].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.007992007992007992,
+      "holm_bonferroni_p": 0.127872,
+      "bh_fdr_p": 0.014985,
+      "significant_holm_05": false,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[2].mcnemar_accuracy::p_value",
+      "raw_p": 8.219663963332515e-06,
+      "holm_bonferroni_p": 0.00023,
+      "bh_fdr_p": 8.2e-05,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[3].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.001998001998001998,
+      "holm_bonferroni_p": 0.043956,
+      "bh_fdr_p": 0.004995,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[3].mcnemar_accuracy::p_value",
+      "raw_p": 6.73797366691546e-05,
+      "holm_bonferroni_p": 0.001752,
+      "bh_fdr_p": 0.000404,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[4].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.005994005994005994,
+      "holm_bonferroni_p": 0.101898,
+      "bh_fdr_p": 0.012844,
+      "significant_holm_05": false,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[4].mcnemar_accuracy::p_value",
+      "raw_p": 0.00017632711255144299,
+      "holm_bonferroni_p": 0.004232,
+      "bh_fdr_p": 0.000756,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[5].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.001998001998001998,
+      "holm_bonferroni_p": 0.043956,
+      "bh_fdr_p": 0.004995,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[5].mcnemar_accuracy::p_value",
+      "raw_p": 3.3118847623803123e-06,
+      "holm_bonferroni_p": 9.6e-05,
+      "bh_fdr_p": 5e-05,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[6].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.003996003996003996,
+      "holm_bonferroni_p": 0.071928,
+      "bh_fdr_p": 0.009222,
+      "significant_holm_05": false,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[6].mcnemar_accuracy::p_value",
+      "raw_p": 1.4737715885004832e-05,
+      "holm_bonferroni_p": 0.000398,
+      "bh_fdr_p": 0.000111,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[7].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.001998001998001998,
+      "holm_bonferroni_p": 0.043956,
+      "bh_fdr_p": 0.004995,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[7].mcnemar_accuracy::p_value",
+      "raw_p": 0.00013451408092849532,
+      "holm_bonferroni_p": 0.003363,
+      "bh_fdr_p": 0.000673,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[8].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.007992007992007992,
+      "holm_bonferroni_p": 0.127872,
+      "bh_fdr_p": 0.014985,
+      "significant_holm_05": false,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[8].mcnemar_accuracy::p_value",
+      "raw_p": 0.00035528111863147854,
+      "holm_bonferroni_p": 0.008171,
+      "bh_fdr_p": 0.001332,
+      "significant_holm_05": true,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "pairwise_tests[9].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.17182817182817184,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.271308,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[9].mcnemar_accuracy::p_value",
+      "raw_p": 0.454498291015625,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.568123,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[10].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.23176823176823177,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.347652,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[10].mcnemar_accuracy::p_value",
+      "raw_p": 0.332305908203125,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.474723,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[11].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.08191808191808192,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.13653,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[11].mcnemar_accuracy::p_value",
+      "raw_p": 0.076812744140625,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.135552,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[12].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.8991008991008991,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.930104,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[12].mcnemar_accuracy::p_value",
+      "raw_p": 1.0,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 1.0,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[13].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.5014985014985015,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.601798,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[13].mcnemar_accuracy::p_value",
+      "raw_p": 0.3876953125,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.50569,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[14].paired_bootstrap_macro_f1::p_value",
+      "raw_p": 0.3836163836163836,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.50569,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    },
+    {
+      "test_id": "pairwise_tests[14].mcnemar_accuracy::p_value",
+      "raw_p": 0.629058837890625,
+      "holm_bonferroni_p": 1.0,
+      "bh_fdr_p": 0.693863,
+      "significant_holm_05": false,
+      "significant_fdr_05": false
+    }
+  ]
+}

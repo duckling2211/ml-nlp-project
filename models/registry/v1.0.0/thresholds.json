@@ -1,0 +1,6 @@
+{
+  "mode": "neutral_threshold",
+  "tau_neutral": 0.51,
+  "multipliers": null,
+  "source_file": "artifacts/eval/thresholds.json"
+}

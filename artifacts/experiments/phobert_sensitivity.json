@@ -1,0 +1,330 @@
+{
+  "base_config": {
+    "model_name": "vinai/phobert-base-v2",
+    "max_length": 48,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "epochs": 5,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "patience": 2,
+    "seed": 42,
+    "tokenizer_revision": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
+    "word_segmenter": "pyvi",
+    "normalization_policy": "keep",
+    "losses_to_compare": [
+      {
+        "name": "ce"
+      },
+      {
+        "name": "weighted_ce"
+      },
+      {
+        "name": "focal",
+        "gamma_grid": [
+          1.5,
+          2.0
+        ]
+      }
+    ],
+    "dropout": 0.1
+  },
+  "tier1_seed_stability": {
+    "weighted_runs": [
+      {
+        "run_id": "weighted_seed42",
+        "variant": "weighted",
+        "lr": 2e-05,
+        "batch_size": 32,
+        "warmup_ratio": 0.1,
+        "max_length": 48,
+        "seed": 42,
+        "best_epoch": 4,
+        "dev_accuracy": 0.960904,
+        "dev_macro_f1": 0.846206,
+        "dev_neu_precision": 0.761905,
+        "dev_neu_recall": 0.5,
+        "dev_neu_f1": 0.603774,
+        "macro_f1_gap": 0.110729
+      },
+      {
+        "run_id": "weighted_seed100",
+        "variant": "weighted",
+        "lr": 2e-05,
+        "batch_size": 32,
+        "warmup_ratio": 0.1,
+        "max_length": 48,
+        "seed": 100,
+        "best_epoch": 3,
+        "dev_accuracy": 0.962641,
+        "dev_macro_f1": 0.848867,
+        "dev_neu_precision": 0.708333,
+        "dev_neu_recall": 0.53125,
+        "dev_neu_f1": 0.607143,
+        "macro_f1_gap": 0.076695
+      },
+      {
+        "run_id": "weighted_seed2026",
+        "variant": "weighted",
+        "lr": 2e-05,
+        "batch_size": 32,
+        "warmup_ratio": 0.1,
+        "max_length": 48,
+        "seed": 2026,
+        "best_epoch": 3,
+        "dev_accuracy": 0.96351,
+        "dev_macro_f1": 0.830296,
+        "dev_neu_precision": 0.736842,
+        "dev_neu_recall": 0.4375,
+        "dev_neu_f1": 0.54902,
+        "macro_f1_gap": 0.101913
+      },
+      {
+        "run_id": "weighted_seed7",
+        "variant": "weighted",
+        "lr": 2e-05,
+        "batch_size": 32,
+        "warmup_ratio": 0.1,
+        "max_length": 48,
+        "seed": 7,
+        "best_epoch": 5,
+        "dev_accuracy": 0.959166,
+        "dev_macro_f1": 0.830602,
+        "dev_neu_precision": 0.777778,
+        "dev_neu_recall": 0.4375,
+        "dev_neu_f1": 0.56,
+        "macro_f1_gap": 0.130331
+      },
+      {
+        "run_id": "weighted_seed123",
+        "variant": "weighted",
+        "lr": 2e-05,
+        "batch_size": 32,
+        "warmup_ratio": 0.1,
+        "max_length": 48,
+        "seed": 123,
+        "best_epoch": 3,
+        "dev_accuracy": 0.958297,
+        "dev_macro_f1": 0.84329,
+        "dev_neu_precision": 0.833333,
+        "dev_neu_recall": 0.46875,
+        "dev_neu_f1": 0.6,
+        "macro_f1_gap": 0.091701
+      }
+    ],
+    "ce_runs": [
+      {
+        "run_id": "ce_seed42",
+        "variant": "ce",
+        "lr": 2e-05,
+        "batch_size": 32,
+        "warmup_ratio": 0.1,
+        "max_length": 48,
+        "seed": 42,
+        "best_epoch": 3,
+        "dev_accuracy": 0.960035,
+        "dev_macro_f1": 0.827677,
+        "dev_neu_precision": 0.736842,
+        "dev_neu_recall": 0.4375,
+        "dev_neu_f1": 0.54902,
+        "macro_f1_gap": 0.084242
+      },
+      {
+        "run_id": "ce_seed100",
+        "variant": "ce",
+        "lr": 2e-05,
+        "batch_size": 32,
+        "warmup_ratio": 0.1,
+        "max_length": 48,
+        "seed": 100,
+        "best_epoch": 5,
+        "dev_accuracy": 0.95656,
+        "dev_macro_f1": 0.813168,
+        "dev_neu_precision": 0.684211,
+        "dev_neu_recall": 0.40625,
+        "dev_neu_f1": 0.509804,
+        "macro_f1_gap": 0.133376
+      },
+      {
+        "run_id": "ce_seed2026",
+        "variant": "ce",
+        "lr": 2e-05,
+        "batch_size": 32,
+        "warmup_ratio": 0.1,
+        "max_length": 48,
+        "seed": 2026,
+        "best_epoch": 5,
+        "dev_accuracy": 0.958297,
+        "dev_macro_f1": 0.81393,
+        "dev_neu_precision": 0.684211,
+        "dev_neu_recall": 0.40625,
+        "dev_neu_f1": 0.509804,
+        "macro_f1_gap": 0.122579
+      }
+    ],
+    "summary": {
+      "weighted_macro_f1_mean": 0.839852,
+      "weighted_macro_f1_std": 0.008808,
+      "weighted_neu_f1_mean": 0.583987,
+      "weighted_neu_f1_std": 0.027305,
+      "ce_macro_f1_mean": 0.818258,
+      "ce_macro_f1_std": 0.008166,
+      "ce_neu_f1_mean": 0.522876,
+      "ce_neu_f1_std": 0.022641
+    }
+  },
+  "tier1_optimizer_sensitivity": [
+    {
+      "run_id": "weighted_lr2e-5_bs32_wu0.1",
+      "variant": "weighted",
+      "lr": 2e-05,
+      "batch_size": 32,
+      "warmup_ratio": 0.1,
+      "max_length": 48,
+      "seed": 42,
+      "best_epoch": 4,
+      "dev_accuracy": 0.960904,
+      "dev_macro_f1": 0.846206,
+      "dev_neu_precision": 0.761905,
+      "dev_neu_recall": 0.5,
+      "dev_neu_f1": 0.603774,
+      "macro_f1_gap": 0.110729
+    },
+    {
+      "run_id": "weighted_lr1e-05_bs32_wu0.1",
+      "variant": "weighted",
+      "lr": 1e-05,
+      "batch_size": 32,
+      "warmup_ratio": 0.1,
+      "max_length": 48,
+      "seed": 42,
+      "best_epoch": 3,
+      "dev_accuracy": 0.958297,
+      "dev_macro_f1": 0.835132,
+      "dev_neu_precision": 0.580645,
+      "dev_neu_recall": 0.5625,
+      "dev_neu_f1": 0.571429,
+      "macro_f1_gap": 0.043677
+    },
+    {
+      "run_id": "weighted_lr3e-05_bs32_wu0.1",
+      "variant": "weighted",
+      "lr": 3e-05,
+      "batch_size": 32,
+      "warmup_ratio": 0.1,
+      "max_length": 48,
+      "seed": 42,
+      "best_epoch": 3,
+      "dev_accuracy": 0.957428,
+      "dev_macro_f1": 0.834587,
+      "dev_neu_precision": 0.580645,
+      "dev_neu_recall": 0.5625,
+      "dev_neu_f1": 0.571429,
+      "macro_f1_gap": 0.086749
+    },
+    {
+      "run_id": "weighted_lr2e-05_bs16_wu0.1",
+      "variant": "weighted",
+      "lr": 2e-05,
+      "batch_size": 16,
+      "warmup_ratio": 0.1,
+      "max_length": 48,
+      "seed": 42,
+      "best_epoch": 5,
+      "dev_accuracy": 0.960904,
+      "dev_macro_f1": 0.858794,
+      "dev_neu_precision": 0.75,
+      "dev_neu_recall": 0.5625,
+      "dev_neu_f1": 0.642857,
+      "macro_f1_gap": 0.096692
+    },
+    {
+      "run_id": "weighted_lr2e-05_bs32_wu0",
+      "variant": "weighted",
+      "lr": 2e-05,
+      "batch_size": 32,
+      "warmup_ratio": 0.0,
+      "max_length": 48,
+      "seed": 42,
+      "best_epoch": 5,
+      "dev_accuracy": 0.962641,
+      "dev_macro_f1": 0.86083,
+      "dev_neu_precision": 0.703704,
+      "dev_neu_recall": 0.59375,
+      "dev_neu_f1": 0.644068,
+      "macro_f1_gap": 0.094931
+    }
+  ],
+  "tier2_preprocessing_and_length": [
+    {
+      "run_id": "weighted_len48_pyvi_keep",
+      "variant": "weighted",
+      "lr": 2e-05,
+      "batch_size": 32,
+      "warmup_ratio": 0.1,
+      "max_length": 48,
+      "seed": 42,
+      "best_epoch": 4,
+      "dev_accuracy": 0.960904,
+      "dev_macro_f1": 0.846206,
+      "dev_neu_precision": 0.761905,
+      "dev_neu_recall": 0.5,
+      "dev_neu_f1": 0.603774,
+      "macro_f1_gap": 0.110729
+    },
+    {
+      "run_id": "weighted_len32_pyvi_keep",
+      "variant": "weighted",
+      "lr": 2e-05,
+      "batch_size": 32,
+      "warmup_ratio": 0.1,
+      "max_length": 32,
+      "seed": 42,
+      "best_epoch": 5,
+      "dev_accuracy": 0.96351,
+      "dev_macro_f1": 0.852952,
+      "dev_neu_precision": 0.73913,
+      "dev_neu_recall": 0.53125,
+      "dev_neu_f1": 0.618182,
+      "macro_f1_gap": 0.098236,
+      "tokenizer_overrides": {
+        "max_length": 32
+      }
+    },
+    {
+      "run_id": "weighted_len64_pyvi_keep",
+      "variant": "weighted",
+      "lr": 2e-05,
+      "batch_size": 32,
+      "warmup_ratio": 0.1,
+      "max_length": 64,
+      "seed": 42,
+      "best_epoch": 5,
+      "dev_accuracy": 0.965248,
+      "dev_macro_f1": 0.865891,
+      "dev_neu_precision": 0.782609,
+      "dev_neu_recall": 0.5625,
+      "dev_neu_f1": 0.654545,
+      "macro_f1_gap": 0.086494,
+      "tokenizer_overrides": {
+        "max_length": 64
+      }
+    },
+    {
+      "run_id": "weighted_len48_no_segmenter_keep",
+      "tokenizer_overrides": {
+        "word_segmenter": "none"
+      },
+      "skipped_reason": "The current PhoBERT contract requires pyvi segmentation and keep normalization"
+    },
+    {
+      "run_id": "weighted_len48_pyvi_strip_special",
+      "tokenizer_overrides": {
+        "normalization_policy": "strip"
+      },
+      "skipped_reason": "The current PhoBERT contract requires pyvi segmentation and keep normalization"
+    }
+  ]
+}

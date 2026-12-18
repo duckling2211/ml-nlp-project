@@ -1,0 +1,27 @@
+{
+  "n_samples": 100,
+  "models": {
+    "logreg": {
+      "single_sample_ms": {
+        "mean": 1.654,
+        "p50": 1.562,
+        "p95": 2.349
+      },
+      "batch_32_ms": {
+        "mean": 4.198,
+        "per_sample_mean": 0.131
+      }
+    },
+    "linear_svm": {
+      "single_sample_ms": {
+        "mean": 8.41,
+        "p50": 8.153,
+        "p95": 9.507
+      },
+      "batch_32_ms": {
+        "mean": 16.283,
+        "per_sample_mean": 0.509
+      }
+    }
+  }
+}

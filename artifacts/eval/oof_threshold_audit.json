@@ -1,0 +1,16 @@
+{
+  "logreg": {
+    "tau_oof_train_5fold": 0.47,
+    "train_oof_macro_f1_at_tau_oof": 0.6829,
+    "dev_macro_f1_at_tau_oof": 0.7419,
+    "tau_dev_original": 0.64,
+    "dev_macro_f1_at_tau_dev": 0.7419
+  },
+  "linear_svm": {
+    "tau_oof_train_5fold": 0.09,
+    "train_oof_macro_f1_at_tau_oof": 0.6763,
+    "dev_macro_f1_at_tau_oof": 0.703,
+    "tau_dev_original": 0.17,
+    "dev_macro_f1_at_tau_dev": 0.7452
+  }
+}

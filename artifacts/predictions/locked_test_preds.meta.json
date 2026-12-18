@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "locked": true,
+  "split": "test",
+  "evaluation_id": "T3.1-LOCKED-TEST-20261211T023911Z",
+  "class_order": [
+    0,
+    1,
+    2
+  ],
+  "snapshot_sha256": "4b3d2cd7189fab6fa95c52be6e6adb251a13c151758e8c3943ad23bff8b9363d",
+  "feature_config_sha256": "4695123f443be0bf45ea8649c233cfd9c8e59a620e18596e21135b74e9e4ccf9",
+  "models": {
+    "logreg": {
+      "model_id": "linear-20261206T045701591525Z:logreg",
+      "decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.64
+      }
+    },
+    "linear_svm": {
+      "model_id": "linear-20261206T045701591525Z:linear_svm",
+      "decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.17
+      }
+    },
+    "phobert": {
+      "model_id": "phobert_weighted:seed42:e5b026f4b594",
+      "decision_rule": {
+        "type": "neutral_threshold",
+        "tau": 0.51
+      }
+    }
+  }
+}

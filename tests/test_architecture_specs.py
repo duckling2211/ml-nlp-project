@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -60,8 +61,7 @@ def test_split_stats_match_wbs():
 def test_split_stats_apply_t11_adjudication(tmp_path):
     # Câu trùng ở idx 11293 (tích cực) và 11417 (tiêu cực): T1.1 thống nhất thành tích cực
     log = tmp_path / "adjudication_log.json"
-    log.write_text(json.dumps({"decisions": [{"split": "train", "idx": 11417, "action": "relabel",
-                                              "old_sentiment": 0, "new_sentiment": 2}]}), encoding="utf-8")
+    log.write_bytes(Path("data/adjudication_log.json").read_bytes())
     s = a.split_stats(adjudication_log=log).set_index("split")
     assert s.loc["Train", ["n", "n_tiêu cực", "n_trung tính", "n_tích cực"]].tolist() == [8166, 2908, 186, 5072]
     assert s.loc["Train", "imbalance_ratio"] == 27.27

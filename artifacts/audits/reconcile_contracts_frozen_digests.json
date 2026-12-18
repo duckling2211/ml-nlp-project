@@ -1,0 +1,33 @@
+{
+  "reviewed_revision": "d9ee48be69f07c6c4a3616a815b202b44d4daecc",
+  "note": "Baseline hashes captured before implementation. Ignored local checkpoint files may be absent in other checkouts; existing frozen files must not be relabeled as newly trained artifacts.",
+  "files": {
+    "artifacts/checkpoints/linear/linear_svm.joblib": "18b116569c8dfa5a4cd48530a601e79cfd9149ce15e948de8184c5ac36bd2e82",
+    "artifacts/checkpoints/linear/logreg.joblib": "fc32e8f76b1da6649ae8737d6ce175499094273e5f700eec1dc7660cd89d2fe9",
+    "artifacts/checkpoints/linear/metadata.json": "64d2f4c4138b5140ea4596db5d5133cfccf6204750e69bd6c7181bee3bc9a933",
+    "artifacts/error_analysis/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/error_analysis/confident_learning_candidates.json": "2410c696f4849929999a87a969309909fc08a5cfae5863dd2db6a2579d9f0e21",
+    "artifacts/error_analysis/diagnostics_summary.json": "f00ae71eca03ea21c41b061aecdc86c860ba9ba2a0f6546b51cc2d6c1211ef43",
+    "artifacts/error_analysis/test_error_cases.json": "27b51ec03e350cd939ce038c248465d309a3eb7b457d0eb345af7a6ab541daad",
+    "artifacts/error_analysis/xai_case_studies.json": "f7ee60101400ba66cb5eeaf8c81d79faba8fdaba252bda46e115915364eb2acb",
+    "artifacts/error_analysis/xai_faithfulness.json": "a75f7f27fe6518573eb5002c095f543e93264a048d8ff92c1944696b55f0f45a",
+    "artifacts/eval/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/eval/calibration_report.json": "5a31535175b40ebe5d5b0cdef0c18bc01d34d549bc3e56420ad64401da1e9ae9",
+    "artifacts/eval/dev_roc_curves.json": "3b9a07ba3bbbd37d7fecf15ba8ddc3327e8b69f7f2215d6ad5f96159116ff83d",
+    "artifacts/eval/dev_stats_corrected.json": "f3e8af4d27ea1810f88f618e4d992cb8b3223014faf4947995052e524b4ce9f3",
+    "artifacts/eval/dev_stats_report.json": "4c2d0eb644f982c509d6b3c1914abe1ef4aac5441df3247f429dd2532b112b2e",
+    "artifacts/eval/inference_benchmark.json": "55510401eba26d1551d384facc8ad8bd5f52afcf32463ed25786dc3078ec6f5d",
+    "artifacts/eval/oof_threshold_audit.json": "216eecfd25583bee11da38bf6c0fee0bfa69293e3c26a999c91463eb4146264a",
+    "artifacts/eval/selective_prediction.json": "001b8f80a85739403837d6cd1134d1238c8b0a162866875cb38a952ae2877b59",
+    "artifacts/eval/test_bootstrap_ci.json": "a3640169ccfacdc7fae8ba716d7de4113b266882d4d2ff99204e807d24551f1a",
+    "artifacts/eval/test_locked_metrics.json": "a712f21bd1b1577fc0bb254dd5753dacbb85599033a5588c64138ae9c4d789e0",
+    "artifacts/eval/thresholds.json": "df7b8e2fb0dd5627b16e3e92cef3a0da2fe5aa1c6793aca00dd312e6fded068f",
+    "artifacts/experiments/phobert_dev_summary.json": "2d0e06c92bb8cace1a89c8943bce5cb23d650b84c3df8ce6c21f03ad7dde6299",
+    "models/registry/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/registry/v1.0.0/manifest.json": "a6e91bf5dae5b32356785d13b88c254ea6d711d8f4852a03b822f0b5e3128bba",
+    "models/registry/v1.0.0/metrics_snapshot.json": "ab2424a45642b90b44a27cabbc31d66d2400c4bc30db55655fb2a19dcc55d122",
+    "models/registry/v1.0.0/predictor.py": "7b216c900187e5ed989105395ce51a72e7bdfe60a62e314f4cff0f50cad2949b",
+    "models/registry/v1.0.0/thresholds.json": "0e2cc8c885842113e42c7529a30fd6641ecbd62ae75813ab36c1242b25c2adb2",
+    "models/registry/v1.0.0/tokenizer_config.json": "b01a09147cce070e29c60cb3b468e68c0c726d099ecc148cdc2c140f77df5ebf"
+  }
+}

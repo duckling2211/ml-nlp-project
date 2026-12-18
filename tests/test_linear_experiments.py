@@ -8,6 +8,7 @@ import pytest
 
 from src.experiments.run_ablations import nested_train_subsets, run_experiment
 from src.features.phobert_tokenizer import train_snapshot_digest
+from src.data.training_snapshot import training_identity
 from src.models.linear_baselines import candidate_grid, selection_key
 from tests.test_linear_baselines import identity_segmenter, linear_frames
 
@@ -21,6 +22,9 @@ def experiment_provenance(train, dev):
             "snapshot_sha256": train_snapshot_digest(frame.to_dict("records")),
             "source_sha256": {key: digest for key in ("sents.txt", "sentiments.txt", "topics.txt")},
             "adjudication_sha256": digest}
+    tp = output["splits"]["train"]
+    output["adjudication_sha256"] = digest
+    output["training_snapshot_id"] = training_identity(tp["snapshot_sha256"], tp["source_sha256"], digest)
     return output
 
 
@@ -92,3 +96,12 @@ def test_failed_export_never_marks_experiment_complete(tmp_path, linear_frames, 
                               output_root=tmp_path, segmenter=identity_segmenter, grid=grid, fractions=(1.,))
     report = json.loads((tmp_path / "artifacts/experiments/linear_dev_metrics.json").read_text())
     assert report["status"] == "running"
+
+
+def test_missing_training_identity_prevents_publication(tmp_path, linear_frames):
+    train, dev = linear_frames
+    provenance = experiment_provenance(train, dev)
+    del provenance["training_snapshot_id"]
+    with pytest.raises(ValueError, match="snapshot identity"):
+        run_experiment(train, dev, provenance, small_config(), output_root=tmp_path)
+    assert not (tmp_path / "artifacts").exists()

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "reservation_id": "historical-T3.1-LOCKED-TEST-20261211T023911Z",
+  "evaluation_id": "T3.1-LOCKED-TEST-20261211T023911Z",
+  "finished_at_utc": "2026-12-11T02:39:11.245692+00:00",
+  "migration_note": "Historical evaluation imported as consumed; no inference or metric regeneration was performed.",
+  "result": {
+    "test_split_sha256": "0bceab0064deb4e3e0d3d0a774e874855050698303b80848be22aee950d9bbac",
+    "decision_rule": {
+      "mode": "neutral_threshold",
+      "tau_neutral": 0.51,
+      "multipliers": null,
+      "source_file": "artifacts/eval/thresholds.json"
+    },
+    "artifact_sha256": {
+      "artifacts/eval/test_locked_metrics.json": "a712f21bd1b1577fc0bb254dd5753dacbb85599033a5588c64138ae9c4d789e0",
+      "artifacts/predictions/test_locked_probs.npz": "faf3e1c6882c5c06c96c3912bf84599577b921440eb2652ef00060002679dd80",
+      "artifacts/predictions/locked_test_preds.npz": "741948743d71a0b4d3b0e5c06461fec6ec6b8da4060f8a4507445638fc27d0fd",
+      "artifacts/predictions/locked_test_preds.meta.json": "79194b273ff979658beac780b4cdb6ebe05d00ffaa037edbf28ccb4ae239b4ff",
+      "artifacts/predictions/locked_test_snapshot.json": "24e999e210d4b1062efd6eed1bd127b6dfe18a888759f7cbd93cd22f2ce147e0"
+    }
+  }
+}

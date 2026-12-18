@@ -1,0 +1,28 @@
+{
+  "logreg": {
+    "temperature_T": 0.9677,
+    "before_scaling": {
+      "nll": 0.2353,
+      "brier": 0.1146,
+      "ece_10bins": 0.0189
+    },
+    "after_scaling": {
+      "nll": 0.2352,
+      "brier": 0.1142,
+      "ece_10bins": 0.0164
+    }
+  },
+  "linear_svm": {
+    "temperature_T": 0.9006,
+    "before_scaling": {
+      "nll": 0.2309,
+      "brier": 0.111,
+      "ece_10bins": 0.0273
+    },
+    "after_scaling": {
+      "nll": 0.2287,
+      "brier": 0.11,
+      "ece_10bins": 0.0132
+    }
+  }
+}
