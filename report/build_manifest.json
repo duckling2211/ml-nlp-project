@@ -35,7 +35,7 @@
     "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json": "844ecd88e1176623d1feb1fa0334840d504e9b2398cffc41613a5d8e9a925361"
   },
   "build_sources": {
-    "report/main.typ": "858e2cfdfddeea8ca586568dfb5b037a126c924bc5f0d80c07a6bbc5c9ceb3f0",
+    "report/main.typ": "11394229cee5b2d39067d28f514d77348ed26467f9fa420dcc532d90f9e9f3a9",
     "report/references.bib": "df1284918993c631ebf1458ad00333619e2f8b732ebf2e161f56e784aef3df79",
     "report/build_report.py": "d3b38a65c7400ec5bc2dd8178a78ef4909642370d4b134d15f71d69d7bdfa52b",
     "src/reporting/figures.py": "aadd58cf7fd34ec6fe1bcb78c9f7e269f558807a807c89d68147ed69c30f55e4",
@@ -126,7 +126,7 @@
   ],
   "pages": 7,
   "outputs": {
-    "report/model_report.pdf": "f107f1d17fc61aa87c8c2a278958e1f107e002028a01bd4f53266ed5813c0380",
+    "report/model_report.pdf": "ed04d2c740ec51c576defbffc189da8b9f887abd56b9313da7c5acb52a9b4a0c",
     "report/generated/data.json": "23ecb8249851808d5030cb19779e5d0ae44f5ca4a386aa7060f22ca29c2bc602",
     "report/generated/classical_curves.svg": "c0af2d812b4d63982e03853bb10af851b159ff97c73df728d4dace7671f65fda",
     "report/generated/phobert_curves.svg": "5199d3573b36b538317cba964ed5577bac4fa98df061a148d0e1f2c07c3a455d"

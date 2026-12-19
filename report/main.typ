@@ -318,7 +318,7 @@ seed và tập ngoài miền nên chưa tách riêng được phương sai chia 
 dữ liệu lớp hiếm và sai nhãn.
 
 PhoBERT cải thiện các điểm ước lượng trong thiết lập đã ghi nhận, song
-chưa thể kết luận ưu thế cho mọi miền hoặc điều kiện vận hành. Chẩn đoán hậu kỳ trên v1.0.0 (bootstrap/McNemar, calibration dev, dự đoán có chọn lọc và kiểm toán sensitivity đã lưu) được tách riêng tại Phụ lục A để giữ nguyên biên khóa chính. Riêng các JSON XAI (`d9ee48b`) và `phobert_ens_ls_v2` tiếp tục bị loại khỏi báo cáo do thiếu provenance mô hình/split/phương pháp và chưa có script attribution cho PhoBERT trong `src/`.
+chưa thể kết luận ưu thế cho mọi miền hoặc điều kiện vận hành. Chẩn đoán hậu kỳ trên bản đóng băng v1.0.0 (bootstrap/McNemar, calibration dev, dự đoán có chọn lọc và kiểm toán sensitivity đã lưu) được tách riêng tại Phụ lục A để giữ nguyên biên đánh giá chính. Các kết quả XAI lịch sử và biến thể thử nghiệm ngoài baseline không được đưa vào báo cáo do thiếu siêu dữ liệu nguồn gốc đầy đủ (mô hình, tập đánh giá, phương pháp) và chưa có quy trình gán trọng số (attribution) được kiểm chứng cho PhoBERT.
 
 == Ví dụ lỗi và giả thuyết ngôn ngữ
 Trên 2.290 câu test, tổng số lỗi là 200 (LR, sai 55/74 trung tính), 203 (SVM,
@@ -367,11 +367,12 @@ chính. Đây là giả thuyết để rà soát thủ công, không phải nguy
 Trong phép so sánh đã ghi nhận, PhoBERT weighted CE đạt Macro-F1 test
 #f(d.models.last().performance.macro_f1), cao hơn LR và SVM. Hạn chế còn
 lại tập trung ở recall trung tính và bằng chứng tổng quát ngoài miền.
-Hướng tiếp theo gồm: đo độ ổn định qua nhiều seed (báo cáo mean ± std, không
-chọn seed theo điểm cao nhất); kiểm tra độ trung thực (faithfulness) và độ ổn
-định của giải thích XAI bằng phép che/nhiễu đầu vào; mở rộng tìm kiếm siêu
-tham số cho PhoBERT (learning rate, weight decay, `max_length`); và đánh giá
-ngoài miền kèm kiểm định thống kê có provenance đầy đủ.
+Hướng tiếp theo gồm: đo độ ổn định nhiều seed trực tiếp trên tập test (hiện
+mới kiểm toán trên tập dev ở Phụ lục A; báo cáo mean ± std, không chọn seed
+theo điểm cao nhất); kiểm tra độ trung thực (faithfulness) và độ ổn định của
+giải thích XAI cho PhoBERT bằng phép che/nhiễu đầu vào; mở rộng tìm kiếm siêu
+tham số nhiều seed cho PhoBERT (learning rate, weight decay, `max_length`);
+và đánh giá ngoài miền kèm kiểm định thống kê đầy đủ.
 
 Mã nguồn báo cáo, manifest bằng chứng và hướng dẫn tái lập được lưu cùng
 kho dự án. Việc dựng lại chỉ sử dụng artifact lịch sử, không tạo thêm lượt
@@ -432,7 +433,7 @@ phụ trách kiến trúc, ngưỡng và API theo phân công của nhóm.
 
 #heading(numbering: none)[Phụ lục A: Chẩn đoán hậu kỳ trên mô hình v1.0.0]
 
-Phụ lục này tổng hợp các chẩn đoán hậu kỳ chỉ đọc trên các mảng dự đoán và artifact v1.0.0 đã lưu (loại trừ `phobert_ens_ls_v2` và không chạy lại suy luận hay chỉnh ngưỡng test). Tất cả khoảng tin cậy và kiểm định chỉ phản ánh sai số lấy mẫu của tập test trên các checkpoint cố định, không bao gồm phương sai seed, chia tập hoặc quá trình chọn siêu tham số.
+Phụ lục này tổng hợp các chẩn đoán hậu kỳ chỉ đọc trên các mảng dự đoán và artifact v1.0.0 đã lưu (chỉ xét ba mô hình baseline, không chạy lại suy luận hay chỉnh ngưỡng test). Tất cả khoảng tin cậy và kiểm định chỉ phản ánh sai số lấy mẫu của tập test trên các checkpoint cố định, không bao gồm phương sai seed, chia tập hoặc quá trình chọn siêu tham số.
 
 #wtbl([BOOTSTRAP PHÂN TẦNG 95% TRÊN TEST ĐÃ KHÓA (B = 10.000, SEED = 42, n = 2.290); THANG 0–1],
   (1.15fr, 1.3fr, 1.3fr, 1.3fr),
@@ -487,7 +488,7 @@ Phép temperature scaling được khớp trên `log(probs)` cắt tại $10^(-1
 #text(weight: "bold")[A.3 Dự đoán có chọn lọc và thiên lệch loại bỏ lớp hiếm.]
 TABLE A.IV đánh giá theo đúng quy tắc $tau$ triển khai ở cùng mức độ phủ (không so sánh trực tiếp ngưỡng entropy thô giữa các mô hình do khác thang đo; ví dụ dưới `argmax`, `SVM` đạt Neutral F1 tối đa 0.0000 qua các mức phủ). Khi giảm độ phủ, Accuracy tăng đơn điệu, nhưng lọc theo entropy loại bỏ câu trung tính nhanh hơn hẳn hai lớp còn lại: ở độ phủ 95%, `PhoBERT-w` (raw $tau$) từ chối 12/32 câu trung tính (37.5%) so với 46/1119 câu không trung tính (4.1%, cao gấp 9.1 lần). Ở độ phủ 80%, số câu trung tính giữ lại là 9/32 (raw $tau$, Neu F1 0.4286) so với 7/32 (OOF $tau$, Neu F1 0.2000); biến thiên nhỏ trên 32 mẫu trung tính có thể kéo F1 lệch mạnh nên không xem 95% là điểm vận hành tối ưu ngoài tập dev.
 
-#stbl([KIỂM TOÁN PHOBERT SENSITIVITY (DEV, ARGMAX, NGUỒN 5e342c7); MEAN ± STD],
+#stbl([KIỂM TOÁN PHOBERT SENSITIVITY (DEV, ARGMAX, ARTIFACT LỊCH SỬ); MEAN ± STD],
   (1.25fr, 0.4fr, 1.08fr, 1.08fr),
   [Nhóm / Seed], [n], [Macro-F1], [Neutral F1],
   [Weighted (tất cả)], [5], [0.8399 ± 0.0088], [0.5840 ± 0.0273],
@@ -496,6 +497,6 @@ TABLE A.IV đánh giá theo đúng quy tắc $tau$ triển khai ở cùng mức 
   [Hiệu cặp (W − CE)], [3], [#sgn4(ms.diff_macro_f1.mean) ± #f4(ms.diff_macro_f1.std)], [#sgn4(ms.diff_neu_f1.mean) ± #f4(ms.diff_neu_f1.std)]) <tab-ap-sens>
 
 #text(weight: "bold")[A.4 Kiểm toán sensitivity và các giới hạn mở.]
-Artifact `phobert_sensitivity.json` (commit `5e342c7`) không có script sinh được theo dõi trong repo; các kiểm tra số học đều khớp (all_dev_accuracy_exact_counts_of_1151=True, all_dev_neutral_recall_exact_counts_of_32=True, all_dev_neutral_pred_counts_exact_integers=True, max_neutral_f1_recompute_diff=1e-06) và hai phép thay đổi tiền xử lý (`no_segmenter`, `strip_special`) bị bỏ qua do hợp đồng PhoBERT bắt buộc `pyvi` và `keep`. Do số seed không cân bằng (5 vs. 3), TABLE A.V bổ sung đối chiếu ghép cặp trên đúng 3 seed chung `[42, 100, 2026]`: weighted CE vượt CE chuẩn trên cả 3 seed, song cần lưu ý `seed = 42` nằm cao hơn trung bình ở cả hai nhóm (+0.72 SD ở weighted và +1.15 SD ở CE).
+Artifact `phobert_sensitivity.json` được lưu trữ trước đó nhưng không kèm script sinh tương ứng trong kho lưu trữ; các kiểm tra số học đều khớp (all_dev_accuracy_exact_counts_of_1151=True, all_dev_neutral_recall_exact_counts_of_32=True, all_dev_neutral_pred_counts_exact_integers=True, max_neutral_f1_recompute_diff=1e-06) và hai phép thay đổi tiền xử lý (`no_segmenter`, `strip_special`) bị bỏ qua do hợp đồng PhoBERT bắt buộc `pyvi` và `keep`. Do số seed không cân bằng (5 vs. 3), TABLE A.V bổ sung đối chiếu ghép cặp trên đúng 3 seed chung `[42, 100, 2026]`: weighted CE vượt CE chuẩn trên cả 3 seed, song cần lưu ý `seed = 42` nằm cao hơn trung bình ở cả hai nhóm (+0.72 SD ở weighted và +1.15 SD ở CE).
 
-Các quét đơn seed (`seed = 42`) về optimizer và độ dài cho biên độ dao động gần với khoảng seed 5 lần (range #f4(ms.weighted_5seed_spread), SD #f4(ms.weighted_5seed_std)): `lr1e-05` (0.8351, -0.0111), `lr3e-05` (0.8346, -0.0116), `bs16` (0.8588, +0.0126), `bs32_wu0` (0.8608, +0.0146), `len32` (0.8530, +0.0067), `len64` (0.8659, +0.0197). Đặc biệt, `max_length` không đơn điệu (`len=32 > len=48 < len=64`), vì vậy chưa đủ cơ sở để khẳng định `len=64`, `wu=0` hay `bs=16` là cấu hình thắng ổn định. Cuối cùng, các báo cáo XAI (`d9ee48b`) vẫn bị loại do thiếu provenance mô hình/split/phương pháp và chưa có script attribution cho PhoBERT (mô hình hộp đen chính; `LR` là tuyến tính nội tại và `src/explain/attributor.py` đã hỗ trợ biên từng fold của `SVM`). Việc đánh giá độ trung thực XAI cho PhoBERT được chuyển sang PR kế tiếp.
+Các quét đơn seed (`seed = 42`) về optimizer và độ dài cho biên độ dao động gần với khoảng seed 5 lần (range #f4(ms.weighted_5seed_spread), SD #f4(ms.weighted_5seed_std)): `lr1e-05` (0.8351, -0.0111), `lr3e-05` (0.8346, -0.0116), `bs16` (0.8588, +0.0126), `bs32_wu0` (0.8608, +0.0146), `len32` (0.8530, +0.0067), `len64` (0.8659, +0.0197). Đặc biệt, `max_length` không đơn điệu (`len=32 > len=48 < len=64`), vì vậy chưa đủ cơ sở để khẳng định `len=64`, `wu=0` hay `bs=16` là cấu hình thắng ổn định. Cuối cùng, các kết quả XAI lịch sử không được đưa vào báo cáo do thiếu siêu dữ liệu nguồn gốc (mô hình, tập đánh giá, phương pháp) và chưa có quy trình attribution được kiểm chứng cho PhoBERT (mô hình hộp đen chính; `LR` có khả năng giải thích tuyến tính nội tại, còn biên từng fold của `SVM` có thể truy vết tuyến tính trước bước Platt scaling). Việc đánh giá độ trung thực và độ ổn định XAI cho PhoBERT là hướng nghiên cứu tiếp theo ngoài phạm vi báo cáo này.
