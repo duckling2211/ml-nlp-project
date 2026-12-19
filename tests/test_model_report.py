@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def report_root(tmp_path):
     inventory = json.loads((ROOT / "report/evidence_sources.json").read_text(encoding="utf-8"))
     paths = set(inventory["sources"])
+    appendix_meta = json.loads((ROOT / "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json").read_text(encoding="utf-8"))
+    paths.update(appendix_meta.get("inputs_sha256", {}))
     paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "report").rglob("*")
                  if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pdf" and "generated" not in p.parts)
     paths.update(("src/reporting/evidence.py", "src/reporting/figures.py", "api/metrics_evidence.py", "src/data/training_snapshot.py"))
@@ -131,3 +133,32 @@ def test_modified_font_rejected(report_root):
     font.write_bytes(font.read_bytes() + b" ")
     with pytest.raises(ValueError, match="font digest mismatch"):
         build(report_root)
+
+
+@pytest.mark.parametrize("dep_path", [
+    "artifacts/predictions/linear_dev_probs.npz",
+    "artifacts/predictions/phobert_dev_probs.npz",
+    "artifacts/predictions/phobert_dev_probs.meta.json",
+    "artifacts/experiments/phobert_sensitivity.json",
+])
+def test_appendix_tampered_or_missing_dependency_fails(report_root, dep_path):
+    """P2 regression: modifying or deleting any appendix-only dependency must fail."""
+    target = report_root / dep_path
+    target.write_bytes(target.read_bytes() + b"tampered")
+    with pytest.raises(ValueError, match="Appendix input digest mismatch"):
+        assemble(report_root)
+    target.unlink()
+    with pytest.raises(ValueError, match="Appendix input file missing"):
+        assemble(report_root)
+
+
+def test_appendix_missing_required_input_key_fails(report_root):
+    """P2 regression: dropping a required key from appendix inputs_sha256 must fail."""
+    ap_rel = "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json"
+    ap_path = report_root / ap_rel
+    data = json.loads(ap_path.read_text(encoding="utf-8"))
+    data["inputs_sha256"].pop("artifacts/predictions/phobert_dev_probs.npz")
+    ap_path.write_text(json.dumps(data), encoding="utf-8")
+    repin(report_root, ap_rel)
+    with pytest.raises(ValueError, match="missing required keys"):
+        assemble(report_root)

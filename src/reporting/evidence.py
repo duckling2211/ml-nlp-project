@@ -113,9 +113,32 @@ def assemble(root):
         raise ValueError("Unsupported appendix schema version")
     if appendix["locked_test_bootstrap"]["n_samples"] != report["test_split_rows"]:
         raise ValueError("Appendix locked-test population mismatch")
-    for shared_key, shared_sha in appendix.get("inputs_sha256", {}).items():
-        if shared_key in inventory["sources"] and inventory["sources"][shared_key] != shared_sha:
-            raise ValueError(f"Appendix input digest mismatch: {shared_key}")
+    required_appendix_inputs = {
+        "artifacts/predictions/locked_test_preds.npz",
+        "artifacts/predictions/locked_test_preds.meta.json",
+        "artifacts/eval/test_locked_metrics.json",
+        "artifacts/predictions/linear_dev_probs.npz",
+        "artifacts/predictions/linear_dev_probs.meta.json",
+        "artifacts/predictions/phobert_dev_probs.npz",
+        "artifacts/predictions/phobert_dev_probs.meta.json",
+        "artifacts/experiments/phobert_sensitivity.json",
+        "configs/inference.json",
+    }
+    appendix_inputs = appendix.get("inputs_sha256", {})
+    missing_inputs = sorted(required_appendix_inputs - set(appendix_inputs))
+    if missing_inputs:
+        raise ValueError(f"Appendix inputs_sha256 missing required keys: {missing_inputs}")
+    for dep_key, expected_sha in appendix_inputs.items():
+        if (Path(dep_key).is_absolute() or ".." in Path(dep_key).parts
+                or not dep_key.startswith(("artifacts/", "configs/"))):
+            raise ValueError(f"Forbidden appendix input: {dep_key}")
+        if dep_key in inventory["sources"] and inventory["sources"][dep_key] != expected_sha:
+            raise ValueError(f"Appendix input digest mismatch vs inventory: {dep_key}")
+        dep_path = root / dep_key
+        if not dep_path.is_file():
+            raise ValueError(f"Appendix input file missing: {dep_key}")
+        if digest(dep_path) != expected_sha:
+            raise ValueError(f"Appendix input digest mismatch: {dep_key}")
     point_checks = appendix["locked_test_bootstrap"]["point_checks"]
     for item in models:
         ap_key = "phobert_weighted_tuned" if item["id"] == "phobert_weighted" else f"{item['id']}_tuned"

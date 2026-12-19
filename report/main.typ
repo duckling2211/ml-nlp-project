@@ -480,13 +480,13 @@ Phép temperature scaling được khớp trên `log(probs)` cắt tại $10^(-1
   [Mô hình (rule)], [Cov.], [Acc.], [Macro-F1], [Neu F1], [Neu giữ],
   ..("phobert_weighted", "logreg", "linear_svm").map(k => {
     let label = (phobert_weighted: "PB-w (raw τ)", logreg: "LR (raw τ)", linear_svm: "SVM (raw τ)").at(k)
-    ds.at(k).raw_tau.filter(r => r.target_coverage in (1.0, 0.95, 0.9, 0.8)).map(r => (
+    ds.at(k).raw_tau.filter(r => r.target_coverage in (1.0, 0.95, 0.9, 0.85, 0.8)).map(r => (
       label, str(int(calc.round(r.target_coverage * 100))) + "%", f4(r.accuracy), f4(r.macro_f1), f4(r.neutral_f1), str(r.neutral_retained) + "/32"
     ))
   }).flatten()) <tab-ap-sel>
 
 #text(weight: "bold")[A.3 Dự đoán có chọn lọc và thiên lệch loại bỏ lớp hiếm.]
-TABLE A.IV đánh giá theo đúng quy tắc $tau$ triển khai ở cùng mức độ phủ (không so sánh trực tiếp ngưỡng entropy thô giữa các mô hình do khác thang đo; ví dụ dưới `argmax`, `SVM` đạt Neutral F1 tối đa 0.0000 qua các mức phủ). Khi giảm độ phủ, Accuracy tăng đơn điệu, nhưng lọc theo entropy loại bỏ câu trung tính nhanh hơn hẳn hai lớp còn lại: ở độ phủ 95%, `PhoBERT-w` (raw $tau$) từ chối 12/32 câu trung tính (37.5%) so với 46/1119 câu không trung tính (4.1%, cao gấp 9.1 lần). Ở độ phủ 80%, số câu trung tính giữ lại là 9/32 (raw $tau$, Neu F1 0.4286) so với 7/32 (OOF $tau$, Neu F1 0.2000); biến thiên nhỏ trên 32 mẫu trung tính có thể kéo F1 lệch mạnh nên không xem 95% là điểm vận hành tối ưu ngoài tập dev.
+TABLE A.IV đánh giá theo đúng quy tắc $tau$ triển khai ở cùng mức độ phủ (không so sánh trực tiếp ngưỡng entropy thô giữa các mô hình do khác thang đo; ví dụ dưới `argmax`, `SVM` đạt Neutral F1 tối đa 0.0000 qua các mức phủ). Khi giảm độ phủ, Accuracy nhìn chung cải thiện nhưng không tăng đơn điệu tuyệt đối (ví dụ `PhoBERT-w` đạt 0.9847 tại độ phủ 85% và giảm nhẹ còn 0.9837 tại 80%), trong khi lọc theo entropy loại bỏ câu trung tính nhanh hơn hẳn hai lớp còn lại: ở độ phủ 95%, `PhoBERT-w` (raw $tau$) từ chối 12/32 câu trung tính (37.5%) so với 46/1119 câu không trung tính (4.1%, cao gấp 9.1 lần). Ở độ phủ 80%, số câu trung tính giữ lại là 9/32 (raw $tau$, Neu F1 0.4286) so với 7/32 (OOF $tau$, Neu F1 0.2000); biến thiên nhỏ trên 32 mẫu trung tính có thể kéo F1 lệch mạnh nên không xem 95% là điểm vận hành tối ưu ngoài tập dev.
 
 #stbl([KIỂM TOÁN PHOBERT SENSITIVITY (DEV, ARGMAX, ARTIFACT LỊCH SỬ); MEAN ± STD],
   (1.25fr, 0.4fr, 1.08fr, 1.08fr),

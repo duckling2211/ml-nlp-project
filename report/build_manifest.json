@@ -35,11 +35,11 @@
     "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json": "844ecd88e1176623d1feb1fa0334840d504e9b2398cffc41613a5d8e9a925361"
   },
   "build_sources": {
-    "report/main.typ": "11394229cee5b2d39067d28f514d77348ed26467f9fa420dcc532d90f9e9f3a9",
+    "report/main.typ": "f5ed98938b3f09176dfc8db1ca3d09fcc8b0e5a70746d5e257e9adb23585efe8",
     "report/references.bib": "df1284918993c631ebf1458ad00333619e2f8b732ebf2e161f56e784aef3df79",
     "report/build_report.py": "d3b38a65c7400ec5bc2dd8178a78ef4909642370d4b134d15f71d69d7bdfa52b",
     "src/reporting/figures.py": "aadd58cf7fd34ec6fe1bcb78c9f7e269f558807a807c89d68147ed69c30f55e4",
-    "src/reporting/evidence.py": "d0d1edd0a1f6ebe01efdeec385e93132cc3eb1393d5576cce5a44f9ba8b301ad",
+    "src/reporting/evidence.py": "9d23b5fc7a7629f23ed769e1ba2274a1259ec6ab7f639c19f721025075d49ff4",
     "api/metrics_evidence.py": "82783a32ad06fcfb2051c13f08e87ef016e2dbc44d3f8401824c022298b1f801",
     "src/data/training_snapshot.py": "f17262ffdc1a089f73b46cf3e967eff0b80633d4d6f1cc8e501612e55d495ab9",
     "report/evidence_sources.json": "7d3bfafccce6160ea80528063b259d584f74e4a171c6025ed3a18b5a62e21907",
@@ -126,7 +126,7 @@
   ],
   "pages": 7,
   "outputs": {
-    "report/model_report.pdf": "ed04d2c740ec51c576defbffc189da8b9f887abd56b9313da7c5acb52a9b4a0c",
+    "report/model_report.pdf": "8b6bb934dff99d68402cc83ca627c23b11dfb6da0515761cd36fbd01eb7aeb3c",
     "report/generated/data.json": "23ecb8249851808d5030cb19779e5d0ae44f5ca4a386aa7060f22ca29c2bc602",
     "report/generated/classical_curves.svg": "c0af2d812b4d63982e03853bb10af851b159ff97c73df728d4dace7671f65fda",
     "report/generated/phobert_curves.svg": "5199d3573b36b538317cba964ed5577bac4fa98df061a148d0e1f2c07c3a455d"
