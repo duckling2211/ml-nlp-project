@@ -28,7 +28,10 @@
   Windows. Remote execution is recorded by the PR checks, separately from the
   local results above; cross-platform PDF byte identity is not asserted.
 
-Pending: teammate scientific/layout review and original `ml-model.pdf`
-conformance. Task 4.3 deliberately remains unchecked until that review is
-obtained; publishing a draft PR alone does not complete it. Do not archive or
-describe this draft as the final approved report.
+Closure — 2026-12-19: PR #13 received APPROVED review (duckling2211, “LGTM”)
+and merged as `fc5d9db2c134080e19a50343b6e513e5162d202f`. Ubuntu and Windows
+checks passed on the final PR head. Task 4.3 is complete. The merged review
+records `ml-model_3.pdf` as available/reviewed with content complete and minor
+items deferred (`report/rubric_status.json`); those deferred items remain explicit.
+Earlier local test/layout notes above describe their recorded verification run.
+No scientific artifact or PDF was changed by spec sync/archive.

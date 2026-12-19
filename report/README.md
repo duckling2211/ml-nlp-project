@@ -1,9 +1,11 @@
 # Báo cáo mô hình tái lập
 
-Bài báo tiếng Việt theo bố cục IEEE conference A4, giữ sáu phần của bảng phân công T4.2. Chưa có
-`ml-model.pdf`; chưa xác nhận tuân thủ đầy đủ tài liệu gốc hoặc review đồng đội.
-Trạng thái nằm trong `rubric_status.json`. Không dùng PDF này như bản phát hành
-đã được duyệt.
+Bài báo tiếng Việt theo bố cục IEEE conference A4, giữ sáu phần của bảng phân công T4.2.
+PR [#13](https://github.com/duckling2211/ml-nlp-project/pull/13) đã được approve và merge
+vào `develop` ngày 19/12/2026. Kết quả đối chiếu rubric gốc `ml-model_3.pdf` được ghi
+trong `rubric_status.json`: nội dung hoàn tất, còn các hạng mục nhỏ deferred.
+Metadata build được giữ nguyên theo bản đã merge; không coi các mục deferred là đã
+được xử lý chỉ vì change được archive.
 
 Từ thư mục gốc, Python 3.12 (Windows, Linux hoặc macOS):
 
