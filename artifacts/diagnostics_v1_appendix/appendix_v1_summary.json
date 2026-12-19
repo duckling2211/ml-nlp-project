@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": "v1.0.0 post-hoc Tier A diagnostics appendix (strictly read-only; excludes phobert_ens_ls_v2)",
-  "generated_at_utc": "2026-12-19T10:03:48.744837+00:00",
+  "generated_at_utc": "2026-12-19T10:09:32.655136+00:00",
   "environment": {
     "python": "3.14.3",
     "numpy": "2.5.5",
     "platform": "Windows-11-10.0.26300-SP0",
-    "git_commit": "fc5d9db2c134080e19a50343b6e513e5162d202f",
-    "working_tree_dirty": true
+    "git_commit": "97aa39f2b01b1c6c6e1149ca87c45018881c9500",
+    "working_tree_dirty": false
   },
   "script_sha256": "1bbe431f804dc3f6ddf36d50ae5b14e3140fe92464d744d7435a4d76253876ba",
   "parameters": {

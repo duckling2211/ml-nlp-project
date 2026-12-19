@@ -832,13 +832,13 @@
   "appendix": {
     "schema_version": 1,
     "scope": "v1.0.0 post-hoc Tier A diagnostics appendix (strictly read-only; excludes phobert_ens_ls_v2)",
-    "generated_at_utc": "2026-12-19T10:03:48.744837+00:00",
+    "generated_at_utc": "2026-12-19T10:09:32.655136+00:00",
     "environment": {
       "python": "3.14.3",
       "numpy": "2.5.5",
       "platform": "Windows-11-10.0.26300-SP0",
-      "git_commit": "fc5d9db2c134080e19a50343b6e513e5162d202f",
-      "working_tree_dirty": true
+      "git_commit": "97aa39f2b01b1c6c6e1149ca87c45018881c9500",
+      "working_tree_dirty": false
     },
     "script_sha256": "1bbe431f804dc3f6ddf36d50ae5b14e3140fe92464d744d7435a4d76253876ba",
     "parameters": {
@@ -3518,7 +3518,7 @@
     "docs/figures/phobert_architecture.png": "672a71bce68c9ad90f86bd7a947f8884d1d545797b192e704020222a6f21a667",
     "docs/figures/learning_curves_with_phobert.png": "46c6c1fef5c446b12c4851857c364206e9ea99e17897e33ed248af6efac6a8d9",
     "docs/figures/confusion_matrix_test.png": "c412b453ca8c466a43133aee5c3fd48b72f52db7ac5ee283a4cc1e8e5df879bf",
-    "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json": "4e2dd123229cda9a8d2069b4bb7b0fd53a842ff056e947464c6901dcfc070090"
+    "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json": "844ecd88e1176623d1feb1fa0334840d504e9b2398cffc41613a5d8e9a925361"
   },
   "excluded": [
     "XAI faithfulness/case studies (d9ee48b): model/split/method provenance incomplete; no PhoBERT attribution script tracked in src/ (deferred to follow-up PR)",
