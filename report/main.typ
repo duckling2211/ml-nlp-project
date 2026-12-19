@@ -1,3 +1,4 @@
+#show table.cell: set par(justify: false)
 // IEEE conference layout, based on IEEEtran 1.8b default dimensions.
 #let d = json("generated/data.json")
 #let c = d.phobert.config
@@ -107,6 +108,11 @@ vào train hoặc chia lại tập sau khi đã quan sát kết quả.
   [Tập], [Tổng], [Tỷ lệ], [Âm], [Trung], [Dương],
   ..d.splits.map(r => (r.split, r.n, r.pct_of_total, r.at("n_tiêu cực"), r.at("n_trung tính"), r.at("n_tích cực"))).flatten()) <tab-data>
 
+Phép chia gốc của UIT-VSFC (~70%/10%/20%) (đã áp dụng 1 điều chỉnh nhãn trên train, 0 dòng bị loại; kiểm toán rò rỉ ghi nhận 0 câu trùng giữa train/dev/test) được giữ nguyên để bảo đảm khả
+năng đối chiếu và tránh rò rỉ khi thử nghiệm lại; tuy nhiên, lớp trung tính
+trên tập kiểm định chỉ có 32 câu (tỷ số 22.31) so với 74 câu trên tập kiểm
+thử (19.26), nên biến động vài câu dự đoán có thể làm đổi mạnh F1.
+
 Trên train, lớp trung tính chiếm #d.splits.first().at("pct_trung tính")%;
 tỷ số số mẫu giữa lớp lớn nhất và nhỏ nhất là
 #d.splits.first().imbalance_ratio. Sự mất cân bằng này là lý do cần xem
@@ -124,6 +130,12 @@ trước tách từ để thử nghiệm đặc trưng ngữ cảnh. Trong lư�
 lưu, cả hai cấu hình tuyến tính thắng dùng chính sách
 #raw(d.linear.logreg.params.policy), không ghép đặc trưng ngữ cảnh.
 Kết quả này không khẳng định các dấu hiệu đó vô ích ngoài thiết lập đã thử.
+Các nhãn token đặc biệt gồm `specialscore`, `specialtime`,
+`specialplaceholder`, `specialemoticon` và `specialnumber`; ba cờ ngữ cảnh
+được trích gồm `has_negation`, `has_contrast` và `has_diminisher`.
+Nghiên cứu không sử dụng tăng cường dữ liệu tổng hợp hoặc nhân bản lớp hiếm
+(oversampling); thay vào đó, trọng số lớp được dùng để xử lý mất cân bằng
+mà không lặp lại 186 câu trung tính huấn luyện.
 
 == Tách từ và độ dài đầu vào PhoBERT
 PyVi tách từ trước bước BPE; revision tokenizer được cố định trong
@@ -144,9 +156,10 @@ pipeline thực tế, không sử dụng con số ước lượng trong kế ho�
 == Các mô hình tuyến tính
 TF-IDF biểu diễn tần suất n-gram có trọng số theo độ phổ biến trong tập
 huấn luyện. LR dùng điều chuẩn L2 để hạn chế độ lớn hệ số. Linear SVM học
-biên phân loại có trọng số lớp cân bằng. Đối với SVM, điểm margin được
-chuyển thành xác suất qua pipeline calibration đã lưu; không xem trực tiếp
-margin là xác suất. Các mô hình này là đối chứng từ vựng, có thể hạn chế
+biên phân loại có trọng số lớp cân bằng. Đối với SVM, `LinearSVC(dual="auto")` được bọc trong `CalibratedClassifierCV` với
+`method="sigmoid"`, `ensemble=True` để chuyển điểm margin thành xác suất
+nội bộ (tách biệt với báo cáo calibration hậu kỳ bị loại khỏi kết luận ở
+mục VI.A); không xem trực tiếp margin là xác suất. Các mô hình này là đối chứng từ vựng, có thể hạn chế
 với phạm vi phủ định hoặc quan hệ ngữ cảnh dài.
 
 == PhoBERT và đầu phân loại
@@ -176,6 +189,10 @@ quyết định đã chọn trên dev.
 #tbl([THAM SỐ KIẾN TRÚC; ĐƠN VỊ: THAM SỐ], (1.5fr, 1fr),
   [Khối], [Số tham số],
   ..d.architecture.filter(r => r.component == "Tổng khối" or r.block == "Toàn mô hình").map(r => (r.block, r.params_total)).flatten()) <tab-architecture>
+PhoBERT-base-v2 có từ điển 64.001 token, `max_position_embeddings = 258`,
+12 tầng encoder, 12 đầu chú ý (64 chiều/đầu), kích thước ẩn 768, tầng trung
+gian FFN 3.072 và `token_type_embeddings` kích thước 1 × 768; vector biểu
+diễn câu lấy từ token `<s>`.
 Toàn bộ tham số trong @tab-architecture được phép cập nhật khi fine-tune.
 Sơ đồ @fig-architecture phân biệt hàm kích hoạt của encoder và đầu phân
 loại, tránh đồng nhất GELU với Tanh.
@@ -183,8 +200,10 @@ loại, tránh đồng nhất GELU với Tanh.
 = Cấu hình huấn luyện
 == Tìm kiếm cấu hình tuyến tính
 TF-IDF dùng n-gram từ một đến ba, #raw("min_df = 2") và sublinear TF.
-Grid Search trên dev khảo sát C thuộc {0.1, 1, 10}; tiêu chí chọn là
-Macro-F1. Từ điển và IDF chỉ khớp trên train. Cấu hình thắng được trình
+Grid Search trên dev khảo sát C thuộc {0.1, 1, 10}, `class_weight`,
+chính sách chuẩn hóa token (`policy`) và cờ ngữ cảnh (`discourse`); tiêu chí
+chọn là Macro-F1. Cấu hình thắng dùng `max_iter = 1000` (LR) và
+`max_iter = 5000` (SVM). Từ điển và IDF chỉ khớp trên train. Cấu hình thắng được trình
 bày trong @tab-linear-config; LR dùng solver lbfgs với L2.
 #tbl([CẤU HÌNH TUYẾN TÍNH ĐƯỢC CHỌN TRÊN DEV], (0.8fr, 0.6fr, 1.2fr, 1.1fr),
   [Mô hình], [C], [Trọng số lớp], [Ngữ cảnh],
@@ -206,14 +225,19 @@ lưu nằm trong @tab-phobert-config.
   [Batch train / eval (câu)], str(c.batch_size) + " / " + str(c.eval_batch_size),
   [Epoch tối đa / patience], str(c.epochs) + " / " + str(c.patience),
   [Warmup (% bước)], pct(c.warmup_ratio),
+  [Cắt gradient tối đa], str(c.max_grad_norm),
   [Dropout / seed], str(c.dropout) + " / " + str(c.seed)) <tab-phobert-config>
-Các mục tiêu so sánh gồm cross-entropy (CE), class-weighted CE và Focal
-Loss với các giá trị gamma được báo cáo ở @tab-loss. Focal Loss giảm
-đóng góp của mẫu dễ qua hệ số phụ thuộc xác suất lớp đúng @focal; hiệu
-quả trên lớp hiếm vẫn phải được kiểm tra thực nghiệm.
+Ba hàm mất mát được so sánh: cross-entropy (CE) chuẩn làm đối chứng không
+trọng số; weighted CE với trọng số $w_c = N / (K dot N_c)$ bằng [0.9360,
+14.6344, 0.5367] (phạt lỗi lớp trung tính gấp 27.27 lần lớp tích cực) để bù
+mất cân bằng trực tiếp trong gradient; và Focal Loss ($gamma in {1.5, 2.0}$)
+giảm đóng góp của mẫu dễ đoán @focal. Lịch learning rate tuyến tính ghi nhận
+giảm qua 5 epoch: 1.778e-5 → 1.333e-5 → 8.89e-6 → 4.44e-6 → 0.0. Quá trình
+tinh chỉnh PhoBERT so sánh có kiểm soát 4 biến thể mất mát trên cùng siêu
+tham số cơ bản; ngưỡng $tau$ được chọn riêng trên dev sau huấn luyện.
 
 == Chỉ số và quy tắc quyết định
-Với mỗi lớp, $F_1 = 2 P R / (P + R)$; Macro-F1 là trung bình F1 không trọng
+Với mỗi lớp, $F_1 = (2 P R) / (P + R)$; Macro-F1 là trung bình F1 không trọng
 số của các lớp. Weighted-F1 dùng trọng số theo support. Accuracy là tỷ lệ
 nhãn dự đoán đúng trên toàn tập. Các bảng điểm sử dụng thang 0–1.
 
@@ -225,13 +249,13 @@ PhoBERT lần lượt là #d.models.first().decision_rule.tau,
 
 = Kết quả thực nghiệm
 == Lựa chọn mô hình trên dev
-#tbl([CHECKPOINT TỐT NHẤT THEO LOSS; QUYẾT ĐỊNH ARGMAX], (1.2fr, 0.55fr, 0.8fr, 0.8fr, 0.8fr),
+#tbl([CHECKPOINT TỐT NHẤT THEO LOSS; THANG 0–1; ARGMAX], (1.2fr, 0.55fr, 0.8fr, 0.8fr, 0.8fr),
   [Loss], [Epoch], [Train F1], [Dev F1], [Dev acc.],
   ..d.phobert.results.map(r => (r.variant_id, str(r.best_epoch), f(r.train_macro_f1), f(r.dev_macro_f1), f(r.dev_accuracy))).flatten()) <tab-loss>
 Weighted CE có dev Macro-F1 cao nhất trong các run PhoBERT đã lưu.
 Loss giữa các mục tiêu có trọng số khác nhau không nên so sánh trực tiếp.
 Đối với tuyến tính, train/dev tại cấu hình thắng nằm trong @tab-dev.
-#tbl([TRAIN/DEV CỦA MÔ HÌNH TUYẾN TÍNH; ARGMAX], (0.7fr, 0.9fr, 0.9fr, 0.9fr, 0.9fr),
+#tbl([TRAIN/DEV CỦA MÔ HÌNH TUYẾN TÍNH; THANG 0–1; ARGMAX], (0.7fr, 0.9fr, 0.9fr, 0.9fr, 0.9fr),
   [Mô hình], [Train acc.], [Dev acc.], [Train F1], [Dev F1],
   ..("logreg", "linear_svm").map(id => {
     let r = d.linear.at(id)
@@ -241,10 +265,10 @@ Không diễn giải trực tiếp chênh lệch dev argmax với test có ngư�
 mức suy giảm do dịch chuyển phân phối, vì quy tắc quyết định đã khác nhau.
 
 == Kết quả trên tập test đã khóa
-#tbl([SO SÁNH TEST VỚI NGƯỠNG TRUNG TÍNH ĐÃ KHÓA], (0.9fr, 1fr, 1fr, 1fr),
+#tbl([SO SÁNH TEST VỚI NGƯỠNG TRUNG TÍNH ĐÃ KHÓA; THANG 0–1], (0.9fr, 1fr, 1fr, 1fr),
   [Mô hình], [Accuracy], [Macro-F1], [Weighted-F1],
   ..d.models.map(m => (name(m.id), f(m.performance.accuracy), f(m.performance.macro_f1), f(m.performance.weighted_f1))).flatten()) <tab-test>
-#tbl([CHỈ SỐ TỪNG LỚP TRÊN TEST; SUPPORT: CÂU], (0.7fr, 0.8fr, 0.7fr, 0.7fr, 0.7fr, 0.65fr),
+#tbl([CHỈ SỐ TỪNG LỚP TRÊN TEST; THANG 0–1; SUPPORT: CÂU], (0.7fr, 0.8fr, 0.7fr, 0.7fr, 0.7fr, 0.65fr),
   [Mô hình], [Lớp], [P], [R], [F1], [n],
   ..d.models.map(m => ("negative", "neutral", "positive").map(k => {
     let r = m.performance.per_class.at(k)
@@ -265,8 +289,14 @@ xác nhận trong phạm vi báo cáo này; các chênh lệch chỉ được m�
 Đường cong @fig-classical cho thấy dev không tăng đơn điệu ở mọi cỡ mẫu,
 trong khi khoảng cách train/dev còn đáng kể. Với PhoBERT weighted CE
 (@fig-phobert), dev Macro-F1 đạt cực đại trước epoch cuối dù train vẫn cao.
-Diễn biến này phù hợp với overfitting ở giai đoạn muộn; chưa đủ để xác định
-riêng đóng góp của Dropout, L2 hay Early Stopping do thiếu đối chứng.
+Cụ thể, train loss giảm từ 0.6390 (epoch 1) xuống 0.1539 (epoch 5), trong khi
+dev loss chạm đáy ở epoch 2 (0.5756) rồi tăng lên 0.9112 (epoch 4) và 0.9253
+(epoch 5, +0.3498 so với đáy); dev Macro-F1 đạt đỉnh ở epoch 4 (0.8462) rồi
+giảm còn 0.8336 ở epoch 5 nên `patience = 2` không dừng sớm trước epoch 5.
+Ở mô hình tuyến tính (@fig-classical), dev Macro-F1 của LR tăng từ 0.6691
+(n = 818) lên 0.7419 (n = 8.166), còn SVM dao động (đỉnh 0.6462 ở n = 4.083,
+giảm còn 0.6280 ở n = 8.166). Diễn biến phù hợp với overfitting ở giai đoạn
+muộn; chưa đủ tách riêng đóng góp của Dropout, L2 hay Early Stopping.
 
 #figure(image("../docs/figures/confusion_matrix_test.png", width: 100%), scope: "parent", placement: top,
   caption: [Ma trận nhầm lẫn test của ba mô hình. Hàng là nhãn thật, cột là dự đoán; số đếm theo câu.]) <fig-confusion>
@@ -278,10 +308,22 @@ giá pha trộn, nhưng không xác nhận mọi câu trong một ô có cùng n
 
 = Thảo luận và phân tích lỗi
 == Overfitting, mất cân bằng và giới hạn bằng chứng
-Train F1 cao hơn dev ở @tab-dev cho thấy mô hình có thể học mạnh các mẫu
-từ vựng của train. Khi train đã cao, dev thấp không đủ để kết luận
-underfitting. Thiếu nhiều seed và tập ngoài miền khiến chưa thể tách
-biệt phương sai do chia tập, thiếu dữ liệu lớp hiếm và sai nhãn.
+#tbl([SO SÁNH TRAIN/DEV/TEST; THANG 0–1 (TR/DEV: ARGMAX, TE: τ)],
+  (1.15fr, 0.85fr, 0.85fr, 0.85fr, 0.85fr, 0.85fr, 0.85fr),
+  [Mô hình], [Tr F1], [Dev F1], [Te F1], [Tr–Te], [Neu Tr], [Neu Te],
+  [LR], [0.9795], [0.7419], [0.7285], [0.2511], [0.9487], [0.3393],
+  [SVM], [0.8609], [0.6280], [0.7099], [0.1510], [0.6171], [0.2857],
+  [PhoBERT], [0.9569], [0.8462], [0.8181], [0.1388], [0.8958], [0.5263]) <tab-overfit>
+Cả ba mô hình đạt Accuracy huấn luyện rất cao (LR: 0.9940, SVM: 0.9778,
+PhoBERT: 0.9863), không có dấu hiệu underfitting. Khoảng cách Macro-F1
+Train–Test (@tab-overfit) và khoảng cách ở lớp trung tính (LR: 0.6094, SVM:
+0.3314, PhoBERT: 0.3695) cho thấy hiện tượng overfitting trên 186 câu trung
+tính huấn luyện; cần lưu ý chênh lệch này gộp cả việc chuyển từ argmax sang
+ngưỡng $tau$ khi đánh giá test. Các biện pháp giảm overfitting đã áp dụng gồm
+điều chuẩn L2 (LR/SVM), `weight_decay = 0.01`, `Dropout = 0.1`, cắt gradient
+1.0, chọn checkpoint trên dev (`patience = 2`) và trọng số lớp. Thiếu nhiều
+seed và tập ngoài miền nên chưa tách riêng được phương sai chia tập, thiếu
+dữ liệu lớp hiếm và sai nhãn.
 
 PhoBERT cải thiện các điểm ước lượng trong thiết lập đã ghi nhận, song
 chưa thể kết luận ưu thế cho mọi miền hoặc điều kiện vận hành. Các báo
@@ -289,14 +331,29 @@ cáo calibration, OOF, XAI, sensitivity và bootstrap bổ sung chưa đủ bằ
 chứng nguồn tương thích được loại khỏi kết luận định lượng chính.
 
 == Ví dụ lỗi và giả thuyết ngôn ngữ
+Trên 2.290 câu test, tổng số lỗi là 200 (LR, sai 55/74 trung tính), 203 (SVM,
+sai 59/74 trung tính) và 104 (PhoBERT, sai 44/74 trung tính); chỉ số `idx`
+được đánh trên tập test đã khóa.
+
+#v(3pt)
+#let lbl(y) = ("Âm", "Trung", "Dương").at(int(y))
 #for e in d.examples {
-  block(breakable: false)[
-    #set text(size: 9pt)
-    #set par(first-line-indent: 0pt)
-    *#e.model, idx #e.idx, nhãn #e.y_true → #e.y_pred:* “#e.text”
+  block(breakable: false, inset: (left: 6pt), stroke: (left: 1.5pt + luma(190)))[
+    #set text(size: 8.8pt)
+    #set par(first-line-indent: 0pt, justify: false)
+    *#e.model, idx #e.idx, #lbl(e.y_true) → #lbl(e.y_pred):* “#e.text”
   ]
   v(3pt)
 }
+#v(2pt)
+#[
+  #set par(first-line-indent: 0pt, justify: false)
+  *Giả thuyết cho từng ví dụ minh họa:*
+  - *logreg, idx 27:* cụm mô tả ngắn thiếu từ cực tính nên mô hình từ vựng nghiêng về lớp đa số (Dương, 62.11% train).
+  - *logreg, idx 55:* chứa token chuẩn hóa dấu hai chấm (`doubledot`) cùng các từ “không”, “nhưng”, “khủng” kéo điểm về âm dù khung câu mang nghĩa khen ngợi.
+  - *phobert, idx 57:* cụm “bài tập khó” lấn át vế tích cực “có lời giải”.
+  - *phobert, idx 123:* cấu trúc đề xuất “cần có ... hơn” dễ giống nhận xét góp ý/tiêu cực trong train dù ý chính khen giảng viên.
+]
 Các ví dụ được trích từ artifact diagnostics đã lưu; nhãn và dự đoán
 được đối chiếu với bundle dự đoán test đã khóa. Văn bản không được xác
 minh lại từ raw test hoặc snapshot đầy đủ. Checksum snapshot văn bản
@@ -309,12 +366,20 @@ chính. Đây là giả thuyết để rà soát thủ công, không phải nguy
 được chứng minh bằng can thiệp. Không chỉnh nhãn test chỉ vì mô hình sai.
 
 == Kết luận và hướng phát triển
+#tbl([TỔNG HỢP SO SÁNH TEST; THANG 0–1; LỖI: CÂU; TRAIN: GIÂY],
+  (1.05fr, 0.82fr, 0.82fr, 0.55fr, 0.65fr, 1.55fr),
+  [Mô hình], [Macro-F1], [Δ vs LR], [Lỗi], [Fit], [Ưu / hạn chế chính],
+  [LR], [0.7285], [—], [200], [0.61 s], [Nhanh, dễ giải thích; yếu ngữ cảnh],
+  [SVM], [0.7099], [-0.0185], [203], [1.74 s], [Biên L2; cần calib., neu. thấp],
+  [PhoBERT], [0.8181], [+0.0897], [104], [CUDA], [Tốt nhất; nặng, neu. R=0.4054]) <tab-summary>
 Trong phép so sánh đã ghi nhận, PhoBERT weighted CE đạt Macro-F1 test
 #f(d.models.last().performance.macro_f1), cao hơn LR và SVM. Hạn chế còn
 lại tập trung ở recall trung tính và bằng chứng tổng quát ngoài miền.
-Hướng tiếp theo là kiểm chứng với nhiều seed, đánh giá ngoài miền và
-xây dựng kiểm định thống kê có provenance đầy đủ, trước khi khẳng định
-mức cải thiện ổn định.
+Hướng tiếp theo gồm: đo độ ổn định qua nhiều seed (báo cáo mean ± std, không
+chọn seed theo điểm cao nhất); kiểm tra độ trung thực (faithfulness) và độ ổn
+định của giải thích XAI bằng phép che/nhiễu đầu vào; mở rộng tìm kiếm siêu
+tham số cho PhoBERT (learning rate, weight decay, `max_length`); và đánh giá
+ngoài miền kèm kiểm định thống kê có provenance đầy đủ.
 
 Mã nguồn báo cáo, manifest bằng chứng và hướng dẫn tái lập được lưu cùng
 kho dự án. Việc dựng lại chỉ sử dụng artifact lịch sử, không tạo thêm lượt

@@ -43,7 +43,7 @@ def plot_panels(evidence, folder):
             target = folder / f"{name}.svg"
             fig.savefig(target, metadata={"Date": "2026-12-19T00:00:00Z"})
             # Matplotlib emits trailing blanks in SVG path lines; keep generated diffs clean.
-            target.write_text("\n".join(line.rstrip() for line in target.read_text(encoding="utf-8").splitlines()).rstrip() + "\n", encoding="utf-8")
+            target.write_text("\n".join(line.rstrip() for line in target.read_text(encoding="utf-8").splitlines()).rstrip() + "\n", encoding="utf-8", newline="\n")
             plt.close(fig)
             outputs.append(target)
     return outputs

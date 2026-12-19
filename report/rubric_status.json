@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "baseline": "User-provided six-section task description in conversation",
-  "original_document": "ml-model.pdf",
-  "original_document_status": "not_available",
-  "full_original_rubric_conformance": "unverified",
-  "release_status": "draft_pending_rubric_and_teammate_review",
+  "baseline": "Original rubric PDF (ml-model_3.pdf) provided in review",
+  "original_document": "ml-model_3.pdf",
+  "original_document_status": "available_and_reviewed",
+  "full_original_rubric_conformance": "content_complete_minor_items_deferred",
+  "release_status": "ready_for_pr13_review_and_merge",
   "sections": [
     "Giới thiệu bài toán",
     "Dữ liệu và tiền xử lý",
@@ -13,5 +13,24 @@
     "Kết quả thực nghiệm",
     "Thảo luận và phân tích lỗi"
   ],
-  "presentation_format": "IEEE conference A4: two columns, 10 pt Times-compatible serif, Roman section/table numbers, IEEE numerical references"
+  "presentation_format": "IEEE conference A4: two columns, 10 pt Times-compatible serif, Roman section/table numbers, IEEE numerical references",
+  "content_fixes_applied": [
+    "Split rationale, small minority support (32 Val vs 74 Test neutral), 1 train relabel / 0 dropped, and 0 cross-split sentence overlaps",
+    "Explicit special markers, discourse flags, and statement of no synthetic augmentation or oversampling",
+    "LinearSVC(dual='auto') + CalibratedClassifierCV(method='sigmoid', ensemble=True) disambiguated from excluded post-hoc calibration report",
+    "PhoBERT-base-v2 structural specs (64,001 vocab, 258 max pos, 12 layers, 12 heads, 768 hidden, 3,072 FFN, 1x768 token type, <s> pooling)",
+    "Linear tuning axes and max_iter (1000/5000); PhoBERT max_grad_norm (1.0), weighted CE class weights [0.9360, 14.6344, 0.5367], LR schedule decay, and controlled 4-loss comparison",
+    "Fixed F1 formula parenthesization: F_1 = (2 P R) / (P + R)",
+    "Explicit units in table titles and quantitative convergence/oscillation commentary",
+    "Added Train/Dev/Test overfitting comparison table with Train-Test gaps and mitigation summary",
+    "Clarified locked test idx scope, total errors (200/203/104), readable Vietnamese labels, and per-example hypotheses",
+    "Added Test summary comparison table and updated future-work roadmap (multi-seed, XAI faithfulness/stability, broader HPO)"
+  ],
+  "deferred_items": [
+    "Header metadata (MSSV, affiliation, course code, instructor, repository link)",
+    "Consistent 4-decimal zero-padding, scientific notation for learning rate, and thousands separators in generated Typst tables",
+    "Consistent decimal separator between main.typ (dot) and confusion_matrix_test.png",
+    "Optional additional BibTeX entries for tooling (PyVi, scikit-learn, AdamW, RoBERTa, transformers) after verifying exact metadata",
+    "Out-of-scope research extensions (multi-seed variance, XAI faithfulness/stability, broader PhoBERT HPO, provenance-verified statistical tests)"
+  ]
 }
