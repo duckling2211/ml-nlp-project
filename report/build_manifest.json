@@ -31,18 +31,19 @@
     "configs/phobert.yaml": "040850c14f9d4e9637c595b52fa89c3568a1439e070c7e70974b062d35d9065e",
     "docs/figures/phobert_architecture.png": "672a71bce68c9ad90f86bd7a947f8884d1d545797b192e704020222a6f21a667",
     "docs/figures/learning_curves_with_phobert.png": "46c6c1fef5c446b12c4851857c364206e9ea99e17897e33ed248af6efac6a8d9",
-    "docs/figures/confusion_matrix_test.png": "c412b453ca8c466a43133aee5c3fd48b72f52db7ac5ee283a4cc1e8e5df879bf"
+    "docs/figures/confusion_matrix_test.png": "c412b453ca8c466a43133aee5c3fd48b72f52db7ac5ee283a4cc1e8e5df879bf",
+    "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json": "844ecd88e1176623d1feb1fa0334840d504e9b2398cffc41613a5d8e9a925361"
   },
   "build_sources": {
-    "report/main.typ": "b1cd02c69f051a9742ca4713e512b457891b965e33f2ee691d2c976b850171b9",
+    "report/main.typ": "f5ed98938b3f09176dfc8db1ca3d09fcc8b0e5a70746d5e257e9adb23585efe8",
     "report/references.bib": "df1284918993c631ebf1458ad00333619e2f8b732ebf2e161f56e784aef3df79",
     "report/build_report.py": "d3b38a65c7400ec5bc2dd8178a78ef4909642370d4b134d15f71d69d7bdfa52b",
     "src/reporting/figures.py": "aadd58cf7fd34ec6fe1bcb78c9f7e269f558807a807c89d68147ed69c30f55e4",
-    "src/reporting/evidence.py": "cc98533d66b287495178aa9c7c6f3a3171937fe67893ef0865e7981da00e823b",
+    "src/reporting/evidence.py": "9d23b5fc7a7629f23ed769e1ba2274a1259ec6ab7f639c19f721025075d49ff4",
     "api/metrics_evidence.py": "82783a32ad06fcfb2051c13f08e87ef016e2dbc44d3f8401824c022298b1f801",
     "src/data/training_snapshot.py": "f17262ffdc1a089f73b46cf3e967eff0b80633d4d6f1cc8e501612e55d495ab9",
-    "report/evidence_sources.json": "ee3d5ce5e35dbbd6975b386018bad93fe8fa589418139d24863106908f699f36",
-    "report/rubric_status.json": "1d9337d4f6d8bdd7f4b8a6ce8174b080e4378be51ce4f3a62559e5d5ba4eca7a",
+    "report/evidence_sources.json": "7d3bfafccce6160ea80528063b259d584f74e4a171c6025ed3a18b5a62e21907",
+    "report/rubric_status.json": "0b50c14e628603565f4a712598fbf3ea4a4204a5376600e0a458d6623ffc7f86",
     "report/requirements.txt": "d814d230b2992f70f6a8237d81318bd925ae95dce3b763921121f182dcb1481e",
     "report/font_hashes.json": "b62552358051fe01ef8ed819d3638ac9626e961037e2c8a5a173b6bd5709cd76",
     "report/fonts/GUST-FONT-LICENSE.txt": "e120f067589d589a9fa436db09940bd2e03b477cf29b15443c6f87d3861f734b",
@@ -107,22 +108,26 @@
     "error_examples": [
       "artifacts/error_analysis/test_error_cases.json",
       "artifacts/predictions/locked_test_preds.npz"
+    ],
+    "appendix": [
+      "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json"
     ]
   },
   "excluded": [
-    "calibration/OOF/selective/XAI/sensitivity and bootstrap submissions: generator or compatible provenance not established",
+    "XAI faithfulness/case studies (d9ee48b): model/split/method provenance incomplete; no PhoBERT attribution script tracked in src/ (deferred to follow-up PR)",
+    "phobert_ens_ls_v2: excluded from frozen v1.0.0 baseline report",
     "docs/T3.2_diagnostics.md: stale pending-status narrative"
   ],
   "limitations": [
-    "Original ml-model.pdf unavailable; six-section conversation rubric only.",
+    "Original rubric PDF (ml-model_3.pdf) available and reviewed; six-section rubric and IEEE conference A4 two-column format followed.",
     "Error examples: prediction labels checked against sealed saved arrays; text is quoted from diagnostics and not revalidated against the raw snapshot. Historical snapshot digest differs; metadata discrepancy confirmed to be LF/CRLF serialization.",
-    "No new bootstrap intervals or statistical significance claims are certified.",
-    "Peer scientific/layout review pending."
+    "Appendix A bootstrap/McNemar intervals apply to fixed v1.0.0 checkpoints (test-set sampling variance only; McNemar tests accuracy, not Macro-F1). Dev calibration/selective prediction use 1,151 rows (32 neutral) with dev reuse and Platt double-calibration on SVM; phobert_sensitivity.json lacks a tracked generator script and single-seed scans are exploratory.",
+    "Peer scientific/layout review of PR #14 Appendix A pending."
   ],
-  "pages": 5,
+  "pages": 7,
   "outputs": {
-    "report/model_report.pdf": "c1e54b34ee1090c67137f0f280c3a2bb794ea713e9b452b92b84885b408a109a",
-    "report/generated/data.json": "1b955b5cc66dae4bcc73e47c2230cdb50d7eab70ba859aa7bc3e0e58f75bed4c",
+    "report/model_report.pdf": "8b6bb934dff99d68402cc83ca627c23b11dfb6da0515761cd36fbd01eb7aeb3c",
+    "report/generated/data.json": "23ecb8249851808d5030cb19779e5d0ae44f5ca4a386aa7060f22ca29c2bc602",
     "report/generated/classical_curves.svg": "c0af2d812b4d63982e03853bb10af851b159ff97c73df728d4dace7671f65fda",
     "report/generated/phobert_curves.svg": "5199d3573b36b538317cba964ed5577bac4fa98df061a148d0e1f2c07c3a455d"
   }

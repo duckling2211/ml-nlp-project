@@ -107,7 +107,48 @@ def assemble(root):
     curves = rows("artifacts/experiments/linear_learning_curves.csv")
     if any(r["run_id"] != linear["run_id"] or int(r["dev_size"]) != phobert["n_dev"] for r in curves):
         raise ValueError("Learning curve run/population mismatch")
+    appendix_path = "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json"
+    appendix = load(appendix_path)
+    if appendix.get("schema_version") != 1:
+        raise ValueError("Unsupported appendix schema version")
+    if appendix["locked_test_bootstrap"]["n_samples"] != report["test_split_rows"]:
+        raise ValueError("Appendix locked-test population mismatch")
+    required_appendix_inputs = {
+        "artifacts/predictions/locked_test_preds.npz",
+        "artifacts/predictions/locked_test_preds.meta.json",
+        "artifacts/eval/test_locked_metrics.json",
+        "artifacts/predictions/linear_dev_probs.npz",
+        "artifacts/predictions/linear_dev_probs.meta.json",
+        "artifacts/predictions/phobert_dev_probs.npz",
+        "artifacts/predictions/phobert_dev_probs.meta.json",
+        "artifacts/experiments/phobert_sensitivity.json",
+        "configs/inference.json",
+    }
+    appendix_inputs = appendix.get("inputs_sha256", {})
+    missing_inputs = sorted(required_appendix_inputs - set(appendix_inputs))
+    if missing_inputs:
+        raise ValueError(f"Appendix inputs_sha256 missing required keys: {missing_inputs}")
+    for dep_key, expected_sha in appendix_inputs.items():
+        if (Path(dep_key).is_absolute() or ".." in Path(dep_key).parts
+                or not dep_key.startswith(("artifacts/", "configs/"))):
+            raise ValueError(f"Forbidden appendix input: {dep_key}")
+        if dep_key in inventory["sources"] and inventory["sources"][dep_key] != expected_sha:
+            raise ValueError(f"Appendix input digest mismatch vs inventory: {dep_key}")
+        dep_path = root / dep_key
+        if not dep_path.is_file():
+            raise ValueError(f"Appendix input file missing: {dep_key}")
+        if digest(dep_path) != expected_sha:
+            raise ValueError(f"Appendix input digest mismatch: {dep_key}")
+    point_checks = appendix["locked_test_bootstrap"]["point_checks"]
+    for item in models:
+        ap_key = "phobert_weighted_tuned" if item["id"] == "phobert_weighted" else f"{item['id']}_tuned"
+        ap_macro = point_checks[ap_key]["raw_summarize"]["macro_f1"]
+        ap_acc = point_checks[ap_key]["raw_summarize"]["accuracy"]
+        if (abs(ap_macro - item["performance"]["macro_f1"]) > 1e-6
+                or abs(ap_acc - item["performance"]["accuracy"]) > 1e-6):
+            raise ValueError(f"Appendix point estimate mismatch for {item['id']}")
     return {"models": models, "splits": splits, "epochs": epochs, "curves": curves,
+            "appendix": appendix,
             "architecture": rows("docs/tables/model_architecture_specs.csv"),
             "profile": profile, "linear": linear["winners"], "phobert": phobert,
             "examples": examples, "evaluation_id": report["evaluation_id"],
@@ -119,4 +160,5 @@ def assemble(root):
                 "architecture": ["docs/tables/model_architecture_specs.csv"],
                 "training": ["artifacts/experiments/linear_dev_metrics.json", "artifacts/experiments/phobert_dev_summary.json", "artifacts/experiments/phobert_epoch_logs.csv", "artifacts/experiments/linear_learning_curves.csv"],
                 "test": ["artifacts/eval/test_locked_metrics.json", "artifacts/eval/test_evaluation_ledger.json", "artifacts/predictions/locked_test_preds.meta.json"],
-                "error_examples": ["artifacts/error_analysis/test_error_cases.json", array_path]}}
+                "error_examples": ["artifacts/error_analysis/test_error_cases.json", array_path],
+                "appendix": [appendix_path]}}

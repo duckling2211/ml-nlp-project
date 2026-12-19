@@ -4,7 +4,7 @@
   "original_document": "ml-model_3.pdf",
   "original_document_status": "available_and_reviewed",
   "full_original_rubric_conformance": "content_complete_minor_items_deferred",
-  "release_status": "ready_for_pr13_review_and_merge",
+  "release_status": "ready_for_pr14_review_and_merge",
   "sections": [
     "Giới thiệu bài toán",
     "Dữ liệu và tiền xử lý",
@@ -28,9 +28,16 @@
   ],
   "deferred_items": [
     "Header metadata (MSSV, affiliation, course code, instructor, repository link)",
-    "Consistent 4-decimal zero-padding, scientific notation for learning rate, and thousands separators in generated Typst tables",
+    "Consistent 4-decimal zero-padding, scientific notation for learning rate, and thousands separators in generated main-body Typst tables",
     "Consistent decimal separator between main.typ (dot) and confusion_matrix_test.png",
     "Optional additional BibTeX entries for tooling (PyVi, scikit-learn, AdamW, RoBERTa, transformers) after verifying exact metadata",
-    "Out-of-scope research extensions (multi-seed variance, XAI faithfulness/stability, broader PhoBERT HPO, provenance-verified statistical tests)"
+    "Out-of-scope research extensions (PhoBERT black-box XAI faithfulness/stability with full provenance, multi-seed test variance, broader PhoBERT HPO, OOD evaluation)"
+  ],
+  "appendix_fixes_applied": [
+    "Clarified asymmetric linear Grid Search (only LR tuned class_weight; SVM fixed to balanced; 54 total candidates) and end-to-end vs. equal-budget asymmetry against PhoBERT",
+    "Replaced imprecise SVM 'cần calib.' label (already CalibratedClassifierCV sigmoid; neutral recovery driven by tau=0.17) and marked LR vs. SVM difference non-significant",
+    "Added dev split reuse caveat (HPO/early stopping + tau selection on 1,151 rows / 32 neutrals) and small-sample neutral variance note",
+    "Reconciled ml-model_3.pdf review status across evidence_sources.json, rubric_status.json, and validation.md",
+    "Integrated isolated Appendix A (v1.0.0 fixed-checkpoint bootstrap/McNemar with scientific p-values, NLL/Brier-first dev calibration, deployed-tau selective prediction, matched 3-seed sensitivity audit, and explicit XAI d9ee48b exclusion)"
   ]
 }
