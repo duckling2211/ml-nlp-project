@@ -1,7 +1,10 @@
 // IEEE conference layout, based on IEEEtran 1.8b default dimensions.
 #let d = json("generated/data.json")
 #let c = d.phobert.config
-#set document(title: "Phân tích cảm xúc phản hồi sinh viên bằng mô hình tuyến tính và PhoBERT", author: ("Trịnh Tấn Phát", "Lê Minh Đức", "Tạ Văn Đức"))
+#set document(
+  title: "Từ TF-IDF đến PhoBERT: Phân tích cảm xúc phản hồi sinh viên về giảng viên trên UIT-VSFC",
+  author: ("Trịnh Tấn Phát", "Lê Minh Đức", "Tạ Văn Đức"),
+)
 #set page(paper: "a4", margin: (left: 14.32mm, right: 14.32mm, top: 19.05mm, bottom: 43mm), columns: 2, numbering: none)
 #set columns(gutter: 4.22mm)
 #set text(font: "TeX Gyre Termes", size: 10pt, lang: "vi", fill: black, top-edge: 0.85em, bottom-edge: 0.15em)
@@ -33,11 +36,13 @@
 #place(top + center, float: true, scope: "parent", clearance: 16pt)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center)[
-    #text(size: 24pt)[Phân tích cảm xúc phản hồi sinh viên\ bằng mô hình tuyến tính và PhoBERT]
+    #text(size: 22pt)[Từ TF-IDF đến PhoBERT: Phân tích cảm xúc\ phản hồi sinh viên về giảng viên trên UIT-VSFC]
     #v(10pt)
     #text(size: 11pt)[Trịnh Tấn Phát, Lê Minh Đức, Tạ Văn Đức]
     #v(3pt)
-    #text(size: 10pt, style: "italic")[Học máy và Xử lý ngôn ngữ tự nhiên]
+    #text(size: 9pt)[Giảng viên: TS. Bùi Tiến Lên, ThS. Nguyễn Ngọc Đức và ThS. Võ Nhật Tân]
+    #v(2pt)
+    #text(size: 8pt, style: "italic")[Nhập môn Học máy, Trường Đại học Khoa học Tự nhiên -- ĐHQG-HCM]
   ]
 ]
 
