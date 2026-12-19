@@ -155,11 +155,9 @@ pipeline thực tế, không sử dụng con số ước lượng trong kế ho�
 = Lựa chọn mô hình và kiến trúc
 == Các mô hình tuyến tính
 TF-IDF biểu diễn tần suất n-gram có trọng số theo độ phổ biến trong tập
-huấn luyện. LR dùng điều chuẩn L2 để hạn chế độ lớn hệ số. Linear SVM học
-biên phân loại có trọng số lớp cân bằng. Đối với SVM, `LinearSVC(dual="auto")` được bọc trong `CalibratedClassifierCV` với
+huấn luyện. LR dùng điều chuẩn L2 để hạn chế độ lớn hệ số. Linear SVM học biên phân loại với trọng số lớp cân bằng cố định. Đối với SVM, `LinearSVC(dual="auto")` được bọc trong `CalibratedClassifierCV` với
 `method="sigmoid"`, `ensemble=True` để chuyển điểm margin thành xác suất
-nội bộ (tách biệt với báo cáo calibration hậu kỳ bị loại khỏi kết luận ở
-mục VI.A); không xem trực tiếp margin là xác suất. Các mô hình này là đối chứng từ vựng, có thể hạn chế
+nội bộ (tách biệt với phép temperature scaling hậu kỳ trên dev ở Phụ lục A); không xem trực tiếp margin là xác suất. Các mô hình này là đối chứng từ vựng, có thể hạn chế
 với phạm vi phủ định hoặc quan hệ ngữ cảnh dài.
 
 == PhoBERT và đầu phân loại
@@ -200,9 +198,7 @@ loại, tránh đồng nhất GELU với Tanh.
 = Cấu hình huấn luyện
 == Tìm kiếm cấu hình tuyến tính
 TF-IDF dùng n-gram từ một đến ba, #raw("min_df = 2") và sublinear TF.
-Grid Search trên dev khảo sát C thuộc {0.1, 1, 10}, `class_weight`,
-chính sách chuẩn hóa token (`policy`) và cờ ngữ cảnh (`discourse`); tiêu chí
-chọn là Macro-F1. Cấu hình thắng dùng `max_iter = 1000` (LR) và
+Grid Search trên dev (54 cấu hình) khảo sát C thuộc {0.1, 1, 10}, chính sách chuẩn hóa token (`policy` $in$ {keep, normalize, drop}) và cờ ngữ cảnh (`discourse` $in$ {false, true}); chỉ LR khảo sát `class_weight` $in$ {none, balanced}, còn SVM cố định `balanced`. Tiêu chí chọn là Macro-F1. Phép so sánh với PhoBERT là đối chiếu đầu-cuối (TF-IDF trên CPU so với Transformer tiền huấn luyện trên CUDA), không đồng ngân sách tính toán hay tiền xử lý (PhoBERT bị khóa `keep` và `max_length = 48`). Cấu hình thắng dùng `max_iter = 1000` (LR) và
 `max_iter = 5000` (SVM). Từ điển và IDF chỉ khớp trên train. Cấu hình thắng được trình
 bày trong @tab-linear-config; LR dùng solver lbfgs với L2.
 #tbl([CẤU HÌNH TUYẾN TÍNH ĐƯỢC CHỌN TRÊN DEV], (0.8fr, 0.6fr, 1.2fr, 1.1fr),
@@ -277,9 +273,7 @@ mức suy giảm do dịch chuyển phân phối, vì quy tắc quyết định 
 PhoBERT weighted đạt Macro-F1 test cao nhất trong phép so sánh (@tab-test).
 Tuy vậy, recall trung tính trong @tab-class còn thấp hơn các lớp phổ biến.
 Accuracy cao vì thế chưa đủ để kết luận mô hình giải quyết tốt lớp hiếm.
-Không có khoảng tin cậy hoặc kiểm định với provenance tương thích được
-xác nhận trong phạm vi báo cáo này; các chênh lệch chỉ được mô tả theo điểm
-ước lượng, không khẳng định ý nghĩa thống kê.
+Khoảng tin cậy bootstrap phân tầng 95% và kiểm định từng cặp cho các checkpoint v1.0.0 cố định được trình bày tại Phụ lục A; cần lưu ý chênh lệch Macro-F1 giữa LR và SVM không có ý nghĩa thống kê ở mức $alpha = 0.05$.
 
 == Đường cong học và ma trận nhầm lẫn
 #figure(image("generated/classical_curves.svg", width: 100%), scope: "parent", placement: top,
@@ -317,18 +311,14 @@ giá pha trộn, nhưng không xác nhận mọi câu trong một ô có cùng n
 Cả ba mô hình đạt Accuracy huấn luyện rất cao (LR: 0.9940, SVM: 0.9778,
 PhoBERT: 0.9863), không có dấu hiệu underfitting. Khoảng cách Macro-F1
 Train–Test (@tab-overfit) và khoảng cách ở lớp trung tính (LR: 0.6094, SVM:
-0.3314, PhoBERT: 0.3695) cho thấy hiện tượng overfitting trên 186 câu trung
-tính huấn luyện; cần lưu ý chênh lệch này gộp cả việc chuyển từ argmax sang
-ngưỡng $tau$ khi đánh giá test. Các biện pháp giảm overfitting đã áp dụng gồm
+0.3314, PhoBERT: 0.3695) phản ánh overfitting kết hợp phương sai mẫu nhỏ (186 câu trung tính train, 32 dev, 74 test); chênh lệch này đồng thời gộp việc chuyển từ argmax sang ngưỡng $tau$ khi đánh giá test. Ngoài ra, tập dev 1.151 câu được tái sử dụng cho cả chọn siêu tham số/epoch tốt nhất lẫn chọn $tau$, nên điểm dev có thể mang độ lạc quan tích lũy. Các biện pháp giảm overfitting đã áp dụng gồm
 điều chuẩn L2 (LR/SVM), `weight_decay = 0.01`, `Dropout = 0.1`, cắt gradient
 1.0, chọn checkpoint trên dev (`patience = 2`) và trọng số lớp. Thiếu nhiều
 seed và tập ngoài miền nên chưa tách riêng được phương sai chia tập, thiếu
 dữ liệu lớp hiếm và sai nhãn.
 
 PhoBERT cải thiện các điểm ước lượng trong thiết lập đã ghi nhận, song
-chưa thể kết luận ưu thế cho mọi miền hoặc điều kiện vận hành. Các báo
-cáo calibration, OOF, XAI, sensitivity và bootstrap bổ sung chưa đủ bằng
-chứng nguồn tương thích được loại khỏi kết luận định lượng chính.
+chưa thể kết luận ưu thế cho mọi miền hoặc điều kiện vận hành. Chẩn đoán hậu kỳ trên v1.0.0 (bootstrap/McNemar, calibration dev, dự đoán có chọn lọc và kiểm toán sensitivity đã lưu) được tách riêng tại Phụ lục A để giữ nguyên biên khóa chính. Riêng các JSON XAI (`d9ee48b`) và `phobert_ens_ls_v2` tiếp tục bị loại khỏi báo cáo do thiếu provenance mô hình/split/phương pháp và chưa có script attribution cho PhoBERT trong `src/`.
 
 == Ví dụ lỗi và giả thuyết ngôn ngữ
 Trên 2.290 câu test, tổng số lỗi là 200 (LR, sai 55/74 trung tính), 203 (SVM,
@@ -369,9 +359,11 @@ chính. Đây là giả thuyết để rà soát thủ công, không phải nguy
 #tbl([TỔNG HỢP SO SÁNH TEST; THANG 0–1; LỖI: CÂU; TRAIN: GIÂY],
   (1.05fr, 0.82fr, 0.82fr, 0.55fr, 0.65fr, 1.55fr),
   [Mô hình], [Macro-F1], [Δ vs LR], [Lỗi], [Fit], [Ưu / hạn chế chính],
-  [LR], [0.7285], [—], [200], [0.61 s], [Nhanh, dễ giải thích; yếu ngữ cảnh],
-  [SVM], [0.7099], [-0.0185], [203], [1.74 s], [Biên L2; cần calib., neu. thấp],
-  [PhoBERT], [0.8181], [+0.0897], [104], [CUDA], [Tốt nhất; nặng, neu. R=0.4054]) <tab-summary>
+  [LR], [0.7285], [—], [200], [0.61 s], [Nhanh, tuyến tính; yếu ngữ cảnh],
+  [SVM], [0.7099], [-0.0185#super[ns]], [203], [1.74 s], [Đã Platt calib.; phụ thuộc τ=0.17],
+  [PhoBERT], [0.8181], [+0.0897#super[\*]], [104], [CUDA], [Tốt nhất; nặng, neu. R=0.4054]) <tab-summary>
+#block(inset: (bottom: 3pt))[#set par(first-line-indent: 0pt, justify: false)
+#text(size: 7.5pt)[#super[ns]Không khác biệt có ý nghĩa thống kê so với LR; #super[\*]p < 0.001 (bootstrap phân tầng hiệu chỉnh Holm, Phụ lục A).]]
 Trong phép so sánh đã ghi nhận, PhoBERT weighted CE đạt Macro-F1 test
 #f(d.models.last().performance.macro_f1), cao hơn LR và SVM. Hạn chế còn
 lại tập trung ở recall trung tính và bằng chứng tổng quát ngoài miền.
@@ -391,3 +383,119 @@ phụ trách kiến trúc, ngưỡng và API theo phân công của nhóm.
 #set par(first-line-indent: 0pt)
 #set text(size: 8pt)
 #bibliography("references.bib", style: "ieee", title: none)
+
+#pagebreak()
+#set par(justify: true, leading: 2pt, spacing: 0pt, first-line-indent: 1em)
+#set text(size: 9.5pt)
+#counter(figure.where(kind: table)).update(0)
+#show figure.where(kind: table): set figure(supplement: [TABLE A.], numbering: "I")
+
+#let fpad(x, k) = {
+  let s = str(calc.round(float(x), digits: k))
+  if not s.contains(".") { s = s + "." + ("0" * k) } else {
+    let frac = s.split(".").at(1).len()
+    if frac < k { s = s + ("0" * (k - frac)) }
+  }
+  s
+}
+#let f4(x) = fpad(x, 4)
+#let sgn4(x) = (if float(x) >= 0 { "+" } else { "" }) + f4(x)
+#let ci4(lo, hi) = "[" + f4(lo) + ", " + f4(hi) + "]"
+#let pdisp(pd) = if pd.exponent == none { [#pd.text] } else { [#pd.mantissa × 10#super(str(pd.exponent))] }
+#let wtbl(caption, cols, ..cells) = figure(
+  { set text(size: 7.6pt); set par(first-line-indent: 0pt, justify: false)
+    table(columns: cols, stroke: none, inset: (x: 3pt, y: 2.6pt),
+      table.hline(stroke: 0.6pt), ..cells.pos().slice(0, cols.len()),
+      table.hline(stroke: 0.4pt), ..cells.pos().slice(cols.len()), table.hline(stroke: 0.6pt)) },
+  kind: table, scope: "parent", placement: top, caption: caption)
+#let stbl(caption, cols, ..cells) = figure(
+  { set text(size: 7.3pt); set par(first-line-indent: 0pt, justify: false)
+    table(columns: cols, stroke: none, inset: (x: 2.5pt, y: 2.4pt),
+      table.hline(stroke: 0.6pt), ..cells.pos().slice(0, cols.len()),
+      table.hline(stroke: 0.4pt), ..cells.pos().slice(cols.len()), table.hline(stroke: 0.6pt)) },
+  kind: table, caption: caption)
+#let ap = d.appendix
+#let lb = ap.locked_test_bootstrap
+#let dc = ap.dev_calibration
+#let ds = ap.dev_selective_prediction
+#let sa = ap.phobert_sensitivity_audit
+#let ms = sa.matched_seed_comparison
+#let ap_label = (
+  logreg_tuned: "LR (τ=0.64)",
+  logreg_argmax: "LR (argmax)",
+  linear_svm_tuned: "SVM (τ=0.17)",
+  linear_svm_argmax: "SVM (argmax)",
+  phobert_weighted_tuned: "PhoBERT (τ=0.51)",
+  phobert_weighted_argmax: "PhoBERT (argmax)",
+)
+#let short_pair(id) = (logreg_tuned: "LR", linear_svm_tuned: "SVM", phobert_weighted_tuned: "PhoBERT").at(id)
+
+#heading(numbering: none)[Phụ lục A: Chẩn đoán hậu kỳ trên mô hình v1.0.0]
+
+Phụ lục này tổng hợp các chẩn đoán hậu kỳ chỉ đọc trên các mảng dự đoán và artifact v1.0.0 đã lưu (loại trừ `phobert_ens_ls_v2` và không chạy lại suy luận hay chỉnh ngưỡng test). Tất cả khoảng tin cậy và kiểm định chỉ phản ánh sai số lấy mẫu của tập test trên các checkpoint cố định, không bao gồm phương sai seed, chia tập hoặc quá trình chọn siêu tham số.
+
+#wtbl([BOOTSTRAP PHÂN TẦNG 95% TRÊN TEST ĐÃ KHÓA (B = 10.000, SEED = 42, n = 2.290); THANG 0–1],
+  (1.15fr, 1.3fr, 1.3fr, 1.3fr),
+  [Mô hình / Quy tắc], [Macro-F1 [95% CI]], [Accuracy [95% CI]], [Neutral F1 [95% CI]],
+  ..("phobert_weighted_tuned", "phobert_weighted_argmax", "logreg_tuned", "logreg_argmax", "linear_svm_tuned", "linear_svm_argmax").map(k => {
+    let b = lb.bootstrap_ci95.at(k)
+    (ap_label.at(k),
+     f4(b.macro_f1.point) + " " + ci4(b.macro_f1.low, b.macro_f1.high),
+     f4(b.accuracy.point) + " " + ci4(b.accuracy.low, b.accuracy.high),
+     f4(b.at("f1_trung tính").point) + " " + ci4(b.at("f1_trung tính").low, b.at("f1_trung tính").high))
+  }).flatten()) <tab-ap-boot>
+
+#wtbl([KIỂM ĐỊNH TỪNG CẶP TRÊN TEST ĐÃ KHÓA (HOLM–BONFERRONI, 3 CẶP). BOOTSTRAP → MACRO-F1; MCNEMAR → ACCURACY],
+  (1.1fr, 1.45fr, 0.9fr, 0.9fr, 0.9fr),
+  [Cặp (A vs. B)], [Δ Macro-F1 [95% CI]], [Boot p (Holm)], [McNemar (A/B)], [McN p (Holm)],
+  ..lb.pairwise_tests.map(r => (
+    short_pair(r.model_a) + " vs. " + short_pair(r.model_b),
+    sgn4(r.delta_macro_f1) + " [" + sgn4(r.paired_bootstrap.ci_low) + ", " + sgn4(r.paired_bootstrap.ci_high) + "]",
+    pdisp(r.holm_bonferroni_paired_bootstrap_p_display),
+    str(r.mcnemar.a_right_b_wrong) + " / " + str(r.mcnemar.a_wrong_b_right),
+    pdisp(r.holm_bonferroni_mcnemar_p_display),
+  )).flatten()) <tab-ap-pair>
+
+#text(weight: "bold")[A.1 Khoảng tin cậy và ý nghĩa thống kê trên test đã khóa.]
+TABLE A.I cho thấy lý do phải hiển thị cả `argmax` và ngưỡng $tau$: với `SVM`, `argmax` sụp xuống Macro-F1 #f4(lb.bootstrap_ci95.linear_svm_argmax.macro_f1.point) và Neutral F1 #f4(lb.bootstrap_ci95.linear_svm_argmax.at("f1_trung tính").point), trong khi quy tắc $tau = 0.17$ nâng lần lượt lên #f4(lb.bootstrap_ci95.linear_svm_tuned.macro_f1.point) và #f4(lb.bootstrap_ci95.linear_svm_tuned.at("f1_trung tính").point). Ngược lại, `PhoBERT` cho kết quả trùng khớp hoàn toàn giữa $tau = 0.51$ và `argmax`.
+
+Ở TABLE A.II, cần tách bạch hai phép kiểm định: bootstrap phân tầng kiểm định chênh lệch Macro-F1 (lớp trung tính chiếm 1/3 trọng số), còn McNemar chính xác hai phía chỉ kiểm định tính đối xứng tỷ lệ lỗi toàn cục (Accuracy, nơi hai lớp âm/dương chiếm 96.77% test). `PhoBERT` vượt trội cả `LR` lẫn `SVM` trên cả hai tiêu chí ($p < 0.001$ bootstrap; $p < 10^(-15)$ McNemar). Ngược lại, chênh lệch `LR` so với `SVM` không có ý nghĩa thống kê (Macro-F1 $Delta = +0.0185$, Holm $p = 0.0580$; McNemar 18/15, $p = 0.7283$).
+
+#wtbl([CALIBRATION DEV (n = 1.151, 32 TRUNG TÍNH; 5-FOLD OOF). ƯU TIÊN NLL/BRIER TRƯỚC ECE],
+  (1.25fr, 0.75fr, 0.8fr, 0.8fr, 0.82fr, 0.82fr, 0.78fr),
+  [Mô hình], [T#sub[OOF]], [NLL raw], [NLL OOF], [Brier raw], [Brier OOF], [ECE OOF],
+  ..("phobert_ce", "phobert_weighted", "linear_svm", "logreg").map(k => {
+    let raw = dc.at(k).raw
+    let oof = dc.at(k).temp_scaled_oof_5fold
+    let nm = (phobert_ce: "PhoBERT CE", phobert_weighted: "PhoBERT-w", linear_svm: "SVM (Platt)", logreg: "LR").at(k)
+    (nm, f4(oof.mean_temperature_T), f4(raw.nll), f4(oof.nll), f4(raw.at("brier")), f4(oof.at("brier")), f4(oof.at("ece_10bins")))
+  }).flatten()) <tab-ap-cal>
+
+#text(weight: "bold")[A.2 Calibration trên tập dev (5-fold OOF temperature scaling).]
+Phép temperature scaling được khớp trên `log(probs)` cắt tại $10^(-12)$ (không phải logits gốc). Do đó, không được đánh đồng xác suất giữa ba nguồn khác nhau: `LR` tối ưu log-loss; `SVM` đã qua Platt scaling nội bộ (`CalibratedClassifierCV`), nên $T = #f4(dc.linear_svm.temp_scaled_oof_5fold.mean_temperature_T)$ là tầng hiệu chỉnh thứ hai; còn `PhoBERT-w` dùng trọng số lớp [0.9360, 14.6344, 0.5367] (tỷ số trung/dương 27.27×) làm lệch hậu nghiệm và tăng độ tự tin quá mức ($T = #f4(dc.phobert_weighted.temp_scaled_oof_5fold.mean_temperature_T)$). Dù `PhoBERT-w` có ECE 10-bin OOF thấp nhất, xét trên hai quy tắc chấm điểm chính danh (_proper scoring rules_) là NLL và Brier, bản không trọng số `PhoBERT CE` vượt `PhoBERT-w` cả trước lẫn sau scaling (NLL OOF #f4(dc.phobert_ce.temp_scaled_oof_5fold.nll) so với #f4(dc.phobert_weighted.temp_scaled_oof_5fold.nll); Brier OOF #f4(dc.phobert_ce.temp_scaled_oof_5fold.at("brier")) so với #f4(dc.phobert_weighted.temp_scaled_oof_5fold.at("brier"))). Vì lớp trung tính chỉ có 32 câu (~6–7 câu mỗi fold), ECE tổng thể không đại diện đáng tin cậy cho chất lượng calibration riêng của lớp trung tính. Với `LR`, raw đã gần chuẩn (NLL raw #f4(dc.logreg.raw.nll) tốt hơn nhẹ so với OOF #f4(dc.logreg.temp_scaled_oof_5fold.nll)).
+
+#stbl([DỰ ĐOÁN CÓ CHỌN LỌC TRÊN DEV (QUY TẮC τ TRIỂN KHAI; ENTROPY CHUẨN HÓA; 32 TRUNG TÍNH)],
+  (1.05fr, 0.5fr, 0.6fr, 0.65fr, 0.65fr, 0.55fr),
+  [Mô hình (rule)], [Cov.], [Acc.], [Macro-F1], [Neu F1], [Neu giữ],
+  ..("phobert_weighted", "logreg", "linear_svm").map(k => {
+    let label = (phobert_weighted: "PB-w (raw τ)", logreg: "LR (raw τ)", linear_svm: "SVM (raw τ)").at(k)
+    ds.at(k).raw_tau.filter(r => r.target_coverage in (1.0, 0.95, 0.9, 0.8)).map(r => (
+      label, str(int(calc.round(r.target_coverage * 100))) + "%", f4(r.accuracy), f4(r.macro_f1), f4(r.neutral_f1), str(r.neutral_retained) + "/32"
+    ))
+  }).flatten()) <tab-ap-sel>
+
+#text(weight: "bold")[A.3 Dự đoán có chọn lọc và thiên lệch loại bỏ lớp hiếm.]
+TABLE A.IV đánh giá theo đúng quy tắc $tau$ triển khai ở cùng mức độ phủ (không so sánh trực tiếp ngưỡng entropy thô giữa các mô hình do khác thang đo; ví dụ dưới `argmax`, `SVM` đạt Neutral F1 tối đa 0.0000 qua các mức phủ). Khi giảm độ phủ, Accuracy tăng đơn điệu, nhưng lọc theo entropy loại bỏ câu trung tính nhanh hơn hẳn hai lớp còn lại: ở độ phủ 95%, `PhoBERT-w` (raw $tau$) từ chối 12/32 câu trung tính (37.5%) so với 46/1119 câu không trung tính (4.1%, cao gấp 9.1 lần). Ở độ phủ 80%, số câu trung tính giữ lại là 9/32 (raw $tau$, Neu F1 0.4286) so với 7/32 (OOF $tau$, Neu F1 0.2000); biến thiên nhỏ trên 32 mẫu trung tính có thể kéo F1 lệch mạnh nên không xem 95% là điểm vận hành tối ưu ngoài tập dev.
+
+#stbl([KIỂM TOÁN PHOBERT SENSITIVITY (DEV, ARGMAX, NGUỒN 5e342c7); MEAN ± STD],
+  (1.25fr, 0.4fr, 1.08fr, 1.08fr),
+  [Nhóm / Seed], [n], [Macro-F1], [Neutral F1],
+  [Weighted (tất cả)], [5], [0.8399 ± 0.0088], [0.5840 ± 0.0273],
+  [CE (tất cả)], [3], [0.8183 ± 0.0082], [0.5229 ± 0.0226],
+  [Weighted [42,100,2026]], [3], [#f4(ms.weighted_macro_f1.mean) ± #f4(ms.weighted_macro_f1.std)], [#f4(ms.weighted_neu_f1.mean) ± #f4(ms.weighted_neu_f1.std)],
+  [Hiệu cặp (W − CE)], [3], [#sgn4(ms.diff_macro_f1.mean) ± #f4(ms.diff_macro_f1.std)], [#sgn4(ms.diff_neu_f1.mean) ± #f4(ms.diff_neu_f1.std)]) <tab-ap-sens>
+
+#text(weight: "bold")[A.4 Kiểm toán sensitivity và các giới hạn mở.]
+Artifact `phobert_sensitivity.json` (commit `5e342c7`) không có script sinh được theo dõi trong repo; các kiểm tra số học đều khớp (all_dev_accuracy_exact_counts_of_1151=True, all_dev_neutral_recall_exact_counts_of_32=True, all_dev_neutral_pred_counts_exact_integers=True, max_neutral_f1_recompute_diff=1e-06) và hai phép thay đổi tiền xử lý (`no_segmenter`, `strip_special`) bị bỏ qua do hợp đồng PhoBERT bắt buộc `pyvi` và `keep`. Do số seed không cân bằng (5 vs. 3), TABLE A.V bổ sung đối chiếu ghép cặp trên đúng 3 seed chung `[42, 100, 2026]`: weighted CE vượt CE chuẩn trên cả 3 seed, song cần lưu ý `seed = 42` nằm cao hơn trung bình ở cả hai nhóm (+0.72 SD ở weighted và +1.15 SD ở CE).
+
+Các quét đơn seed (`seed = 42`) về optimizer và độ dài cho biên độ dao động gần với khoảng seed 5 lần (range #f4(ms.weighted_5seed_spread), SD #f4(ms.weighted_5seed_std)): `lr1e-05` (0.8351, -0.0111), `lr3e-05` (0.8346, -0.0116), `bs16` (0.8588, +0.0126), `bs32_wu0` (0.8608, +0.0146), `len32` (0.8530, +0.0067), `len64` (0.8659, +0.0197). Đặc biệt, `max_length` không đơn điệu (`len=32 > len=48 < len=64`), vì vậy chưa đủ cơ sở để khẳng định `len=64`, `wu=0` hay `bs=16` là cấu hình thắng ổn định. Cuối cùng, các báo cáo XAI (`d9ee48b`) vẫn bị loại do thiếu provenance mô hình/split/phương pháp và chưa có script attribution cho PhoBERT (mô hình hộp đen chính; `LR` là tuyến tính nội tại và `src/explain/attributor.py` đã hỗ trợ biên từng fold của `SVM`). Việc đánh giá độ trung thực XAI cho PhoBERT được chuyển sang PR kế tiếp.

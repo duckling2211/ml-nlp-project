@@ -22,16 +22,18 @@
     "configs/phobert.yaml": "040850c14f9d4e9637c595b52fa89c3568a1439e070c7e70974b062d35d9065e",
     "docs/figures/phobert_architecture.png": "672a71bce68c9ad90f86bd7a947f8884d1d545797b192e704020222a6f21a667",
     "docs/figures/learning_curves_with_phobert.png": "46c6c1fef5c446b12c4851857c364206e9ea99e17897e33ed248af6efac6a8d9",
-    "docs/figures/confusion_matrix_test.png": "c412b453ca8c466a43133aee5c3fd48b72f52db7ac5ee283a4cc1e8e5df879bf"
+    "docs/figures/confusion_matrix_test.png": "c412b453ca8c466a43133aee5c3fd48b72f52db7ac5ee283a4cc1e8e5df879bf",
+    "artifacts/diagnostics_v1_appendix/appendix_v1_summary.json": "4e2dd123229cda9a8d2069b4bb7b0fd53a842ff056e947464c6901dcfc070090"
   },
   "excluded": [
-    "calibration/OOF/selective/XAI/sensitivity and bootstrap submissions: generator or compatible provenance not established",
+    "XAI faithfulness/case studies (d9ee48b): model/split/method provenance incomplete; no PhoBERT attribution script tracked in src/ (deferred to follow-up PR)",
+    "phobert_ens_ls_v2: excluded from frozen v1.0.0 baseline report",
     "docs/T3.2_diagnostics.md: stale pending-status narrative"
   ],
   "limitations": [
-    "Original ml-model.pdf unavailable; six-section conversation rubric only.",
+    "Original rubric PDF (ml-model_3.pdf) available and reviewed; six-section rubric and IEEE conference A4 two-column format followed.",
     "Error examples: prediction labels checked against sealed saved arrays; text is quoted from diagnostics and not revalidated against the raw snapshot. Historical snapshot digest differs; metadata discrepancy confirmed to be LF/CRLF serialization.",
-    "No new bootstrap intervals or statistical significance claims are certified.",
-    "Peer scientific/layout review pending."
+    "Appendix A bootstrap/McNemar intervals apply to fixed v1.0.0 checkpoints (test-set sampling variance only; McNemar tests accuracy, not Macro-F1). Dev calibration/selective prediction use 1,151 rows (32 neutral) with dev reuse and Platt double-calibration on SVM; phobert_sensitivity.json lacks a tracked generator script and single-seed scans are exploratory.",
+    "Peer scientific/layout review of PR #14 Appendix A pending."
   ]
 }
