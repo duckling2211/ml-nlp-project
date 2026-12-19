@@ -1,0 +1,22 @@
+{
+  "verified_at_utc": "2026-12-18T12:49:28.684175+00:00",
+  "head_sha": "05a2a09056474f8b8643871a635b4194987b24b5",
+  "pr": "https://github.com/duckling2211/ml-nlp-project/pull/11",
+  "local_pytest": "266 passed, no skips; one upstream Starlette/httpx deprecation warning",
+  "native_ci": [
+    {
+      "os": "ubuntu-latest",
+      "summary": "pytest (ubuntu-latest)\tFull pytest suite\t2026-12-18T12:46:47.7466217Z ====================== 266 passed, 113 warnings in 18.35s ======================",
+      "url": "https://github.com/duckling2211/ml-nlp-project/actions/runs/50297995329/job/155144544544"
+    },
+    {
+      "os": "windows-latest",
+      "summary": "pytest (windows-latest)\tFull pytest suite\t2026-12-18T12:48:20.1656484Z ===================== 266 passed, 113 warnings in 24.22s ======================",
+      "url": "https://github.com/duckling2211/ml-nlp-project/actions/runs/50297995329/job/155144544215"
+    }
+  ],
+  "frozen_files_checked": 33,
+  "frozen_files_changed": 0,
+  "browser_smoke": "Real local LR: 5 CSV rows, 4 predictions, 1 validation error; downloaded export verified for UTF-8 BOM, original row identity, literal markup and formula neutralization.",
+  "publication": "Draft PR only; no merge, spec sync or archive performed."
+}
