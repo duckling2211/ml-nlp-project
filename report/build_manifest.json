@@ -34,9 +34,9 @@
     "docs/figures/confusion_matrix_test.png": "c412b453ca8c466a43133aee5c3fd48b72f52db7ac5ee283a4cc1e8e5df879bf"
   },
   "build_sources": {
-    "report/main.typ": "12615e9c9af07ed9b92b42c4a6e316ba81317b7b0e89c0facb41bf384b0396b2",
+    "report/main.typ": "a0ca74c59c27cd7e5d4c5bf154f8ed05a932fe1364f4b25b33423c19dca1b27e",
     "report/references.bib": "df1284918993c631ebf1458ad00333619e2f8b732ebf2e161f56e784aef3df79",
-    "report/build_report.py": "5a11c90d3e06e2935fe0e06e91a7820c0ed82b9968b7a378d59c45d0ead77278",
+    "report/build_report.py": "f12e489b9bbab3c4c515803b6a01349424846907428aef06e3fcbefe02e5b855",
     "src/reporting/figures.py": "2cc3d3093c0ea3fde55a586429c1917c3a88b38b6202a4bd921721e3c7def7ef",
     "src/reporting/evidence.py": "cc98533d66b287495178aa9c7c6f3a3171937fe67893ef0865e7981da00e823b",
     "api/metrics_evidence.py": "82783a32ad06fcfb2051c13f08e87ef016e2dbc44d3f8401824c022298b1f801",
@@ -121,7 +121,7 @@
   ],
   "pages": 4,
   "outputs": {
-    "report/model_report.pdf": "fd15698d6ca418fb58c1f2e3df676d328941a5c210390c2d30b72f600e6424c8",
+    "report/model_report.pdf": "a7240354fd2a50445ffd2872aa11ce067422475c70ab2196abb478800193834a",
     "report/generated/data.json": "1b955b5cc66dae4bcc73e47c2230cdb50d7eab70ba859aa7bc3e0e58f75bed4c",
     "report/generated/classical_curves.svg": "c0af2d812b4d63982e03853bb10af851b159ff97c73df728d4dace7671f65fda",
     "report/generated/phobert_curves.svg": "5199d3573b36b538317cba964ed5577bac4fa98df061a148d0e1f2c07c3a455d"

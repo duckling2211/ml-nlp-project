@@ -32,7 +32,10 @@ def repin(root, path):
     config.write_text(json.dumps(data), encoding="utf-8")
 
 
-def test_build_without_datasets_weights_or_inference(report_root, monkeypatch):
+@pytest.mark.parametrize("abstract_label", ["Abstract", "Tóm tắt"])
+def test_build_without_datasets_weights_or_inference(report_root, monkeypatch, abstract_label):
+    source = report_root / "report/main.typ"
+    source.write_text(source.read_text(encoding="utf-8").replace("Tóm tắt—", f"{abstract_label}—"), encoding="utf-8")
     original = Path.open
 
     def guarded(path, *args, **kwargs):
@@ -50,7 +53,7 @@ def test_build_without_datasets_weights_or_inference(report_root, monkeypatch):
     from pypdf import PdfReader
     first = PdfReader(report_root / "report/model_report.pdf").pages[0]
     text = first.extract_text()
-    assert "Abstract" in text and "Index Terms" in text
+    assert ("Abstract" in text or "Tóm tắt" in text) and "Index Terms" in text
     # Check actual rendered positions, not just the template's column declaration.
     body_x = []
     first.extract_text(visitor_text=lambda t, cm, tm, font, size: body_x.append(cm[4])

@@ -44,23 +44,25 @@
 #block[
 #set text(size: 9pt, weight: "bold")
 #set par(first-line-indent: 0pt)
-Abstract—This study compares TF-IDF with Logistic Regression, TF-IDF with
-Linear SVM, and PhoBERT-base-v2 for three-class sentiment classification of
-Vietnamese student feedback about lecturers. The original training,
-validation, and test partitions contain #d.splits.at(0).n, #d.splits.at(1).n,
-and #d.splits.at(2).n sentences, respectively. Preprocessing handles
-Vietnamese word segmentation and special tokens; model selection uses
-validation Macro-F1. Among the recorded PhoBERT runs, class-weighted
-cross-entropy yields the highest validation Macro-F1. Using previously frozen
-neutral-class thresholds, PhoBERT obtains test accuracy of
-#f(d.models.last().performance.accuracy) and Macro-F1 of
-#f(d.models.last().performance.macro_f1), compared with
-#f(d.models.first().performance.macro_f1) for Logistic Regression and
-#f(d.models.at(1).performance.macro_f1) for SVM. Neutral-class recall remains
-limited despite the improvement in aggregate metrics. Learning curves and
-selected error cases motivate a cautious discussion of overfitting and class
-imbalance. All results are assembled from recorded experimental artifacts;
-no additional test inference is performed for this report.
+Tóm tắt—Nghiên cứu này so sánh ba mô hình cho bài toán phân loại cảm xúc
+ba lớp (tiêu cực, trung tính, tích cực) trên phản hồi của sinh viên về giảng
+viên trong bộ dữ liệu UIT-VSFC: TF-IDF kết hợp Logistic Regression, TF-IDF
+kết hợp Linear SVM và PhoBERT-base-v2. Dữ liệu giữ nguyên phép chia gốc gồm
+#d.splits.at(0).n câu huấn luyện, #d.splits.at(1).n câu kiểm định và
+#d.splits.at(2).n câu kiểm thử. Quy trình tiền xử lý bao gồm tách từ tiếng
+Việt và xử lý các token đặc biệt; việc lựa chọn mô hình dựa trên Macro-F1
+trên tập kiểm định. Trong các lần huấn luyện PhoBERT được ghi nhận, hàm mất
+mát cross-entropy có trọng số lớp cho Macro-F1 kiểm định cao nhất. Với ngưỡng
+nhận diện lớp trung tính được chọn trước và khóa lại khi đánh giá, PhoBERT đạt
+accuracy #f(d.models.last().performance.accuracy) và Macro-F1
+#f(d.models.last().performance.macro_f1) trên tập kiểm thử, so với
+#f(d.models.first().performance.macro_f1) của Logistic Regression và
+#f(d.models.at(1).performance.macro_f1) của SVM. Tuy nhiên, recall của lớp
+trung tính vẫn còn hạn chế dù các chỉ số tổng hợp được cải thiện. Đường cong
+học và các ví dụ lỗi được dùng để thảo luận thận trọng về hiện tượng quá khớp
+và mất cân bằng lớp. Toàn bộ kết quả được tổng hợp từ các artifact thực
+nghiệm đã ghi nhận; không thực hiện thêm suy luận trên tập kiểm thử cho báo
+cáo này.
 ]
 #v(5pt)
 #block[

@@ -13,7 +13,7 @@ The report SHALL cover problem introduction, data/preprocessing, three-model sel
 
 #### Scenario: IEEE article presentation
 - **WHEN** the report is exported
-- **THEN** it uses IEEE conference A4 two-column presentation, a Times-compatible serif body, Abstract and Index Terms, Roman main-section and table numbering, lettered subsections, and numerical IEEE citations
+- **THEN** it uses IEEE conference A4 two-column presentation, a Times-compatible serif body, Abstract (or Vietnamese Tóm tắt) and Index Terms, Roman main-section and table numbering, lettered subsections, and numerical IEEE citations
 
 ### Requirement: Traceable evidence without final-test replay
 Every quantitative report claim SHALL reference an approved artifact identity and digest. Missing/incompatible evidence SHALL fail validation or be explicitly excluded and recorded as a limitation. Unverified supplementary submissions MUST NOT appear as verified findings. Building the report MUST NOT train models, alter thresholds, access raw test rows or rerun final-test inference; frozen artifacts and the consumed ledger SHALL remain unchanged.

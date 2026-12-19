@@ -20,9 +20,11 @@ def validate_pdf(path, root=ROOT):
     reader = PdfReader(path)
     text = "\n".join(page.extract_text() for page in reader.pages)
     sections = json.loads((Path(root) / "report/rubric_status.json").read_text(encoding="utf-8"))["sections"]
-    for title in sections + ["Tài liệu tham khảo", "Abstract", "Index Terms", "Trịnh Tấn Phát"]:
+    for title in sections + ["Tài liệu tham khảo", "Index Terms", "Trịnh Tấn Phát"]:
         if title.casefold() not in text.casefold():
             raise ValueError(f"Missing PDF content: {title}")
+    if not any(label.casefold() in text.casefold() for label in ("Abstract", "Tóm tắt")):
+        raise ValueError("Missing PDF content: Abstract / Tóm tắt")
     if "\ufffd" in text or "??" in text:
         raise ValueError("Unresolved reference or replacement glyph in PDF")
     if not 3 <= len(reader.pages) <= 12:

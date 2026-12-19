@@ -21,7 +21,7 @@ Font TeX Gyre Termes 2.004 (tương thích Times, hỗ trợ tiếng Việt) cù
 Typst từ mạng; timestamp cố định. Cài dependency cần mạng, nhưng build sau
 khi cài không cần mạng, GPU hay trọng số. Không chạy script training/evaluate.
 
-Bố cục hai cột, thân bài 10 pt, tiêu đề 24 pt, Abstract và Index Terms, mục
+Bố cục hai cột, thân bài 10 pt, tiêu đề 24 pt, Tóm tắt (hoặc Abstract) và Index Terms, mục
 đánh số La Mã, tiểu mục A/B/C, bảng đánh số La Mã và tài liệu tham khảo IEEE.
 Kích thước vùng chữ tham chiếu IEEEtran 1.8b conference: rộng 43 pc, khe cột
 1 pc, cao khoảng 9.25 inch, lề trên 0.75 inch. Mẫu được dựng bằng Typst;
