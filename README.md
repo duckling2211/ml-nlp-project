@@ -20,6 +20,7 @@ ml-nlp-project/
 ├── artifacts/        # Saved metrics, ROC curves, epoch logs, and error cases
 ├── models/registry/  # Versioned champion & fast-inference model artifacts
 ├── docs/             # Architecture diagrams, learning curves, and comparison tables
+├── report/           # Editable Vietnamese report, PDF and reproducible build manifest
 ├── tests/            # Automated unit and API contract tests
 ├── api/              # FastAPI inference service
 ├── web/              # Interactive review analyzer frontend
@@ -47,6 +48,11 @@ pytest
 ```
 
 ## Git Workflow
+
+The [model report](report/model_report.pdf) is a draft pending teammate review
+and reconciliation with the original `ml-model.pdf`. See the
+[offline report build instructions](report/README.md) before rebuilding it;
+report generation does not rerun the locked test evaluation.
 
 - `main`: Protected release branch containing verified milestones and reports.
 - `develop`: Integration branch for completed features.

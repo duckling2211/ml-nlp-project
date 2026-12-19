@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "docs/tables/data_split_stats.csv": "722a17028b5355134a18fb37a05eefa35690d206d02cc1f01a8ece12473bb555",
+    "docs/tables/model_architecture_specs.csv": "10b700462b8962467887ef1f23ebfc5e21de0bd4eae6c077a979d678143c5605",
+    "artifacts/eda/subword_length_profile.json": "05dc10eda991d9e54c4b56f87f9401ab0a6cdc6457ffa954182f19be3dc32739",
+    "artifacts/experiments/linear_dev_metrics.json": "21b6187f5cf9f317edd6bf29c3a57b877a55495abb6f4b3def9f5334f358c66c",
+    "artifacts/experiments/linear_learning_curves.csv": "4e6a0f2e63ac8a067cb1d2d9db0d1e787f1e9e75ff9dd63322cebf6eadf4fb23",
+    "artifacts/experiments/phobert_dev_summary.json": "2d0e06c92bb8cace1a89c8943bce5cb23d650b84c3df8ce6c21f03ad7dde6299",
+    "artifacts/experiments/phobert_epoch_logs.csv": "b9c204e2c5f1c3aec6217514cdee90b65eb33c2a6c9a0e87e8cdb64e296a3bd9",
+    "artifacts/eval/test_locked_metrics.json": "a712f21bd1b1577fc0bb254dd5753dacbb85599033a5588c64138ae9c4d789e0",
+    "artifacts/eval/test_evaluation_ledger.json": "7c1eebbc4e13ec284ab537f7dd78d0b445528f713056cec6b29ea7bf8ed0e3a6",
+    "artifacts/predictions/locked_test_preds.meta.json": "79194b273ff979658beac780b4cdb6ebe05d00ffaa037edbf28ccb4ae239b4ff",
+    "artifacts/predictions/locked_test_preds.npz": "741948743d71a0b4d3b0e5c06461fec6ec6b8da4060f8a4507445638fc27d0fd",
+    "artifacts/predictions/linear_dev_probs.meta.json": "cf34e7273ec1dc7e614cf2e15132618330e02ee181fb507db13b0f07cf7b4ae4",
+    "models/registry/v1.0.0/manifest.json": "a6e91bf5dae5b32356785d13b88c254ea6d711d8f4852a03b822f0b5e3128bba",
+    "artifacts/error_analysis/test_error_cases.json": "27b51ec03e350cd939ce038c248465d309a3eb7b457d0eb345af7a6ab541daad",
+    "configs/inference.json": "cf0303aed7e2e7fee03796263767929799c863d91bacf2701c7203ccd18a242d",
+    "configs/metrics_evidence.json": "ba9239d3abd2a3798b1ca0f5527e53740bfe165f296e600b91d79612ee7e5880",
+    "configs/features.yaml": "16ec326dcf08d9406077a8ae7b3469bd4012848b7fde30bb26de4e837c18e162",
+    "configs/linear.yaml": "1f9b0d3dc1981439a37aa7827233d34a36cddb1ae1a2b22d100d8deaca3f3d59",
+    "configs/phobert.yaml": "040850c14f9d4e9637c595b52fa89c3568a1439e070c7e70974b062d35d9065e",
+    "docs/figures/phobert_architecture.png": "672a71bce68c9ad90f86bd7a947f8884d1d545797b192e704020222a6f21a667",
+    "docs/figures/learning_curves_with_phobert.png": "46c6c1fef5c446b12c4851857c364206e9ea99e17897e33ed248af6efac6a8d9",
+    "docs/figures/confusion_matrix_test.png": "c412b453ca8c466a43133aee5c3fd48b72f52db7ac5ee283a4cc1e8e5df879bf"
+  },
+  "excluded": [
+    "calibration/OOF/selective/XAI/sensitivity and bootstrap submissions: generator or compatible provenance not established",
+    "docs/T3.2_diagnostics.md: stale pending-status narrative"
+  ],
+  "limitations": [
+    "Original ml-model.pdf unavailable; six-section conversation rubric only.",
+    "Error examples: prediction labels checked against sealed saved arrays; text is quoted from diagnostics and not revalidated against the raw snapshot. Historical snapshot digest differs; metadata discrepancy confirmed to be LF/CRLF serialization.",
+    "No new bootstrap intervals or statistical significance claims are certified.",
+    "Peer scientific/layout review pending."
+  ]
+}

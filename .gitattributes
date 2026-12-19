@@ -3,3 +3,7 @@
 
 # Preserve exact byte integrity of dataset files for SHA-256 leakage hashing (T1.1)
 data/**/*.txt -text
+
+# Report exports and bundled fonts must retain exact binary bytes
+report/*.pdf -text -diff
+report/fonts/*.ttf -text -diff

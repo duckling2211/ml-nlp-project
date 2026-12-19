@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "baseline": "User-provided six-section task description in conversation",
+  "original_document": "ml-model.pdf",
+  "original_document_status": "not_available",
+  "full_original_rubric_conformance": "unverified",
+  "release_status": "draft_pending_rubric_and_teammate_review",
+  "sections": [
+    "Giới thiệu bài toán",
+    "Dữ liệu và tiền xử lý",
+    "Lựa chọn mô hình và kiến trúc",
+    "Cấu hình huấn luyện",
+    "Kết quả thực nghiệm",
+    "Thảo luận và phân tích lỗi"
+  ]
+}
