@@ -1,0 +1,40 @@
+{
+  "change": "reproducible-model-report",
+  "archived_on": "2026-12-19",
+  "integration": {
+    "headRefOid": "53ec6172fb1869e910a9b59a23e3d0dbd802f138",
+    "mergeCommit": {
+      "oid": "fc5d9db2c134080e19a50343b6e513e5162d202f"
+    },
+    "mergedAt": "2026-12-19T09:19:58Z",
+    "reviews": [
+      {
+        "id": "PRR_kwDOVTgsZ88AAAABftMK8w",
+        "author": {
+          "login": "duckling2211"
+        },
+        "authorAssociation": "OWNER",
+        "body": "LGTM",
+        "submittedAt": "2026-12-19T09:19:52Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "APPROVED",
+        "commit": {
+          "oid": "53ec6172fb1869e910a9b59a23e3d0dbd802f138"
+        }
+      }
+    ],
+    "url": "https://github.com/duckling2211/ml-nlp-project/pull/13"
+  },
+  "completed_tasks": 13,
+  "total_tasks": 13,
+  "spec_sync": {
+    "capability": "scientific-model-report",
+    "requirements": 3,
+    "scenarios": 6,
+    "status": "verified"
+  },
+  "rubric_status_source": "report/rubric_status.json",
+  "rubric_conformance": "content_complete_minor_items_deferred as recorded by the merged review; no claim that deferred items are resolved",
+  "note": "Report build metadata is preserved as published in PR #13. This record supersedes historical pending-review notes without changing scientific artifacts or the PDF."
+}

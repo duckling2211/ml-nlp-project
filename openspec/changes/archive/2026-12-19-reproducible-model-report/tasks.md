@@ -21,4 +21,4 @@
 
 - [x] 4.1 Build the PDF in the documented environment and inspect every page for Vietnamese glyphs, overflow, captions, tables and references.
 - [x] 4.2 Run evidence/build validation and required checks; verify all frozen artifact and ledger digests remain unchanged.
-- [ ] 4.3 Publish source/PDF/build manifest and a reviewable PR; obtain teammate scientific/layout review and keep any original-rubric conformance gap explicit before final release.
+- [x] 4.3 Publish source/PDF/build manifest and a reviewable PR; obtain teammate scientific/layout review and keep any original-rubric conformance gap explicit before final release.
