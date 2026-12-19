@@ -17,7 +17,7 @@ def report_root(tmp_path):
     paths = set(inventory["sources"])
     paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "report").rglob("*")
                  if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pdf" and "generated" not in p.parts)
-    paths.update(("src/reporting/evidence.py", "api/metrics_evidence.py", "src/data/training_snapshot.py"))
+    paths.update(("src/reporting/evidence.py", "src/reporting/figures.py", "api/metrics_evidence.py", "src/data/training_snapshot.py"))
     for relative in paths:
         target = tmp_path / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -46,7 +46,19 @@ def test_build_without_datasets_weights_or_inference(report_root, monkeypatch):
     monkeypatch.setattr(socket, "create_connection", lambda *a, **kw: pytest.fail("Report attempted network access"))
     before = {p: digest(report_root / p) for p in json.loads((report_root / "report/evidence_sources.json").read_text())["sources"]}
     manifest = build(report_root)
-    assert manifest["pages"] >= 6
+    assert manifest["pages"] >= 3
+    from pypdf import PdfReader
+    first = PdfReader(report_root / "report/model_report.pdf").pages[0]
+    text = first.extract_text()
+    assert "Abstract" in text and "Index Terms" in text
+    # Check actual rendered positions, not just the template's column declaration.
+    body_x = []
+    first.extract_text(visitor_text=lambda t, cm, tm, font, size: body_x.append(cm[4])
+                       if t.strip() and size == 10 else None)
+    assert sum(35 < x < 65 for x in body_x) > 10
+    assert sum(300 < x < 330 for x in body_x) > 10
+    assert all("TeXGyreTermes" in str(font.get_object()["/BaseFont"])
+               for font in first["/Resources"]["/Font"].values())
     assert manifest["inputs"] == before
     assert manifest["inputs"] == {p: digest(report_root / p) for p in before}
     assert {m["id"] for m in manifest["models"]} == {"logreg", "linear_svm", "phobert_weighted"}
@@ -112,7 +124,7 @@ def test_unresolved_citation_rejected(report_root):
 
 
 def test_modified_font_rejected(report_root):
-    font = report_root / "report/fonts/DejaVuSans.ttf"
+    font = report_root / "report/fonts/texgyretermes-regular.otf"
     font.write_bytes(font.read_bytes() + b" ")
     with pytest.raises(ValueError, match="font digest mismatch"):
         build(report_root)

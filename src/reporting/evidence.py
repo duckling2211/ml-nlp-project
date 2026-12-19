@@ -107,7 +107,7 @@ def assemble(root):
     curves = rows("artifacts/experiments/linear_learning_curves.csv")
     if any(r["run_id"] != linear["run_id"] or int(r["dev_size"]) != phobert["n_dev"] for r in curves):
         raise ValueError("Learning curve run/population mismatch")
-    return {"models": models, "splits": splits,
+    return {"models": models, "splits": splits, "epochs": epochs, "curves": curves,
             "architecture": rows("docs/tables/model_architecture_specs.csv"),
             "profile": profile, "linear": linear["winners"], "phobert": phobert,
             "examples": examples, "evaluation_id": report["evaluation_id"],

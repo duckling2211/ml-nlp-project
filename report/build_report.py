@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from src.reporting.evidence import assemble, digest
+from src.reporting.figures import plot_panels
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,12 +20,12 @@ def validate_pdf(path, root=ROOT):
     reader = PdfReader(path)
     text = "\n".join(page.extract_text() for page in reader.pages)
     sections = json.loads((Path(root) / "report/rubric_status.json").read_text(encoding="utf-8"))["sections"]
-    for title in sections + ["Tài liệu tham khảo", "BẢN THẢO", "Trịnh Tấn Phát"]:
-        if title not in text:
+    for title in sections + ["Tài liệu tham khảo", "Abstract", "Index Terms", "Trịnh Tấn Phát"]:
+        if title.casefold() not in text.casefold():
             raise ValueError(f"Missing PDF content: {title}")
     if "\ufffd" in text or "??" in text:
         raise ValueError("Unresolved reference or replacement glyph in PDF")
-    if not 6 <= len(reader.pages) <= 25:
+    if not 3 <= len(reader.pages) <= 12:
         raise ValueError("Unexpected report page count")
     return len(reader.pages)
 
@@ -44,6 +45,7 @@ def build(root=ROOT):
     generated = folder / "generated"
     generated.mkdir(exist_ok=True)
     write_json(generated / "data.json", evidence)
+    panels = plot_panels(evidence, generated)
     output = folder / "model_report.pdf"
     # A constant timestamp and bundled fonts remove host clock/font dependencies.
     try:
@@ -55,19 +57,21 @@ def build(root=ROOT):
     if warnings:
         raise ValueError(f"Typst compilation warnings: {warnings}")
     pages = validate_pdf(output, root)
-    local = ["report/main.typ", "report/references.bib", "report/build_report.py",
+    local = ["report/main.typ", "report/references.bib", "report/build_report.py", "src/reporting/figures.py",
              "src/reporting/evidence.py", "api/metrics_evidence.py", "src/data/training_snapshot.py",
              "report/evidence_sources.json", "report/rubric_status.json", "report/requirements.txt", "report/font_hashes.json"]
     local += [p.relative_to(root).as_posix() for p in sorted((folder / "fonts").iterdir()) if p.is_file()]
     manifest = {"schema_version": 1, "build_timestamp_utc": "2026-12-19T00:00:00Z",
-                "tools": {name: importlib.metadata.version(name) for name in ("typst", "pypdf", "numpy")},
-                "font_policy": "Bundled DejaVu Sans; system fonts disabled",
+                "tools": {name: importlib.metadata.version(name) for name in ("typst", "pypdf", "numpy", "matplotlib")},
+                "layout": "IEEE conference A4, two columns, Times-compatible 10 pt; Typst implementation",
+                "font_policy": "Bundled TeX Gyre Termes 2.004; system fonts disabled",
                 "inputs": evidence["sources"], "build_sources": {p: digest(root / p) for p in local},
                 "evaluation_id": evidence["evaluation_id"],
                 "models": [{k: m[k] for k in ("id", "model_version", "training_snapshot_id", "decision_rule")} for m in evidence["models"]],
                 "claim_sources": evidence["claim_sources"], "excluded": evidence["excluded"],
                 "limitations": evidence["limitations"], "pages": pages,
                 "outputs": {"report/model_report.pdf": digest(output), "report/generated/data.json": digest(generated / "data.json")}}
+    manifest["outputs"].update({p.relative_to(root).as_posix(): digest(p) for p in panels})
     # Revalidate sources after compilation; compilation must have no side effects on evidence.
     if assemble(root) != evidence:
         raise ValueError("Report evidence changed during build")

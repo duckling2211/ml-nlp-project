@@ -4,9 +4,11 @@
   "tools": {
     "typst": "0.15.2",
     "pypdf": "7.4.1",
-    "numpy": "2.5.5"
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
   },
-  "font_policy": "Bundled DejaVu Sans; system fonts disabled",
+  "layout": "IEEE conference A4, two columns, Times-compatible 10 pt; Typst implementation",
+  "font_policy": "Bundled TeX Gyre Termes 2.004; system fonts disabled",
   "inputs": {
     "docs/tables/data_split_stats.csv": "722a17028b5355134a18fb37a05eefa35690d206d02cc1f01a8ece12473bb555",
     "docs/tables/model_architecture_specs.csv": "10b700462b8962467887ef1f23ebfc5e21de0bd4eae6c077a979d678143c5605",
@@ -32,20 +34,23 @@
     "docs/figures/confusion_matrix_test.png": "c412b453ca8c466a43133aee5c3fd48b72f52db7ac5ee283a4cc1e8e5df879bf"
   },
   "build_sources": {
-    "report/main.typ": "eb8c7deb41be3ee89f9cd4d10ab99368834c126de232a8b9f9b904f4e0d22f38",
+    "report/main.typ": "12615e9c9af07ed9b92b42c4a6e316ba81317b7b0e89c0facb41bf384b0396b2",
     "report/references.bib": "df1284918993c631ebf1458ad00333619e2f8b732ebf2e161f56e784aef3df79",
-    "report/build_report.py": "075d13f4d0ad988f8a27d21917177976e5102b39b7cd6aacfd9ad804fa32e408",
-    "src/reporting/evidence.py": "483d439aa44785a2c335e7215ace0c40681c4541b2e894a8e3117b879511e96e",
+    "report/build_report.py": "5a11c90d3e06e2935fe0e06e91a7820c0ed82b9968b7a378d59c45d0ead77278",
+    "src/reporting/figures.py": "2cc3d3093c0ea3fde55a586429c1917c3a88b38b6202a4bd921721e3c7def7ef",
+    "src/reporting/evidence.py": "cc98533d66b287495178aa9c7c6f3a3171937fe67893ef0865e7981da00e823b",
     "api/metrics_evidence.py": "82783a32ad06fcfb2051c13f08e87ef016e2dbc44d3f8401824c022298b1f801",
     "src/data/training_snapshot.py": "f17262ffdc1a089f73b46cf3e967eff0b80633d4d6f1cc8e501612e55d495ab9",
     "report/evidence_sources.json": "ee3d5ce5e35dbbd6975b386018bad93fe8fa589418139d24863106908f699f36",
-    "report/rubric_status.json": "e6abcdddf606a8ec1b40d1420cfad8f18e8c17f1c170e766146d777dcf20216c",
+    "report/rubric_status.json": "127899c2a7708163650843c028d53c1cb9297a6f462ad66616457f8c23b6934d",
     "report/requirements.txt": "d814d230b2992f70f6a8237d81318bd925ae95dce3b763921121f182dcb1481e",
-    "report/font_hashes.json": "d5381d863f88e4d1acc7eee8be53d71e4f5705c3aea78d37d313f5a10d82fd2c",
-    "report/fonts/DejaVuSans-Bold.ttf": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167",
-    "report/fonts/DejaVuSans-Oblique.ttf": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213",
-    "report/fonts/DejaVuSans.ttf": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
-    "report/fonts/LICENSE_DEJAVU": "a6ed0d41ebee3ca53d22f4d55be20d64291a4f5fa8e303468839993343a830eb"
+    "report/font_hashes.json": "b62552358051fe01ef8ed819d3638ac9626e961037e2c8a5a173b6bd5709cd76",
+    "report/fonts/GUST-FONT-LICENSE.txt": "e120f067589d589a9fa436db09940bd2e03b477cf29b15443c6f87d3861f734b",
+    "report/fonts/README.md": "28028d61e37055db7e9e30b90351d5ee5e8c0a83a39c01a36d88c65a02253b1e",
+    "report/fonts/texgyretermes-bold.otf": "2fb3e952065fa153c7e4e64e04b98b9d79225739b6025aa3f0f0782d299ff61e",
+    "report/fonts/texgyretermes-bolditalic.otf": "1bf6af99cb0e26c12951317032d79b96ae009551e59ccf02a5b24f325ecfec87",
+    "report/fonts/texgyretermes-italic.otf": "6dd103a1672e50568cd2f8a706ccd48443d44d7d073a59d2286f4e6f746575d6",
+    "report/fonts/texgyretermes-regular.otf": "cc3fe7c707b81428d23d54df3eadd9228a2bf6a4d43125d94df56f5f63134659"
   },
   "evaluation_id": "T3.1-LOCKED-TEST-20261211T023911Z",
   "models": [
@@ -114,9 +119,11 @@
     "No new bootstrap intervals or statistical significance claims are certified.",
     "Peer scientific/layout review pending."
   ],
-  "pages": 11,
+  "pages": 4,
   "outputs": {
-    "report/model_report.pdf": "0e5b551ee17186983f3871afcf30de6e03a239aaee33f530b5ab876d71286a74",
-    "report/generated/data.json": "bac955884879049c15af45fb55707d9fd4aa9f660f124f1b99d90aee9a17ebf2"
+    "report/model_report.pdf": "fd15698d6ca418fb58c1f2e3df676d328941a5c210390c2d30b72f600e6424c8",
+    "report/generated/data.json": "1b955b5cc66dae4bcc73e47c2230cdb50d7eab70ba859aa7bc3e0e58f75bed4c",
+    "report/generated/classical_curves.svg": "c0af2d812b4d63982e03853bb10af851b159ff97c73df728d4dace7671f65fda",
+    "report/generated/phobert_curves.svg": "5199d3573b36b538317cba964ed5577bac4fa98df061a148d0e1f2c07c3a455d"
   }
 }

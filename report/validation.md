@@ -10,9 +10,11 @@
   missing/modified evidence, model thresholds, selected error labels, epoch
   consistency, forbidden inputs, unresolved references and modified fonts.
 - `openspec validate reproducible-model-report --strict`: passed.
-- PDF build: **11 pages**, no Typst errors or warnings. All pages rendered via
+- PDF build: **4 pages**, no Typst errors or warnings. IEEE conference A4 two-column layout with bundled Times-compatible serif. All pages rendered via
   Poppler and visually inspected; Vietnamese glyphs, figure captions below,
-  table titles/units above, references and margins checked. Curves were also
+  table titles/units above, references and margins checked. Abstract and Index Terms appear on the first
+  page; rendered text positions verify both columns, and font resources verify
+  the bundled Termes family. Curves were also
   inspected at full page resolution; they remain available as original PNGs
   for closer examination.
 - Frozen preservation: all **48 tracked** paths in the captured artifact/data/

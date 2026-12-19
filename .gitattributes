@@ -7,3 +7,4 @@ data/**/*.txt -text
 # Report exports and bundled fonts must retain exact binary bytes
 report/*.pdf -text -diff
 report/fonts/*.ttf -text -diff
+report/fonts/*.otf -text -diff

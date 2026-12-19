@@ -12,5 +12,6 @@
     "Cấu hình huấn luyện",
     "Kết quả thực nghiệm",
     "Thảo luận và phân tích lỗi"
-  ]
+  ],
+  "presentation_format": "IEEE conference A4: two columns, 10 pt Times-compatible serif, Roman section/table numbers, IEEE numerical references"
 }

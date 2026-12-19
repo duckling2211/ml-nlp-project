@@ -28,3 +28,7 @@ Use the six-part rubric already supplied by the user as the build baseline. Crea
 ## Migration Plan
 
 Create a task branch from current develop, inventory approved evidence and capture frozen hashes. Add source/data adapter/build instructions, assemble and validate the draft PDF, then obtain scientific/layout review before release. Keep report build separate from inference/test-evaluation commands. Rollback removes report-generation additions without changing source artifacts, models or serving behavior.
+
+## User amendment: IEEE presentation
+
+The user requested an IEEE rewrite after reviewing the initial draft. Use an IEEE conference A4 two-column article with a full-width title/authors, 10 pt Times-compatible TeX Gyre Termes 2.004, Abstract and Index Terms, Roman main sections and table numbers, lettered subsections, restrained tables and IEEE numerical references. Preserve all evidence checks; move operational/draft-status notes to accompanying documentation. Regenerate compact publication panels only from pinned CSV logs, without running models. The implementation remains Typst and does not claim to use the IEEEtran LaTeX class.
