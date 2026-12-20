@@ -13,4 +13,10 @@
 - Frozen preservation: read-only check only; no changes to `locked_test_preds.*`, `test_locked_metrics.json`, `test_evaluation_ledger.json`, `configs/inference.json`, or `models/registry/v1.0.0/*`; no retraining, new test inference, or test-threshold tuning.
 - Clean-tree provenance: `appendix_v1_summary.json` was regenerated directly from clean commit `97aa39f` and records `working_tree_dirty: false`; all input SHA-256 digests and `script_sha256` are pinned inside the JSON and verified by `src/reporting/evidence.py`.
 
-Pending: visual inspection of the rendered Appendix A pages and teammate PR #14 review/merge (plus dedicated follow-up PR for PhoBERT black-box XAI with full provenance).
+Closure — 2026-12-19: PR #13 received APPROVED review (duckling2211, “LGTM”)
+and merged as `fc5d9db2c134080e19a50343b6e513e5162d202f`. Ubuntu and Windows
+checks passed on the final PR head. Task 4.3 is complete. The merged review
+records `ml-model_3.pdf` as available/reviewed with content complete and minor
+items deferred (`report/rubric_status.json`); those deferred items remain explicit.
+Earlier local test/layout notes above describe their recorded verification run.
+No scientific artifact or PDF was changed by spec sync/archive.
