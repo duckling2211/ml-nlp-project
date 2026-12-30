@@ -46,3 +46,7 @@ artifacts/experiments/phobert_sensitivity_probs.npz
 *.bin
 *.pt
 *.pth
+
+# Local teacher feedback app database & scratch dumps
+artifacts/app/*.db
+repo_inspect.txt

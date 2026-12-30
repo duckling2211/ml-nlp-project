@@ -1,0 +1,153 @@
+==================================================================================
+EXPERIMENT 1: 7-ASPECT OVERLAP & CO-OCCURRENCE AUDIT (n=2000, model=logreg, 10.8s)
+==================================================================================
+Coverage: 1547/2000 reviews (77.3%) matched >=1 aspect.
+Multi-aspect single clauses: 289/3379 clauses (8.6%).
+
+1A. Per-Aspect Distribution (review-level mentions & clause polarity):
+  Aspect                   Docs  Pos(+)  Neu(~)  Neg(-)
+  Kỹ năng giảng dạy         725     502      15     219
+  Kinh nghiệm                51      40       0      11
+  Hành vi                   853     754       4     100
+  Bài tập                   217      70      15     139
+  Chấm điểm                  58      14       2      44
+  Cung cấp tài liệu          83      30       0      53
+  Kiến thức                 166     121       3      43
+
+1B. Top Aspect Pairs — Same-Clause Collisions & Signed Co-Occurrence:
+  Pair (X + Y)                         Clause [+]&[+] [-]&[-]   Opp   Jacc maxP(Y|X)
+  Hành vi + Kỹ năng giảng dạy             117     270      10    15  0.230     0.407
+  Kiến thức + Kỹ năng giảng dạy            46      49      16     5  0.088     0.434
+  Bài tập + Kỹ năng giảng dạy              27      20      20     4  0.053     0.217
+  Cung cấp tài liệu + Kỹ năng giảng dạy     21       8      18     3  0.036     0.337
+  Hành vi + Kiến thức                      17      56       3     5  0.065     0.373
+  Bài tập + Hành vi                        16      11      15     4  0.031     0.147
+  Kinh nghiệm + Kỹ năng giảng dạy          16      19       2     0  0.028     0.412
+  Bài tập + Kiến thức                      15      12       9     0  0.058     0.127
+  Bài tập + Cung cấp tài liệu              12       3      11     2  0.056     0.193
+  Bài tập + Chấm điểm                       9       1      12     2  0.062     0.276
+  Kiến thức + Cung cấp tài liệu             6       6       2     3  0.046     0.133
+  Hành vi + Cung cấp tài liệu               6      13       5     1  0.021     0.229
+
+1C. Top Keyword-Pair Collisions Inside the SAME Clause:
+  [  63x] Hành vi ('nhiệt tình')  <-->  Kỹ năng giảng dạy ('dạy nhiệt tình')
+  [  30x] Kiến thức ('kiến thức')  <-->  Kỹ năng giảng dạy ('truyền đạt')
+  [  17x] Hành vi ('nhiệt tình')  <-->  Kỹ năng giảng dạy ('dễ hiểu')
+  [  10x] Bài tập ('bài tập')  <-->  Kiến thức ('kiến thức')
+  [   8x] Kinh nghiệm ('thực tế')  <-->  Kỹ năng giảng dạy ('ví dụ')
+  [   7x] Hành vi ('nhiệt tình')  <-->  Kiến thức ('kiến thức')
+  [   6x] Bài tập ('bài tập')  <-->  Kỹ năng giảng dạy ('ví dụ')
+  [   5x] Hành vi ('nhiệt tình')  <-->  Kỹ năng giảng dạy ('dạy dễ hiểu')
+  [   5x] Bài tập ('bài tập')  <-->  Kỹ năng giảng dạy ('dễ hiểu')
+  [   4x] Bài tập ('bài tập')  <-->  Cung cấp tài liệu ('slide')
+  [   4x] Kiến thức ('kiến thức')  <-->  Kỹ năng giảng dạy ('phương pháp')
+  [   3x] Hành vi ('nhiệt tình')  <-->  Kỹ năng giảng dạy ('dạy hay')
+
+1D. Sample Colliding Clauses (Top 5 Pairs):
+  * Hành vi + Kỹ năng giảng dạy (same_clause=117, max_cond=0.407):
+      - "thầy dạy nhiệt tình"
+      - "thầy dạy hay và rất nhiệt tình"
+      - "giảng dạy nhiệt tình"
+  * Kiến thức + Kỹ năng giảng dạy (same_clause=46, max_cond=0.434):
+      - "thầy dạy hay nhiệt tình phương pháp tiếp cận kiến thức tốt"
+      - "truyền đạt kiến thức chưa thực sự tốt"
+      - "cô truyền đạt kiến thức không tốt cách truyền đạt giống như là đọc thơ và nó rất buồn ngủ"
+  * Bài tập + Kỹ năng giảng dạy (same_clause=27, max_cond=0.217):
+      - "thầy giảng bài tập chưa hay"
+      - "giảng viên chỉ đọc lướt qua slide bài giảng rồi giao bài tập"
+      - "hi vọng giảng viên đưa ra những ví dụ cụ thể để sinh viên nắm được những điều cơ bản trước khi giải bài tập"
+  * Cung cấp tài liệu + Kỹ năng giảng dạy (same_clause=21, max_cond=0.337):
+      - "thầy vừa dạy slide tiếng anh vừa dịch sang tiếng việt kế bên câu tiếng anh để khi về nhà tụi em đọc lại dễ hiểu hơn"
+      - "giảng viên chỉ đọc lướt qua slide bài giảng rồi giao bài tập"
+      - "giáo trình giảng dạy hay và phù hợp"
+  * Hành vi + Kiến thức (same_clause=17, max_cond=0.373):
+      - "thầy dạy hay nhiệt tình phương pháp tiếp cận kiến thức tốt"
+      - "giảng viên nên đảm bảo lên lớp đúng giờ và cập nhật bài giảng lên hệ thống moodle thường xuyên hơn"
+      - "giảng viên nhiệt tình và tận tâm trong việc giúp sinh viên nắm được kiến thức"
+
+1E. Heuristic Merge vs. Keyword-Cleanup Verdict:
+  [KEYWORD CLEANUP] Hành vi + Kỹ năng giảng dạy: high same-clause co-trigger (117) but low overall Jaccard (0.23) -> likely overlapping keywords rather than identical concepts.
+  [KEYWORD CLEANUP] Kiến thức + Kỹ năng giảng dạy: high same-clause co-trigger (46) but low overall Jaccard (0.09) -> likely overlapping keywords rather than identical concepts.
+
+==================================================================================
+EXPERIMENT 2: WORD CLOUD CONVERGENCE & DOMINANCE AUDIT (model=logreg, evaluated=225, 3.7s)
+==================================================================================
+Comparing CURRENT raw sum(contrib) vs. PROPOSED per-review L1-normalized sum(contrib / sum_r).
+Metrics: MaxRevShare = share of total weight from the single loudest review (lower = fairer);
+         Singleton%  = % of top-15 tags that appeared only once (lower = better convergence);
+         HalfJacc    = Jaccard overlap between two independent halves of the reviews (higher = more stable).
+
+--- Class: Tich cuc (2) (available predicted reviews = 99) ---
+     N | [RAW] MaxRev  Singl% Top1->Top10 | [NORM] MaxRev  Singl% Top1->Top10
+     1 |       100.0%     80%      39.77x |        100.0%     80%      39.77x
+     5 |        27.0%     60%       3.75x |         20.0%     60%       5.44x
+    10 |        15.1%     13%       3.40x |         10.0%     27%       2.71x
+    20 |         9.4%     27%       3.92x |          5.0%     20%       3.60x
+    40 |         4.7%      7%       6.94x |          2.5%      0%       5.81x
+    60 |         3.2%      0%       5.31x |          1.7%      0%       4.41x
+  Split-half Top-15 Jaccard (n=49 vs 49): RAW=0.579 | NORM=0.429
+  Top-8 [RAW ]: nhiệt tình(40x), hay(25x), tốt(18x), tận tâm(19x), dễ(22x), dễ hiểu(20x), tận tình(11x), hiểu(22x)
+  Top-8 [NORM]: nhiệt tình(40x), hay(25x), tốt(18x), tận tâm(19x), dễ(22x), dễ hiểu(20x), tận tình(11x), hiểu(22x)
+
+--- Class: Tieu cuc (0) (available predicted reviews = 101) ---
+     N | [RAW] MaxRev  Singl% Top1->Top10 | [NORM] MaxRev  Singl% Top1->Top10
+     1 |       100.0%    100%      10.81x |        100.0%    100%      10.81x
+     5 |        26.7%     73%       7.08x |         20.0%     73%       7.10x
+    10 |        14.0%     33%       6.94x |         10.0%     27%       7.48x
+    20 |         8.1%     13%      13.41x |          5.0%      7%      13.96x
+    40 |         4.4%      0%       9.83x |          2.5%      7%      10.95x
+    60 |         3.1%      0%      12.80x |          1.7%      0%      10.08x
+   100 |         1.9%      7%      13.52x |          1.0%      0%      14.37x
+  Split-half Top-15 Jaccard (n=50 vs 50): RAW=0.304 | NORM=0.304
+  Top-8 [RAW ]: không(31x), chưa(20x), khó(20x), ít(10x), hơn(12x), cần(8x), khó hiểu(8x), mong(9x)
+  Top-8 [NORM]: không(31x), chưa(20x), khó(20x), ít(10x), hơn(12x), cần(8x), slide(7x), khó hiểu(8x)
+
+--- Class: Trung tinh (1) (available predicted reviews = 25) ---
+     N | [RAW] MaxRev  Singl% Top1->Top10 | [NORM] MaxRev  Singl% Top1->Top10
+     1 |       100.0%    100%       3.68x |        100.0%    100%       3.68x
+     5 |        23.2%     87%       7.22x |         20.0%     87%       6.89x
+    10 |        13.0%     73%       4.16x |         11.1%     73%       4.21x
+    20 |         6.8%     47%       3.19x |          5.3%     47%       3.58x
+  Split-half Top-15 Jaccard (n=12 vs 12): RAW=0.071 | NORM=0.071
+  Top-8 [RAW ]: truyền đạt(5x), đều đặn(1x), phong thái(1x), giảng dạy(3x), giảng bài(2x), chương trình giảng dạy(1x), có nhiều bài tập(1x), giảng(2x)
+  Top-8 [NORM]: truyền đạt(5x), giảng dạy(3x), phong thái(1x), đều đặn(1x), giảng bài(2x), về giảng dạy(1x), chương trình giảng dạy(1x), cho nhiều(2x)
+
+==================================================================================
+EXPERIMENT 2: WORD CLOUD CONVERGENCE & DOMINANCE AUDIT (model=phobert_weighted, evaluated=85, 96.0s)
+==================================================================================
+Comparing CURRENT raw sum(contrib) vs. PROPOSED per-review L1-normalized sum(contrib / sum_r).
+Metrics: MaxRevShare = share of total weight from the single loudest review (lower = fairer);
+         Singleton%  = % of top-15 tags that appeared only once (lower = better convergence);
+         HalfJacc    = Jaccard overlap between two independent halves of the reviews (higher = more stable).
+
+--- Class: Tich cuc (2) (available predicted reviews = 31) ---
+     N | [RAW] MaxRev  Singl% Top1->Top10 | [NORM] MaxRev  Singl% Top1->Top10
+     1 |       100.0%     67%     473.70x |        100.0%     67%     473.70x
+     5 |        74.6%     80%     473.70x |         20.0%     67%       2.93x
+    10 |        68.6%     73%     220.79x |         10.0%     40%       2.94x
+    20 |        61.1%     60%     159.13x |          5.3%     33%       2.89x
+    30 |        51.8%     60%       9.51x |          3.4%     40%       2.55x
+  Split-half Top-15 Jaccard (n=15 vs 15): RAW=0.034 | NORM=0.200
+  Top-8 [RAW ]: giúp(6x), biết(2x), dễ hiểu(6x), thoải mái(1x), thoải mái về(1x), biết mạch(1x), giúp em(1x), ôn tập kiến thức(1x)
+  Top-8 [NORM]: nhiệt tình(10x), dễ hiểu(6x), tận tình(4x), hay(7x), thực hành(1x), nhiệt tình giải thích(1x), giúp(6x), dạy(10x)
+
+--- Class: Tieu cuc (0) (available predicted reviews = 31) ---
+     N | [RAW] MaxRev  Singl% Top1->Top10 | [NORM] MaxRev  Singl% Top1->Top10
+     1 |       100.0%     80%       7.07x |        100.0%     80%       7.07x
+     5 |        33.4%     87%    1217.58x |         20.0%     87%       2.21x
+    10 |        25.1%     73%       2.06x |         10.0%     67%       3.83x
+    20 |        15.5%     60%       2.95x |          5.0%     53%       3.19x
+    30 |        15.0%     53%       3.71x |          3.3%     60%       4.09x
+  Split-half Top-15 Jaccard (n=15 vs 15): RAW=0.071 | NORM=0.154
+  Top-8 [RAW ]: không(12x), chưa(3x), khó(6x), hơi khó(3x), giống(2x), phong cách(2x), hơn(7x), kém khó(1x)
+  Top-8 [NORM]: không(12x), hơi khó(3x), chưa(3x), kém khó(1x), mong(4x), bài nhiều(1x), lại dạy(1x), khó(6x)
+
+--- Class: Trung tinh (1) (available predicted reviews = 23) ---
+     N | [RAW] MaxRev  Singl% Top1->Top10 | [NORM] MaxRev  Singl% Top1->Top10
+     1 |       100.0%    100%      15.45x |        100.0%    100%      15.45x
+     5 |        79.7%    100%       8.04x |         25.0%    100%       7.69x
+    10 |        33.8%     87%       3.64x |         12.5%     87%       4.51x
+    20 |        27.9%     87%       4.44x |          5.6%     73%       2.65x
+  Split-half Top-15 Jaccard (n=11 vs 11): RAW=0.034 | NORM=0.034
+  Top-8 [RAW ]: không(7x), nói(2x), không học(1x), có vẻ(1x), dạy không(1x), nhàm chán(1x), hiền(1x), thấy dễ(1x)
+  Top-8 [NORM]: không(7x), bài tập(2x), khi học(1x), bài học(1x), còn hơi(1x), có chỗ(1x), năm trước(1x), điểm nội dung(1x)

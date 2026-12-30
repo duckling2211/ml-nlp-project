@@ -15,6 +15,8 @@ from fastapi.responses import HTMLResponse, Response
 from api.schemas import MAX_BATCH_ROWS, MAX_TEXT_LENGTH, PredictRequest, MetricsResponse
 from api.metrics_evidence import recorded_metrics
 from api.router_inference import router as inference_router
+from api.router_demo import router as demo_router
+from api.demo_db import DEFAULT_DEMO_DB_PATH, DemoStore
 
 from src.explain.attributor import explain_linear
 from src.models.inference_contract import (neutral_predictions, temperature_probabilities,
@@ -23,9 +25,21 @@ from src.models.inference_contract import (neutral_predictions, temperature_prob
 ROOT_DIR = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = ROOT_DIR / "configs" / "inference.json"
 WEB_INDEX = ROOT_DIR / "web" / "index.html"
+WEB_DEMO = ROOT_DIR / "web" / "demo.html"
 
 LABEL_VI = {0: "Tiêu cực", 1: "Trung tính", 2: "Tích cực"}
 LABEL_EN = {0: "negative", 1: "neutral", 2: "positive"}
+MAX_OCCLUSION_UNITS = 24
+
+_ANALYZER_BACK_BAR = (
+    '<div style="background:#fff;border-bottom:1px solid #dde3ec;padding:10px 20px;'
+    'display:flex;align-items:center;justify-content:space-between;font-family:\"Segoe UI\",system-ui,sans-serif;">'
+    '<a href="/" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;'
+    'background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:6px 14px;border-radius:8px;'
+    'font-weight:600;font-size:0.9rem;">&larr; Quay lại Diễn đàn Demo</a>'
+    '<span style="color:#5a677d;font-size:0.85rem;">Công cụ phân tích đơn lẻ &amp; hàng loạt CSV</span>'
+    '</div>'
+)
 
 
 def _apply_neutral_threshold(probs: np.ndarray, tau_neutral: float) -> int:
@@ -41,31 +55,89 @@ def _normalized_entropy(probs: np.ndarray) -> float:
     return float(-np.sum(p * np.log(p)) / np.log(3.0))
 
 
+def _segment_vi_units(text: str) -> list[str]:
+    """Segment Vietnamese compound words via pyvi and strip punctuation tokens."""
+    import re
+    try:
+        from pyvi import ViTokenizer
+        seg = ViTokenizer.tokenize(text)
+        raw_units = [u.replace("_", " ") for u in seg.split()]
+    except Exception:
+        raw_units = text.split()
+    cleaned = []
+    for u in raw_units:
+        tok = re.sub(r"^[\W_]+|[\W_]+$", "", u, flags=re.UNICODE).strip()
+        if tok:
+            cleaned.append(tok)
+    return cleaned
+
+
 def _explain_phobert_occlusion(predictor: Any, text: str, target_class: int, top_k: int) -> dict[str, Any]:
-    words = text.split()
-    if len(words) <= 1:
+    """1..2 pyvi-unit phrase occlusion (each pyvi unit is already a Vietnamese compound word)."""
+    all_units = _segment_vi_units(text)
+    truncated = len(all_units) > MAX_OCCLUSION_UNITS
+    units = all_units[:MAX_OCCLUSION_UNITS]
+    if len(units) <= 1:
         return {
             "status": "ok",
-            "method": "leave_one_token_out_occlusion",
+            "method": "ngram_phrase_occlusion_1_to_2",
             "score_space": "target_class_probability_delta",
-            "note": "Single-token input; occlusion delta is not applicable.",
+            "note": "Single-unit input; occlusion delta is not applicable.",
+            "truncated_for_occlusion": False,
             "contributions": [],
         }
-    base_res = predictor.predict([text])[0]
+
+    eval_text = " ".join(units) if truncated else text
+    base_res = predictor.predict([eval_text])[0]
     cls_key = LABEL_EN[target_class]
     base_p = float(base_res["probabilities"][cls_key])
-    variants = [" ".join(words[:i] + words[i + 1 :]) for i in range(len(words))]
+
+    spans: list[tuple[int, int, str]] = []
+    variants: list[str] = []
+    # 1..2 pyvi units = 1..4 Vietnamese syllables (avoids non-repeating 5..6 syllable fragments)
+    max_n = min(2, len(units))
+    for n in range(1, max_n + 1):
+        for i in range(len(units) - n + 1):
+            if n == len(units):
+                continue
+            phrase = " ".join(units[i : i + n])
+            spans.append((i, n, phrase))
+            variants.append(" ".join(units[:i] + units[i + n :]))
+
+    if not variants:
+        return {
+            "status": "ok",
+            "method": "ngram_phrase_occlusion_1_to_2",
+            "score_space": "target_class_probability_delta",
+            "note": "No valid occlusion spans.",
+            "truncated_for_occlusion": truncated,
+            "contributions": [],
+        }
+
     var_res = predictor.predict(variants)
     deltas = []
-    for idx_tok, (tok, res) in enumerate(zip(words, var_res)):
+    for (idx_tok, n_gram, phrase), res in zip(spans, var_res):
         delta = base_p - float(res["probabilities"][cls_key])
-        deltas.append({"feature": f"{tok} [pos={idx_tok}]", "contribution": round(delta, 6)})
-    deltas.sort(key=lambda item: (-abs(item["contribution"]), item["feature"]))
+        # Mildly favor concise 1-unit compound words so reusable tokens rank cleanly unless a 2-unit phrase adds clear signal
+        rank_weight = 1.0 if n_gram == 1 else 0.78
+        deltas.append({
+            "feature": f"{phrase} [pos={idx_tok}]",
+            "contribution": round(delta, 6),
+            "_rank_score": abs(delta) * rank_weight,
+        })
+    deltas.sort(key=lambda item: (-item["_rank_score"], item["feature"]))
+    for d in deltas:
+        d.pop("_rank_score", None)
+
+    note = "Exploratory occlusion: P(y=c | x) - P(y=c | x without 1..2-unit phrase). Non-additive contextual attribution."
+    if truncated:
+        note += f" Evaluated on first {MAX_OCCLUSION_UNITS} segmented units to match PhoBERT's 48-subword window."
     return {
         "status": "ok",
-        "method": "leave_one_token_out_occlusion",
+        "method": "ngram_phrase_occlusion_1_to_2",
         "score_space": "target_class_probability_delta",
-        "note": "Measures P(y=c | x) - P(y=c | x without token i). Non-additive contextual attribution.",
+        "note": note,
+        "truncated_for_occlusion": truncated,
         "contributions": deltas[:top_k],
     }
 
@@ -122,8 +194,6 @@ class ModelHub:
                 self.models[mid] = model
                 info["available"] = True
             except Exception as exc:
-                # Individual dependency, resource and deserialization failures must
-                # not take down another valid model. Never retry on the network.
                 info["unavailable_reason"] = f"{type(exc).__name__}: {exc}"
 
     def _check_resources(self, spec):
@@ -199,7 +269,7 @@ class ModelHub:
                 "needs_human_review": bool(abstain_threshold is not None and entropy > abstain_threshold),
                 "decision_probabilities": as_dict(probs),
                 "uncertainty_probabilities": as_dict(probs_cal),
-                "probabilities": as_dict(probs_cal),  # Backward-compatible UI alias, same space as confidence.
+                "probabilities": as_dict(probs_cal),
             },
             "explanation": explanation,
             "latency_ms": round((time.perf_counter() - t0) * 1000, 3),
@@ -233,22 +303,36 @@ class ModelHub:
                 "error_count": len(rows) - successes, "results": rows}
 
 
-def create_app(*, hub=None, hub_factory=ModelHub, metrics_config_path=None):
+def create_app(*, hub=None, hub_factory=ModelHub, metrics_config_path=None, demo_db_path=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.hub = hub if hub is not None else hub_factory()
+        app.state.demo_store = DemoStore(demo_db_path or DEFAULT_DEMO_DB_PATH)
         yield
 
-    app = FastAPI(title="UIT-VSFC Lecturer Sentiment API", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="UIT-VSFC Lecturer Sentiment Demo", version="2.0.0", lifespan=lifespan)
 
     def current_hub():
         return app.state.hub
 
     @app.get("/", response_class=HTMLResponse)
-    def serve_ui():
+    def serve_demo():
+        if not WEB_DEMO.is_file():
+            raise HTTPException(status_code=404, detail="web/demo.html not found")
+        return HTMLResponse(content=WEB_DEMO.read_text(encoding="utf-8"))
+
+    @app.get("/analyzer", response_class=HTMLResponse)
+    def serve_legacy_analyzer():
         if not WEB_INDEX.is_file():
             raise HTTPException(status_code=404, detail="web/index.html not found")
-        return HTMLResponse(content=WEB_INDEX.read_text(encoding="utf-8"))
+        html = WEB_INDEX.read_text(encoding="utf-8")
+        if "<body>" in html:
+            html = html.replace("<body>", "<body>\n" + _ANALYZER_BACK_BAR, 1)
+        return HTMLResponse(content=html)
+
+    @app.get("/demo.js", include_in_schema=False)
+    def demo_script():
+        return Response((ROOT_DIR / "web/demo.js").read_text(encoding="utf-8"), media_type="application/javascript")
 
     @app.get("/batch.js", include_in_schema=False)
     def batch_script():
@@ -257,19 +341,30 @@ def create_app(*, hub=None, hub_factory=ModelHub, metrics_config_path=None):
     @app.get("/api/health")
     def health():
         selected = current_hub()
-        return {"status": "ok" if any(i["available"] for i in selected.model_info.values()) else "degraded",
-                "registry_version": selected.manifest.get("version"),
-                "initialization_error": selected.initialization_error,
-                "available_models": [m for m, i in selected.model_info.items() if i["available"]],
-                "unavailable_models": [m for m, i in selected.model_info.items() if not i["available"]]}
+        return {
+            "status": "ok" if any(i["available"] for i in selected.model_info.values()) else "degraded",
+            "registry_version": selected.manifest.get("version"),
+            "initialization_error": selected.initialization_error,
+            "available_models": [m for m, i in selected.model_info.items() if i["available"]],
+            "unavailable_models": [m for m, i in selected.model_info.items() if not i["available"]],
+        }
 
     @app.get("/api/models")
     def list_models():
         selected = current_hub()
-        default = next((m for m in ("phobert_ens_ls_v2", "phobert_weighted", "logreg", "linear_svm")
-                        if selected.model_info.get(m, {}).get("available")), None)
-        return {"default_model": default, "registry_manifest": selected.manifest,
-                "models": list(selected.model_info.values())}
+        default = next(
+            (
+                m
+                for m in ("phobert_ens_ls_v2", "phobert_weighted", "logreg", "linear_svm")
+                if selected.model_info.get(m, {}).get("available")
+            ),
+            None,
+        )
+        return {
+            "default_model": default,
+            "registry_manifest": selected.manifest,
+            "models": list(selected.model_info.values()),
+        }
 
     @app.get("/metrics", response_model=MetricsResponse)
     @app.get("/api/metrics", response_model=MetricsResponse)
@@ -277,9 +372,9 @@ def create_app(*, hub=None, hub_factory=ModelHub, metrics_config_path=None):
         return recorded_metrics(current_hub(), config_path=metrics_config_path)
 
     app.include_router(inference_router)
+    app.include_router(demo_router)
 
     return app
 
 
-# Model loading happens during ASGI lifespan, never as an import side effect.
 app = create_app()

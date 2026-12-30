@@ -1,0 +1,669 @@
+{
+  "seed": 42,
+  "train_lecturer_total": 8166,
+  "experiment_1_aspects": {
+    "n_samples": 2000,
+    "model_id": "logreg",
+    "coverage_pct": 77.35,
+    "multi_aspect_clause_pct": 8.55,
+    "top_pairs": [
+      {
+        "pair": [
+          "behavior",
+          "teaching_skill"
+        ],
+        "pair_vi": "Hành vi + Kỹ năng giảng dạy",
+        "same_clause": 117,
+        "pos_pos": 270,
+        "neg_neg": 10,
+        "opposite": 15,
+        "doc_cooccur": 295,
+        "jaccard": 0.23,
+        "max_conditional": 0.407,
+        "same_polarity_ratio": 0.949,
+        "examples": [
+          "thầy dạy nhiệt tình",
+          "thầy dạy hay và rất nhiệt tình",
+          "giảng dạy nhiệt tình"
+        ]
+      },
+      {
+        "pair": [
+          "knowledge",
+          "teaching_skill"
+        ],
+        "pair_vi": "Kiến thức + Kỹ năng giảng dạy",
+        "same_clause": 46,
+        "pos_pos": 49,
+        "neg_neg": 16,
+        "opposite": 5,
+        "doc_cooccur": 72,
+        "jaccard": 0.088,
+        "max_conditional": 0.434,
+        "same_polarity_ratio": 0.929,
+        "examples": [
+          "thầy dạy hay nhiệt tình phương pháp tiếp cận kiến thức tốt",
+          "truyền đạt kiến thức chưa thực sự tốt",
+          "cô truyền đạt kiến thức không tốt cách truyền đạt giống như là đọc thơ và nó rất buồn ngủ"
+        ]
+      },
+      {
+        "pair": [
+          "assignments",
+          "teaching_skill"
+        ],
+        "pair_vi": "Bài tập + Kỹ năng giảng dạy",
+        "same_clause": 27,
+        "pos_pos": 20,
+        "neg_neg": 20,
+        "opposite": 4,
+        "doc_cooccur": 47,
+        "jaccard": 0.053,
+        "max_conditional": 0.217,
+        "same_polarity_ratio": 0.909,
+        "examples": [
+          "thầy giảng bài tập chưa hay",
+          "giảng viên chỉ đọc lướt qua slide bài giảng rồi giao bài tập",
+          "hi vọng giảng viên đưa ra những ví dụ cụ thể để sinh viên nắm được những điều cơ bản trước khi giải bài tập"
+        ]
+      },
+      {
+        "pair": [
+          "materials",
+          "teaching_skill"
+        ],
+        "pair_vi": "Cung cấp tài liệu + Kỹ năng giảng dạy",
+        "same_clause": 21,
+        "pos_pos": 8,
+        "neg_neg": 18,
+        "opposite": 3,
+        "doc_cooccur": 28,
+        "jaccard": 0.036,
+        "max_conditional": 0.337,
+        "same_polarity_ratio": 0.897,
+        "examples": [
+          "thầy vừa dạy slide tiếng anh vừa dịch sang tiếng việt kế bên câu tiếng anh để khi về nhà tụi em đọc lại dễ hiểu hơn",
+          "giảng viên chỉ đọc lướt qua slide bài giảng rồi giao bài tập",
+          "giáo trình giảng dạy hay và phù hợp"
+        ]
+      },
+      {
+        "pair": [
+          "behavior",
+          "knowledge"
+        ],
+        "pair_vi": "Hành vi + Kiến thức",
+        "same_clause": 17,
+        "pos_pos": 56,
+        "neg_neg": 3,
+        "opposite": 5,
+        "doc_cooccur": 62,
+        "jaccard": 0.065,
+        "max_conditional": 0.373,
+        "same_polarity_ratio": 0.922,
+        "examples": [
+          "thầy dạy hay nhiệt tình phương pháp tiếp cận kiến thức tốt",
+          "giảng viên nên đảm bảo lên lớp đúng giờ và cập nhật bài giảng lên hệ thống moodle thường xuyên hơn",
+          "giảng viên nhiệt tình và tận tâm trong việc giúp sinh viên nắm được kiến thức"
+        ]
+      },
+      {
+        "pair": [
+          "assignments",
+          "behavior"
+        ],
+        "pair_vi": "Bài tập + Hành vi",
+        "same_clause": 16,
+        "pos_pos": 11,
+        "neg_neg": 15,
+        "opposite": 4,
+        "doc_cooccur": 32,
+        "jaccard": 0.031,
+        "max_conditional": 0.147,
+        "same_polarity_ratio": 0.867,
+        "examples": [
+          "giảng viên thực hành nên quan tâm đến sinh viên nhiều hơn",
+          "không giải đáp thắc mắc hỗ trợ sinh viên khi đang thực hành",
+          "cô hướng dẫn sinh viên và nhận xét về đồ án rất tận tình"
+        ]
+      },
+      {
+        "pair": [
+          "experience",
+          "teaching_skill"
+        ],
+        "pair_vi": "Kinh nghiệm + Kỹ năng giảng dạy",
+        "same_clause": 16,
+        "pos_pos": 19,
+        "neg_neg": 2,
+        "opposite": 0,
+        "doc_cooccur": 21,
+        "jaccard": 0.028,
+        "max_conditional": 0.412,
+        "same_polarity_ratio": 1.0,
+        "examples": [
+          "thầy giảng dạy rất nhiệt tình và chi tiết tường tận cho nhiều ví dụ cụ thể thực tế rất hay",
+          "chi tiết thực tế vào bài học giúp sinh viên hiểu bài hơn",
+          "thầy dạy hay và ứng dụng thực tế"
+        ]
+      },
+      {
+        "pair": [
+          "assignments",
+          "knowledge"
+        ],
+        "pair_vi": "Bài tập + Kiến thức",
+        "same_clause": 15,
+        "pos_pos": 12,
+        "neg_neg": 9,
+        "opposite": 0,
+        "doc_cooccur": 21,
+        "jaccard": 0.058,
+        "max_conditional": 0.127,
+        "same_polarity_ratio": 1.0,
+        "examples": [
+          "thường xuyên cho bài tập về nhà để củng cố kiến thức cho sinh viên",
+          "thường xuyên cho bài tập về nhà giúp sinh viên nắm rõ được kiến thức vững chắc hơn",
+          "một số kiến thức bài tập lại khó hơn nhiều"
+        ]
+      },
+      {
+        "pair": [
+          "assignments",
+          "materials"
+        ],
+        "pair_vi": "Bài tập + Cung cấp tài liệu",
+        "same_clause": 12,
+        "pos_pos": 3,
+        "neg_neg": 11,
+        "opposite": 2,
+        "doc_cooccur": 16,
+        "jaccard": 0.056,
+        "max_conditional": 0.193,
+        "same_polarity_ratio": 0.875,
+        "examples": [
+          "giảng viên chỉ đọc lướt qua slide bài giảng rồi giao bài tập",
+          "giảng viên không cung cấp đủ tài liệu để làm đồ án",
+          "giảng viên nên sử dụng trang moodle để gửi bài tập hay thông báo khẩn học bù ngoài dự kiến"
+        ]
+      },
+      {
+        "pair": [
+          "assignments",
+          "grading"
+        ],
+        "pair_vi": "Bài tập + Chấm điểm",
+        "same_clause": 9,
+        "pos_pos": 1,
+        "neg_neg": 12,
+        "opposite": 2,
+        "doc_cooccur": 16,
+        "jaccard": 0.062,
+        "max_conditional": 0.276,
+        "same_polarity_ratio": 0.867,
+        "examples": [
+          "chấm bài và sửa nhiều bài tập hơn",
+          "chỉ tham gia chấm điểm không giảng dạy trong giờ thực hành của lớp một lần nào",
+          "sau kỳ thi giữa kỳ cấu trúc dữ liệu lý thuyết ( chủ yếu là thi về thuật toán sắp xếp ) thì thầy mới cho làm bài tập về các thuật toán sắp xếp"
+        ]
+      },
+      {
+        "pair": [
+          "knowledge",
+          "materials"
+        ],
+        "pair_vi": "Kiến thức + Cung cấp tài liệu",
+        "same_clause": 6,
+        "pos_pos": 6,
+        "neg_neg": 2,
+        "opposite": 3,
+        "doc_cooccur": 11,
+        "jaccard": 0.046,
+        "max_conditional": 0.133,
+        "same_polarity_ratio": 0.727,
+        "examples": [
+          "giảng viên nên đảm bảo lên lớp đúng giờ và cập nhật bài giảng lên hệ thống moodle thường xuyên hơn",
+          "thầy wzjwz279 nhiệt tình chia sẻ kinh nghiệm kiến thức thực tế thay cho giáo trình môn học nghèo nàn và không cần thiết",
+          "trong khi giáo trình môn học gửi trên moodle không đáp ứng được lượng kiến thức cần thiết"
+        ]
+      },
+      {
+        "pair": [
+          "behavior",
+          "materials"
+        ],
+        "pair_vi": "Hành vi + Cung cấp tài liệu",
+        "same_clause": 6,
+        "pos_pos": 13,
+        "neg_neg": 5,
+        "opposite": 1,
+        "doc_cooccur": 19,
+        "jaccard": 0.021,
+        "max_conditional": 0.229,
+        "same_polarity_ratio": 0.947,
+        "examples": [
+          "giảng viên nên đảm bảo lên lớp đúng giờ và cập nhật bài giảng lên hệ thống moodle thường xuyên hơn",
+          "giảng viên nên sử dụng trang moodle để gửi bài tập hay thông báo khẩn học bù ngoài dự kiến",
+          "thầy wzjwz279 nhiệt tình chia sẻ kinh nghiệm kiến thức thực tế thay cho giáo trình môn học nghèo nàn và không cần thiết"
+        ]
+      }
+    ]
+  },
+  "experiment_2_wordclouds": {
+    "logreg": {
+      "model_id": "logreg",
+      "evaluated": 225,
+      "classes": {
+        "2": {
+          "count": 99,
+          "split_half_jaccard_raw": 0.579,
+          "split_half_jaccard_norm": 0.429,
+          "top_raw": [
+            "nhiệt tình",
+            "hay",
+            "tốt",
+            "tận tâm",
+            "dễ",
+            "dễ hiểu",
+            "tận tình",
+            "hiểu",
+            "dạy",
+            "kỹ"
+          ],
+          "top_norm": [
+            "nhiệt tình",
+            "hay",
+            "tốt",
+            "tận tâm",
+            "dễ",
+            "dễ hiểu",
+            "tận tình",
+            "hiểu",
+            "kỹ",
+            "vui vẻ"
+          ],
+          "curve": [
+            {
+              "n": 1,
+              "raw_max_rev_share": 1.0,
+              "raw_singleton_pct": 80.0,
+              "norm_max_rev_share": 1.0,
+              "norm_singleton_pct": 80.0
+            },
+            {
+              "n": 5,
+              "raw_max_rev_share": 0.2698,
+              "raw_singleton_pct": 60.0,
+              "norm_max_rev_share": 0.2,
+              "norm_singleton_pct": 60.0
+            },
+            {
+              "n": 10,
+              "raw_max_rev_share": 0.1507,
+              "raw_singleton_pct": 13.3,
+              "norm_max_rev_share": 0.1,
+              "norm_singleton_pct": 26.7
+            },
+            {
+              "n": 20,
+              "raw_max_rev_share": 0.0936,
+              "raw_singleton_pct": 26.7,
+              "norm_max_rev_share": 0.05,
+              "norm_singleton_pct": 20.0
+            },
+            {
+              "n": 40,
+              "raw_max_rev_share": 0.0465,
+              "raw_singleton_pct": 6.7,
+              "norm_max_rev_share": 0.025,
+              "norm_singleton_pct": 0.0
+            },
+            {
+              "n": 60,
+              "raw_max_rev_share": 0.0322,
+              "raw_singleton_pct": 0.0,
+              "norm_max_rev_share": 0.0167,
+              "norm_singleton_pct": 0.0
+            }
+          ]
+        },
+        "0": {
+          "count": 101,
+          "split_half_jaccard_raw": 0.304,
+          "split_half_jaccard_norm": 0.304,
+          "top_raw": [
+            "không",
+            "chưa",
+            "khó",
+            "ít",
+            "hơn",
+            "cần",
+            "khó hiểu",
+            "mong",
+            "slide",
+            "nghỉ"
+          ],
+          "top_norm": [
+            "không",
+            "chưa",
+            "khó",
+            "ít",
+            "hơn",
+            "cần",
+            "slide",
+            "khó hiểu",
+            "mong",
+            "nhanh"
+          ],
+          "curve": [
+            {
+              "n": 1,
+              "raw_max_rev_share": 1.0,
+              "raw_singleton_pct": 100.0,
+              "norm_max_rev_share": 1.0,
+              "norm_singleton_pct": 100.0
+            },
+            {
+              "n": 5,
+              "raw_max_rev_share": 0.2667,
+              "raw_singleton_pct": 73.3,
+              "norm_max_rev_share": 0.2,
+              "norm_singleton_pct": 73.3
+            },
+            {
+              "n": 10,
+              "raw_max_rev_share": 0.14,
+              "raw_singleton_pct": 33.3,
+              "norm_max_rev_share": 0.1,
+              "norm_singleton_pct": 26.7
+            },
+            {
+              "n": 20,
+              "raw_max_rev_share": 0.0805,
+              "raw_singleton_pct": 13.3,
+              "norm_max_rev_share": 0.05,
+              "norm_singleton_pct": 6.7
+            },
+            {
+              "n": 40,
+              "raw_max_rev_share": 0.0437,
+              "raw_singleton_pct": 0.0,
+              "norm_max_rev_share": 0.025,
+              "norm_singleton_pct": 6.7
+            },
+            {
+              "n": 60,
+              "raw_max_rev_share": 0.0309,
+              "raw_singleton_pct": 0.0,
+              "norm_max_rev_share": 0.0167,
+              "norm_singleton_pct": 0.0
+            },
+            {
+              "n": 100,
+              "raw_max_rev_share": 0.0186,
+              "raw_singleton_pct": 6.7,
+              "norm_max_rev_share": 0.01,
+              "norm_singleton_pct": 0.0
+            }
+          ]
+        },
+        "1": {
+          "count": 25,
+          "split_half_jaccard_raw": 0.071,
+          "split_half_jaccard_norm": 0.071,
+          "top_raw": [
+            "truyền đạt",
+            "đều đặn",
+            "phong thái",
+            "giảng dạy",
+            "giảng bài",
+            "chương trình giảng dạy",
+            "có nhiều bài tập",
+            "giảng",
+            "truyền tải",
+            "cách"
+          ],
+          "top_norm": [
+            "truyền đạt",
+            "giảng dạy",
+            "phong thái",
+            "đều đặn",
+            "giảng bài",
+            "về giảng dạy",
+            "chương trình giảng dạy",
+            "cho nhiều",
+            "truyền tải",
+            "giảng"
+          ],
+          "curve": [
+            {
+              "n": 1,
+              "raw_max_rev_share": 1.0,
+              "raw_singleton_pct": 100.0,
+              "norm_max_rev_share": 1.0,
+              "norm_singleton_pct": 100.0
+            },
+            {
+              "n": 5,
+              "raw_max_rev_share": 0.2324,
+              "raw_singleton_pct": 86.7,
+              "norm_max_rev_share": 0.2,
+              "norm_singleton_pct": 86.7
+            },
+            {
+              "n": 10,
+              "raw_max_rev_share": 0.1298,
+              "raw_singleton_pct": 73.3,
+              "norm_max_rev_share": 0.1111,
+              "norm_singleton_pct": 73.3
+            },
+            {
+              "n": 20,
+              "raw_max_rev_share": 0.0679,
+              "raw_singleton_pct": 46.7,
+              "norm_max_rev_share": 0.0526,
+              "norm_singleton_pct": 46.7
+            }
+          ]
+        }
+      }
+    },
+    "phobert_weighted": {
+      "model_id": "phobert_weighted",
+      "evaluated": 85,
+      "classes": {
+        "2": {
+          "count": 31,
+          "split_half_jaccard_raw": 0.034,
+          "split_half_jaccard_norm": 0.2,
+          "top_raw": [
+            "giúp",
+            "biết",
+            "dễ hiểu",
+            "thoải mái",
+            "thoải mái về",
+            "biết mạch",
+            "giúp em",
+            "ôn tập kiến thức",
+            "nhiệt tình giải thích",
+            "dạy song song"
+          ],
+          "top_norm": [
+            "nhiệt tình",
+            "dễ hiểu",
+            "tận tình",
+            "hay",
+            "thực hành",
+            "nhiệt tình giải thích",
+            "giúp",
+            "dạy",
+            "cảm hứng không",
+            "dễ chịu dạy"
+          ],
+          "curve": [
+            {
+              "n": 1,
+              "raw_max_rev_share": 1.0,
+              "raw_singleton_pct": 66.7,
+              "norm_max_rev_share": 1.0,
+              "norm_singleton_pct": 66.7
+            },
+            {
+              "n": 5,
+              "raw_max_rev_share": 0.7456,
+              "raw_singleton_pct": 80.0,
+              "norm_max_rev_share": 0.2,
+              "norm_singleton_pct": 66.7
+            },
+            {
+              "n": 10,
+              "raw_max_rev_share": 0.6862,
+              "raw_singleton_pct": 73.3,
+              "norm_max_rev_share": 0.1,
+              "norm_singleton_pct": 40.0
+            },
+            {
+              "n": 20,
+              "raw_max_rev_share": 0.6111,
+              "raw_singleton_pct": 60.0,
+              "norm_max_rev_share": 0.0526,
+              "norm_singleton_pct": 33.3
+            },
+            {
+              "n": 30,
+              "raw_max_rev_share": 0.5182,
+              "raw_singleton_pct": 60.0,
+              "norm_max_rev_share": 0.0345,
+              "norm_singleton_pct": 40.0
+            }
+          ]
+        },
+        "0": {
+          "count": 31,
+          "split_half_jaccard_raw": 0.071,
+          "split_half_jaccard_norm": 0.154,
+          "top_raw": [
+            "không",
+            "chưa",
+            "khó",
+            "hơi khó",
+            "giống",
+            "phong cách",
+            "hơn",
+            "kém khó",
+            "chưa thực sự",
+            "giảng dạy chưa"
+          ],
+          "top_norm": [
+            "không",
+            "hơi khó",
+            "chưa",
+            "kém khó",
+            "mong",
+            "bài nhiều",
+            "lại dạy",
+            "khó",
+            "hơn",
+            "nên dạy"
+          ],
+          "curve": [
+            {
+              "n": 1,
+              "raw_max_rev_share": 1.0,
+              "raw_singleton_pct": 80.0,
+              "norm_max_rev_share": 1.0,
+              "norm_singleton_pct": 80.0
+            },
+            {
+              "n": 5,
+              "raw_max_rev_share": 0.3339,
+              "raw_singleton_pct": 86.7,
+              "norm_max_rev_share": 0.2,
+              "norm_singleton_pct": 86.7
+            },
+            {
+              "n": 10,
+              "raw_max_rev_share": 0.2513,
+              "raw_singleton_pct": 73.3,
+              "norm_max_rev_share": 0.1,
+              "norm_singleton_pct": 66.7
+            },
+            {
+              "n": 20,
+              "raw_max_rev_share": 0.1553,
+              "raw_singleton_pct": 60.0,
+              "norm_max_rev_share": 0.05,
+              "norm_singleton_pct": 53.3
+            },
+            {
+              "n": 30,
+              "raw_max_rev_share": 0.1495,
+              "raw_singleton_pct": 53.3,
+              "norm_max_rev_share": 0.0333,
+              "norm_singleton_pct": 60.0
+            }
+          ]
+        },
+        "1": {
+          "count": 23,
+          "split_half_jaccard_raw": 0.034,
+          "split_half_jaccard_norm": 0.034,
+          "top_raw": [
+            "không",
+            "nói",
+            "không học",
+            "có vẻ",
+            "dạy không",
+            "nhàm chán",
+            "hiền",
+            "thấy dễ",
+            "hiểu hơn",
+            "bài học"
+          ],
+          "top_norm": [
+            "không",
+            "bài tập",
+            "khi học",
+            "bài học",
+            "còn hơi",
+            "có chỗ",
+            "năm trước",
+            "điểm nội dung",
+            "dạy",
+            "nói"
+          ],
+          "curve": [
+            {
+              "n": 1,
+              "raw_max_rev_share": 1.0,
+              "raw_singleton_pct": 100.0,
+              "norm_max_rev_share": 1.0,
+              "norm_singleton_pct": 100.0
+            },
+            {
+              "n": 5,
+              "raw_max_rev_share": 0.7971,
+              "raw_singleton_pct": 100.0,
+              "norm_max_rev_share": 0.25,
+              "norm_singleton_pct": 100.0
+            },
+            {
+              "n": 10,
+              "raw_max_rev_share": 0.3376,
+              "raw_singleton_pct": 86.7,
+              "norm_max_rev_share": 0.125,
+              "norm_singleton_pct": 86.7
+            },
+            {
+              "n": 20,
+              "raw_max_rev_share": 0.2792,
+              "raw_singleton_pct": 86.7,
+              "norm_max_rev_share": 0.0556,
+              "norm_singleton_pct": 73.3
+            }
+          ]
+        }
+      }
+    }
+  }
+}
